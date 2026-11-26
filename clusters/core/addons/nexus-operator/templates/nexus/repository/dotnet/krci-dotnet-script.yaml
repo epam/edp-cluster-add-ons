@@ -20,7 +20,7 @@ spec:
     limitations under the License.*/
 
     import groovy.json.*
-    import org.sonatype.nexus.security.authc.apikey.ApiKeyStore
+    import org.sonatype.nexus.security.authc.apikey.ApiKeyService
     import org.apache.shiro.subject.SimplePrincipalCollection
 
     parsed_args = new JsonSlurper().parseText(args)
@@ -29,7 +29,7 @@ spec:
         realmName = "NexusAuthenticatingRealm"
         apiKeyDomain = "NuGetApiKey"
         principal = new SimplePrincipalCollection(userName, realmName)
-        keyStore = container.lookup(ApiKeyStore.class.getName())
+        keyStore = container.lookup(ApiKeyService.class.getName())
         apiKeyOptional = keyStore.getApiKey(apiKeyDomain, principal)
         if (!apiKeyOptional.isPresent()) {
             apiKeyChars = keyStore.createApiKey(apiKeyDomain, principal)
