@@ -5,4 +5,5 @@ metadata:
 data:
   nexus.properties: |
     nexus.scripts.allowCreation=true
+    nexus.scripts.allowExecution=true
     jetty.httpConfig.requestHeaderSize=100000

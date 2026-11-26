@@ -214,7 +214,7 @@ The repository provides a wide range of pre-configured add-ons for Kubernetes cl
 | kyverno                      | 3.9.2     | 1.19.2       | kyverno                | True              | False    |
 | minio-operator               | 7.1.1     | v7.1.1       | minio-operator         | False             | False    |
 | moon                         | 2.8.2     | 2.8.2        | moon                   | False             | False    |
-| nexus-ce                     | 0.1.1     | 3.82.0       | nexus                  | False             | False    |
+| nexus-ce                     | 3.98.2    | 3.98.2       | nexus                  | False             | False    |
 | nexus-operator               | 3.7.0     | 3.7.0        | nexus                  | False             | False    |
 | nexus                        | 61.0.3    | 3.70.3       | nexus                  | False             | False    |
 | oauth2-proxy                 | 10.7.2    | v7.15.6      | oauth2-proxy           | False             | False    |

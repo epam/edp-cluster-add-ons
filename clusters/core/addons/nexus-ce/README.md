@@ -1,6 +1,6 @@
 # nexus-ce
 
-![Version: 0.1.1](https://img.shields.io/badge/Version-0.1.1-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square) ![AppVersion: 3.82.0](https://img.shields.io/badge/AppVersion-3.82.0-informational?style=flat-square)
+![Version: 3.98.2](https://img.shields.io/badge/Version-3.98.2-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square) ![AppVersion: 3.98.2](https://img.shields.io/badge/AppVersion-3.98.2-informational?style=flat-square)
 
 Nexus Community Edition chart for Kubernetes
 
@@ -42,7 +42,7 @@ Nexus Community Edition chart for Kubernetes
 | fullnameOverride | string | `"nexus-ce"` |  |
 | image.pullPolicy | string | `"IfNotPresent"` |  |
 | image.repository | string | `"sonatype/nexus3"` |  |
-| image.tag | string | `"3.82.0"` |  |
+| image.tag | string | `"3.98.2"` |  |
 | imagePullSecrets | list | `[]` |  |
 | ingress.annotations."nginx.ingress.kubernetes.io/proxy-body-size" | string | `"900m"` |  |
 | ingress.className | string | `""` |  |
