@@ -34,6 +34,10 @@ trivy-operator:
     # image mode). Nothing is pulled from the registry, so scanning every namespace adds no
     # registry or NAT traffic and needs no registry credentials.
     command: rootfs
+    # rootfs scan jobs copy the trivy binary into the scanned container at
+    # /var/trivyoperator/trivy and scan /. Without this skip, Trivy's own Go dependencies are
+    # reported as findings of every scanned workload.
+    skipDirs: "/var/trivyoperator"
     severity: HIGH,CRITICAL
     # Skip vulnerabilities with no available fix — reduces noise in reports.
     # Vulnerabilities without a severity yet (UNKNOWN) are still reported.
