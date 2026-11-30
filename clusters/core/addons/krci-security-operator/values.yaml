@@ -19,6 +19,12 @@ krci-security-operator:
     productType: KubeRocketCI
   # -- Glob patterns of namespaces that are skipped. The tests of an excluded namespace are closed
   excludeNamespaces: []
+  labelTags:
+    # -- Keys of namespace labels copied into tags `<key>:<value>` of the namespace products. KubeRocketCI labels the
+    # namespaces of its Environments with `app.edp.epam.com/tenant=<platform namespace>`, and the KubeRocketCI Portal
+    # lists the namespace products with this tag as managed by the installation
+    namespace:
+      - app.edp.epam.com/tenant
 
 # This section enables configuration for using External Secrets Operator (ESO) as the secret manager.
 # Prerequisite: Ensure that ESO is installed in the cluster.
