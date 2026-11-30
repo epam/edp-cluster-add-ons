@@ -30,6 +30,7 @@ A Helm chart for Trivy Operator - Kubernetes-native security toolkit
 | trivy-operator.trivy.command | string | `"rootfs"` |  |
 | trivy-operator.trivy.ignoreUnfixed | bool | `true` |  |
 | trivy-operator.trivy.severity | string | `"HIGH,CRITICAL"` |  |
+| trivy-operator.trivy.skipDirs | string | `"/var/trivyoperator"` |  |
 | trivy-operator.trivy.supportedConfigAuditKinds | string | `"Workload,Service,Role,ClusterRole,Ingress"` |  |
 | trivy-operator.trivyOperator.scanJobPodTemplateContainerSecurityContext.allowPrivilegeEscalation | bool | `false` |  |
 | trivy-operator.trivyOperator.scanJobPodTemplateContainerSecurityContext.capabilities.drop[0] | string | `"ALL"` |  |
