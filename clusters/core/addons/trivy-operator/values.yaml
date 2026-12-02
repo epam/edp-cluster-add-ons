@@ -31,8 +31,8 @@ trivy-operator:
   trivy:
     # rootfs: the scan job runs the workload's own image, which the kubelet already pulled to
     # the node, and scans the installed packages of its root file system (the same findings as
-    # image mode). Nothing is pulled from the registry, so scanning every namespace adds no
-    # registry or NAT traffic and needs no registry credentials.
+    # image mode). The workload image is not pulled again, so scanning every namespace adds no
+    # workload image pulls.
     command: rootfs
     # rootfs scan jobs copy the trivy binary into the scanned container at
     # /var/trivyoperator/trivy and scan /. Without this skip, Trivy's own Go dependencies are
@@ -45,14 +45,31 @@ trivy-operator:
     # Kubernetes resource types subject to configuration audit (misconfiguration detection).
     supportedConfigAuditKinds: "Workload,Service,Role,ClusterRole,Ingress"
 
+  # templates/serviceaccount.yaml renders this ServiceAccount because the trivy-operator chart's
+  # ServiceAccount has no imagePullSecrets value. The operator, the Trivy server and the scan and
+  # node-collector jobs run as it.
+  serviceAccount:
+    # -- Keep false: templates/serviceaccount.yaml renders the ServiceAccount whatever this value is; with true the chart renders a second one of the same name.
+    create: false
+    # -- Name of the ServiceAccount. Keep the name the chart gives it for the release name: trivy-operator for release trivy-operator.
+    name: trivy-operator
+    # Since Kubernetes 1.35 the kubelet starts a pod from a cached image pulled with imagePullSecrets
+    # only when the pod carries the same credentials, and rootfs scan jobs do not pull the scanned
+    # image. Images pulled with credentials that are not listed end in ErrImageNeverPull and get no
+    # report; public images and images pulled with node credentials (ECR on EKS) need none. A copy of
+    # a pull secret has to follow its source (eso below creates one that does). The chart sets the
+    # whole list: a pull secret added to the ServiceAccount by hand is removed on the next sync.
+    # Scan pods ignore this list while trivy.image.imagePullSecret is set. A failed scan runs again
+    # when its workload changes, trivy-operator restarts or its cache resyncs (about every 10 hours);
+    # a scan job still waiting in ErrImageNeverPull holds that back until operator.scanJobTimeout.
+    # -- Secrets in trivy-system with the credentials of the scanned images, as `- name: <Secret>` entries, such as a copy of the Stage pull secret regcred of each KubeRocketCI installation on the cluster.
+    imagePullSecrets: []
+    #  - name: regcred
+
   trivyOperator:
     # Scan jobs run in trivy-system. With true, trivy-operator starts them in the workload
     # namespace without the trivy settings above (they are read from a ConfigMap in trivy-system),
     # so severity and ignoreUnfixed are silently lost.
-    # Limit: since Kubernetes 1.35 the kubelet starts a pod from a cached image pulled with
-    # imagePullSecrets only when the pod carries the same secret, so workloads whose images are
-    # pulled that way end in ErrImageNeverPull and get no report. Public images and images pulled
-    # with node credentials (ECR on EKS) are scanned.
     scanJobsInSameNamespace: false
     # Non-root scan jobs. Vulnerability results are the same as with root; files readable only
     # by root are not covered by the secret scan.
@@ -86,3 +103,45 @@ trivy-operator:
       - k8s-nsa-1.0
       - k8s-pss-baseline-0.1
       - k8s-pss-restricted-0.1
+
+# This section enables configuration for using External Secrets Operator (ESO) as the secret manager.
+# Prerequisite: Ensure that ESO is installed in the cluster.
+# Refer to the EDP cluster add-on for ESO installation and setup:
+# https://github.com/epam/edp-cluster-add-ons/tree/main/clusters/core/addons/external-secrets
+#
+# Ensure that you have created the necessary roles for ESO integration.
+# Follow the detailed instructions here:
+# https://docs.kuberocketci.io/docs/operator-guide/secrets-management/external-secrets-operator-integration#aws-parameter-store-scenario-in-kuberocketci
+#
+# The ExternalSecret regcred copies the KubeRocketCI Stage pull secret into trivy-system from the
+# secret that edp-install reads it from (eso.secretPath; provider aws reads AWS Parameter Store),
+# and the ServiceAccount lists it. edp-install creates regcred this way only with externalSecrets.enabled
+# and externalSecrets.manageEDPInstallSecrets, for the registry types harbor, dockerhub, nexus and ghcr;
+# otherwise keep eso disabled.
+eso:
+  # -- Create the ExternalSecret regcred in trivy-system and list it in the ServiceAccount imagePullSecrets. Requires ESO.
+  enabled: false
+  # -- Defines provider type. One of `aws`, `generic`, or `vault`.
+  provider: "aws"
+  # -- Defines the path to the secret in the provider: the value of `externalSecrets.manageEDPInstallSecretsName` in edp-install, which holds the property `regcred`. If provider is `vault`, the path must be prefixed with `secret/`.
+  secretPath: "/edp/deploy-secrets"
+  # -- Vault configuration (if provider is `vault`).
+  vault:
+    # -- Vault server URL.
+    server: "http://vault.vault:8200"
+    # -- Mount path for the Kubernetes authentication method.
+    mountPath: "core"
+    # -- Vault role for the Kubernetes authentication method.
+    role: trivy-operator
+  # -- AWS configuration (if provider is `aws`).
+  aws:
+    # -- AWS region.
+    region: "eu-central-1"
+    # -- AWS role ARN for the ExternalSecretOperator to assume.
+    roleArn: "arn:aws:iam::012345678910:role/AWSIRSA_Shared_ExternalSecretOperatorAccess"
+  generic:
+    secretStore:
+      # -- Defines SecretStore provider configuration.
+      providerConfig: {}
+      #  gcpsm:
+      #    projectID: "alphabet-123"
