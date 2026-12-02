@@ -1,0 +1,21 @@
+{{- if .Values.eso.enabled }}
+apiVersion: external-secrets.io/v1
+kind: ExternalSecret
+metadata:
+  name: regcred
+spec:
+  target:
+    template:
+      type: kubernetes.io/dockerconfigjson
+      data:
+        .dockerconfigjson: "{{ `{{ .secretValue }}` }}"
+  refreshInterval: 1h
+  secretStoreRef:
+    kind: SecretStore
+    name: {{ .Release.Name }}
+  data:
+  - secretKey: secretValue
+    remoteRef:
+      key: {{ .Values.eso.secretPath }}
+      property: regcred
+{{- end }}
