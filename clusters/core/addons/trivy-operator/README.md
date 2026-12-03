@@ -50,11 +50,6 @@ A Helm chart for Trivy Operator - Kubernetes-native security toolkit
 | trivy-operator.trivyOperator.scanJobPodTemplateContainerSecurityContext.capabilities.drop[0] | string | `"ALL"` |  |
 | trivy-operator.trivyOperator.scanJobPodTemplateContainerSecurityContext.privileged | bool | `false` |  |
 | trivy-operator.trivyOperator.scanJobPodTemplateContainerSecurityContext.readOnlyRootFilesystem | bool | `true` |  |
-| trivy-operator.trivyOperator.scanJobPodTemplateContainerSecurityContext.runAsNonRoot | bool | `true` |  |
-| trivy-operator.trivyOperator.scanJobPodTemplateContainerSecurityContext.runAsUser | int | `65534` |  |
-| trivy-operator.trivyOperator.scanJobPodTemplatePodSecurityContext.runAsGroup | int | `65534` |  |
-| trivy-operator.trivyOperator.scanJobPodTemplatePodSecurityContext.runAsNonRoot | bool | `true` |  |
-| trivy-operator.trivyOperator.scanJobPodTemplatePodSecurityContext.runAsUser | int | `65534` |  |
 | trivy-operator.trivyOperator.scanJobPodTemplatePodSecurityContext.seccompProfile.type | string | `"RuntimeDefault"` |  |
 | trivy-operator.trivyOperator.scanJobsInSameNamespace | bool | `false` |  |
 

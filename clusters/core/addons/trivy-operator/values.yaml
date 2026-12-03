@@ -71,12 +71,12 @@ trivy-operator:
     # namespace without the trivy settings above (they are read from a ConfigMap in trivy-system),
     # so severity and ignoreUnfixed are silently lost.
     scanJobsInSameNamespace: false
-    # Non-root scan jobs. Vulnerability results are the same as with root; files readable only
-    # by root are not covered by the secret scan.
+    # No runAsUser/runAsGroup/runAsNonRoot. A rootfs scan container runs the workload image in
+    # its WORKDIR, and Trivy reads ./trivy.yaml there; any error other than "not found" is fatal.
+    # Scan containers run as the image USER, which can open its own WORKDIR. A fixed UID
+    # (e.g. 65534) fails with "open trivy.yaml: permission denied" on images whose WORKDIR it
+    # cannot search. Root images run as root with all capabilities dropped.
     scanJobPodTemplatePodSecurityContext:
-      runAsNonRoot: true
-      runAsUser: 65534
-      runAsGroup: 65534
       seccompProfile:
         type: RuntimeDefault
     scanJobPodTemplateContainerSecurityContext:
@@ -86,8 +86,6 @@ trivy-operator:
           - ALL
       privileged: false
       readOnlyRootFilesystem: true
-      runAsNonRoot: true
-      runAsUser: 65534
     # # Skip scanning pods with these labels
     # skipResourceByLabels: "tekton.dev/pipeline"
     # # Skip init containers for the scanner and node collector pods
