@@ -41,6 +41,28 @@ reportportal:
     #   - name: saml-keystore
     #     mountPath: /etc/saml
     #     readOnly: true
+    # Wait for the Keycloak SAML metadata before UAT starts. UAT fetches the IdP metadata only once at startup;
+    # if Keycloak is not ready (HTTP 503), UAT registers zero SAML providers and does not retry until restarted.
+    # Uncomment when `saml.enabled: true` and set the URL to the "Metadata URL" saved in the ReportPortal SAML integration.
+    # The init container fails after ~10 minutes so the pod restarts instead of waiting forever on a wrong URL.
+    # extraInitContainers:
+    #   - name: wait-for-keycloak-saml
+    #     image: curlimages/curl:8.11.1
+    #     env:
+    #       - name: IDP_METADATA_URL
+    #         value: "https://keycloak.example.com/auth/realms/<realm>/protocol/saml/descriptor"
+    #     command: ["sh", "-c"]
+    #     args:
+    #       - |
+    #         for i in $(seq 1 120); do
+    #           curl -fsS -o /dev/null --max-time 5 "$IDP_METADATA_URL" && exit 0
+    #           echo "waiting for IdP metadata ($i/120)"; sleep 5
+    #         done
+    #         exit 1
+    #     resources:
+    #       requests:
+    #         cpu: 10m
+    #         memory: 16Mi
     resources:
       requests:
         cpu: 50m
