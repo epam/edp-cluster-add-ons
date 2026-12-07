@@ -1,7 +1,7 @@
 pgo:
   # controllerImages are used to run the PostgresCluster and PGUpgrade controllers.
   controllerImages:
-    cluster: registry.developers.crunchydata.com/crunchydata/postgres-operator:ubi9-5.8.2-0
+    cluster: registry.developers.crunchydata.com/crunchydata/postgres-operator:ubi9-6.0.2-0
 
   # relatedImages are used when an image is omitted from PostgresCluster or PGUpgrade specs.
   relatedImages:
@@ -46,7 +46,7 @@ pgo:
     standalone_pgadmin:
       image: registry.developers.crunchydata.com/crunchydata/crunchy-pgadmin4:ubi9-9.2-2520
     collector:
-      image: registry.developers.crunchydata.com/crunchydata/postgres-operator:ubi9-5.8.2-0
+      image: registry.developers.crunchydata.com/crunchydata/postgres-operator:ubi9-6.0.2-0
 
   # singleNamespace controls where PGO watches for PostgresClusters. When false,
   # PGO watches for and responds to PostgresClusters in all namespaces. When true,

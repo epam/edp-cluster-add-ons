@@ -221,7 +221,7 @@ The repository provides a wide range of pre-configured add-ons for Kubernetes cl
 | opensearch                   | 3.9.0     | 3.9.0        | logging                | False             | False    |
 | opentelemetry-operator       | 0.126.2   | 0.161.0      | opentelemetry-operator | False             | False    |
 | pgadmin                      | 1.70.4    | 9.18         | pgadmin                | False             | False    |
-| postgres-operator            | 0.1.0     | 5.8.2        | postgres-operator      | False             | False    |
+| postgres-operator            | 0.1.0     | 6.0.2        | postgres-operator      | False             | False    |
 | prometheus-operator          | 91.5.2    | v0.94.1      | monitoring             | False             | False    |
 | prometheus-blackbox-exporter | 11.20.2   | v0.29.1      | monitoring             | False             | False    |
 | redis-operator               | 3.3.0     | 1.3.0        | redis-operator         | False             | False    |
