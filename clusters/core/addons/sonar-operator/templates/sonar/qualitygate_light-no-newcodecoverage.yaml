@@ -1,0 +1,37 @@
+apiVersion: edp.epam.com/v1alpha1
+kind: SonarQualityGate
+metadata:
+  name: light-no-newcodecoverage
+spec:
+  sonarRef:
+    name: sonar
+  name: Light-no-NewCodeCoverage
+  default: false
+  conditions:
+    coverage:
+      error: '80'
+      op: LT
+    new_duplicated_lines_density:
+      error: '3'
+      op: GT
+    new_security_hotspots_reviewed:
+      error: '100'
+      op: LT
+    new_security_rating:
+      error: '3'
+      op: GT
+    reliability_rating:
+      error: '4'
+      op: GT
+    security_hotspots_reviewed:
+      error: '100'
+      op: LT
+    security_rating:
+      error: '3'
+      op: GT
+    test_errors:
+      error: '0'
+      op: GT
+    test_failures:
+      error: '0'
+      op: GT

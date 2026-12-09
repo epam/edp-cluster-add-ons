@@ -1,0 +1,10 @@
+apiVersion: edp.epam.com/v1alpha1
+kind: SonarQualityGate
+metadata:
+  name: out-of-scope
+spec:
+  sonarRef:
+    name: sonar
+  name: Out-of-scope
+  default: false
+  conditions: {}

@@ -1,0 +1,1435 @@
+apiVersion: edp.epam.com/v1alpha1
+kind: SonarQualityProfile
+metadata:
+  name: new-way
+spec:
+  sonarRef:
+    name: sonar
+  name: New way
+  language: java
+  default: true
+  parent: Sonar way
+  rules:
+    checkstyle:com.puppycrawl.tools.checkstyle.checks.OuterTypeFilenameCheck:
+      severity: 'MINOR'
+    checkstyle:com.puppycrawl.tools.checkstyle.checks.coding.NoCloneCheck:
+      severity: 'MINOR'
+    checkstyle:com.puppycrawl.tools.checkstyle.checks.design.InnerTypeLastCheck:
+      severity: 'MINOR'
+    checkstyle:com.puppycrawl.tools.checkstyle.checks.whitespace.GenericWhitespaceCheck:
+      severity: 'MINOR'
+    findbugs:AA_ASSERTION_OF_ARGUMENTS:
+      severity: 'MAJOR'
+    findbugs:AM_CREATES_EMPTY_JAR_FILE_ENTRY:
+      severity: 'MAJOR'
+    findbugs:AM_CREATES_EMPTY_ZIP_FILE_ENTRY:
+      severity: 'MAJOR'
+    findbugs:ASE_ASSERTION_WITH_SIDE_EFFECT:
+      severity: 'MAJOR'
+    findbugs:ASE_ASSERTION_WITH_SIDE_EFFECT_METHOD:
+      severity: 'MAJOR'
+    findbugs:AT_NONATOMIC_64BIT_PRIMITIVE:
+      severity: 'MAJOR'
+    findbugs:AT_NONATOMIC_OPERATIONS_ON_SHARED_VARIABLE:
+      severity: 'MAJOR'
+    findbugs:AT_OPERATION_SEQUENCE_ON_CONCURRENT_ABSTRACTION:
+      severity: 'MAJOR'
+    findbugs:AT_STALE_THREAD_WRITE_OF_PRIMITIVE:
+      severity: 'MAJOR'
+    findbugs:AT_UNSAFE_RESOURCE_ACCESS_IN_THREAD:
+      severity: 'MAJOR'
+    findbugs:BAC_BAD_APPLET_CONSTRUCTOR:
+      severity: 'MAJOR'
+    findbugs:BC_BAD_CAST_TO_ABSTRACT_COLLECTION:
+      severity: 'INFO'
+    findbugs:BC_BAD_CAST_TO_CONCRETE_COLLECTION:
+      severity: 'INFO'
+    findbugs:BC_EQUALS_METHOD_SHOULD_WORK_FOR_ALL_OBJECTS:
+      severity: 'MAJOR'
+    findbugs:BC_IMPOSSIBLE_CAST:
+      severity: 'CRITICAL'
+    findbugs:BC_IMPOSSIBLE_CAST_PRIMITIVE_ARRAY:
+      severity: 'CRITICAL'
+    findbugs:BC_IMPOSSIBLE_DOWNCAST:
+      severity: 'CRITICAL'
+    findbugs:BC_IMPOSSIBLE_DOWNCAST_OF_TOARRAY:
+      severity: 'CRITICAL'
+    findbugs:BC_IMPOSSIBLE_INSTANCEOF:
+      severity: 'CRITICAL'
+    findbugs:BC_UNCONFIRMED_CAST:
+      severity: 'INFO'
+    findbugs:BC_UNCONFIRMED_CAST_OF_RETURN_VALUE:
+      severity: 'INFO'
+    findbugs:BC_VACUOUS_INSTANCEOF:
+      severity: 'INFO'
+    findbugs:BIT_ADD_OF_SIGNED_BYTE:
+      severity: 'MAJOR'
+    findbugs:BIT_AND:
+      severity: 'MAJOR'
+    findbugs:BIT_AND_ZZ:
+      severity: 'MAJOR'
+    findbugs:BIT_IOR:
+      severity: 'MAJOR'
+    findbugs:BIT_IOR_OF_SIGNED_BYTE:
+      severity: 'MAJOR'
+    findbugs:BIT_SIGNED_CHECK:
+      severity: 'MAJOR'
+    findbugs:BIT_SIGNED_CHECK_HIGH_BIT:
+      severity: 'MAJOR'
+    findbugs:BOA_BADLY_OVERRIDDEN_ADAPTER:
+      severity: 'MAJOR'
+    findbugs:BSHIFT_WRONG_ADD_PRIORITY:
+      severity: 'MAJOR'
+    findbugs:BX_BOXING_IMMEDIATELY_UNBOXED:
+      severity: 'MAJOR'
+    findbugs:BX_BOXING_IMMEDIATELY_UNBOXED_TO_PERFORM_COERCION:
+      severity: 'MAJOR'
+    findbugs:BX_UNBOXED_AND_COERCED_FOR_TERNARY_OPERATOR:
+      severity: 'MAJOR'
+    findbugs:BX_UNBOXING_IMMEDIATELY_REBOXED:
+      severity: 'MAJOR'
+    findbugs:CAA_COVARIANT_ARRAY_ELEMENT_STORE:
+      severity: 'MAJOR'
+    findbugs:CAA_COVARIANT_ARRAY_FIELD:
+      severity: 'INFO'
+    findbugs:CAA_COVARIANT_ARRAY_LOCAL:
+      severity: 'INFO'
+    findbugs:CAA_COVARIANT_ARRAY_RETURN:
+      severity: 'INFO'
+    findbugs:CD_CIRCULAR_DEPENDENCY:
+      severity: 'INFO'
+    findbugs:CI_CONFUSED_INHERITANCE:
+      severity: 'INFO'
+    findbugs:CNT_ROUGH_CONSTANT_VALUE:
+      severity: 'MAJOR'
+    findbugs:CN_IDIOM:
+      severity: 'MAJOR'
+    findbugs:CN_IDIOM_NO_SUPER_CALL:
+      severity: 'MAJOR'
+    findbugs:CN_IMPLEMENTS_CLONE_BUT_NOT_CLONEABLE:
+      severity: 'MAJOR'
+    findbugs:CO_ABSTRACT_SELF:
+      severity: 'MAJOR'
+    findbugs:CO_COMPARETO_INCORRECT_FLOATING:
+      severity: 'MAJOR'
+    findbugs:CO_COMPARETO_RESULTS_MIN_VALUE:
+      severity: 'MAJOR'
+    findbugs:CO_SELF_NO_OBJECT:
+      severity: 'MAJOR'
+    findbugs:CT_CONSTRUCTOR_THROW:
+      severity: 'MAJOR'
+    findbugs:CWO_CLOSED_WITHOUT_OPENED:
+      severity: 'MAJOR'
+    findbugs:DB_DUPLICATE_BRANCHES:
+      severity: 'INFO'
+    findbugs:DB_DUPLICATE_SWITCH_CLAUSES:
+      severity: 'INFO'
+    findbugs:DCN_NULLPOINTER_EXCEPTION:
+      severity: 'INFO'
+    findbugs:DC_DOUBLECHECK:
+      severity: 'MAJOR'
+    findbugs:DC_PARTIALLY_CONSTRUCTED:
+      severity: 'MAJOR'
+    findbugs:DE_MIGHT_DROP:
+      severity: 'MAJOR'
+    findbugs:DE_MIGHT_IGNORE:
+      severity: 'MAJOR'
+    findbugs:DLS_DEAD_LOCAL_INCREMENT_IN_RETURN:
+      severity: 'MAJOR'
+    findbugs:DLS_DEAD_LOCAL_STORE:
+      severity: 'INFO'
+    findbugs:DLS_DEAD_LOCAL_STORE_IN_RETURN:
+      severity: 'INFO'
+    findbugs:DLS_DEAD_LOCAL_STORE_OF_NULL:
+      severity: 'INFO'
+    findbugs:DLS_DEAD_LOCAL_STORE_SHADOWS_FIELD:
+      severity: 'INFO'
+    findbugs:DLS_DEAD_STORE_OF_CLASS_LITERAL:
+      severity: 'MAJOR'
+    findbugs:DLS_OVERWRITTEN_INCREMENT:
+      severity: 'MAJOR'
+    findbugs:DL_SYNCHRONIZATION_ON_BOOLEAN:
+      severity: 'MAJOR'
+    findbugs:DL_SYNCHRONIZATION_ON_BOXED_PRIMITIVE:
+      severity: 'MAJOR'
+    findbugs:DL_SYNCHRONIZATION_ON_INTERNED_STRING:
+      severity: 'MAJOR'
+    findbugs:DL_SYNCHRONIZATION_ON_SHARED_CONSTANT:
+      severity: 'MAJOR'
+    findbugs:DL_SYNCHRONIZATION_ON_UNSHARED_BOXED_PRIMITIVE:
+      severity: 'MAJOR'
+    findbugs:DMI_ANNOTATION_IS_NOT_VISIBLE_TO_REFLECTION:
+      severity: 'MAJOR'
+    findbugs:DMI_ARGUMENTS_WRONG_ORDER:
+      severity: 'MAJOR'
+    findbugs:DMI_BAD_MONTH:
+      severity: 'MAJOR'
+    findbugs:DMI_BIGDECIMAL_CONSTRUCTED_FROM_DOUBLE:
+      severity: 'MAJOR'
+    findbugs:DMI_BLOCKING_METHODS_ON_URL:
+      severity: 'MAJOR'
+    findbugs:DMI_CALLING_NEXT_FROM_HASNEXT:
+      severity: 'MAJOR'
+    findbugs:DMI_COLLECTIONS_SHOULD_NOT_CONTAIN_THEMSELVES:
+      severity: 'MAJOR'
+    findbugs:DMI_COLLECTION_OF_URLS:
+      severity: 'MAJOR'
+    findbugs:DMI_CONSTANT_DB_PASSWORD:
+      severity: 'MAJOR'
+    findbugs:DMI_DOH:
+      severity: 'MAJOR'
+    findbugs:DMI_EMPTY_DB_PASSWORD:
+      severity: 'MAJOR'
+    findbugs:DMI_ENTRY_SETS_MAY_REUSE_ENTRY_OBJECTS:
+      severity: 'MAJOR'
+    findbugs:DMI_FUTILE_ATTEMPT_TO_CHANGE_MAXPOOL_SIZE_OF_SCHEDULED_THREAD_POOL_EXECUTOR:
+      severity: 'MAJOR'
+    findbugs:DMI_HARDCODED_ABSOLUTE_FILENAME:
+      severity: 'INFO'
+    findbugs:DMI_INVOKING_HASHCODE_ON_ARRAY:
+      severity: 'MAJOR'
+    findbugs:DMI_INVOKING_TOSTRING_ON_ANONYMOUS_ARRAY:
+      severity: 'MAJOR'
+    findbugs:DMI_INVOKING_TOSTRING_ON_ARRAY:
+      severity: 'MAJOR'
+    findbugs:DMI_LONG_BITS_TO_DOUBLE_INVOKED_ON_INT:
+      severity: 'MAJOR'
+    findbugs:DMI_MISLEADING_SUBSTRING:
+      severity: 'INFO'
+    findbugs:DMI_NONSERIALIZABLE_OBJECT_WRITTEN:
+      severity: 'INFO'
+    findbugs:DMI_RANDOM_USED_ONLY_ONCE:
+      severity: 'MAJOR'
+    findbugs:DMI_SCHEDULED_THREAD_POOL_EXECUTOR_WITH_ZERO_CORE_THREADS:
+      severity: 'MAJOR'
+    findbugs:DMI_THREAD_PASSED_WHERE_RUNNABLE_EXPECTED:
+      severity: 'INFO'
+    findbugs:DMI_UNSUPPORTED_METHOD:
+      severity: 'INFO'
+    findbugs:DMI_USELESS_SUBSTRING:
+      severity: 'INFO'
+    findbugs:DMI_USING_REMOVEALL_TO_CLEAR_COLLECTION:
+      severity: 'MAJOR'
+    findbugs:DMI_VACUOUS_CALL_TO_EASYMOCK_METHOD:
+      severity: 'MAJOR'
+    findbugs:DMI_VACUOUS_SELF_COLLECTION_CALL:
+      severity: 'MAJOR'
+    findbugs:DM_BOOLEAN_CTOR:
+      severity: 'MAJOR'
+    findbugs:DM_BOXED_PRIMITIVE_FOR_COMPARE:
+      severity: 'MAJOR'
+    findbugs:DM_BOXED_PRIMITIVE_FOR_PARSING:
+      severity: 'MAJOR'
+    findbugs:DM_BOXED_PRIMITIVE_TOSTRING:
+      severity: 'MAJOR'
+    findbugs:DM_CONVERT_CASE:
+      severity: 'INFO'
+    findbugs:DM_DEFAULT_ENCODING:
+      severity: 'INFO'
+    findbugs:DM_EXIT:
+      severity: 'MAJOR'
+    findbugs:DM_FP_NUMBER_CTOR:
+      severity: 'MAJOR'
+    findbugs:DM_GC:
+      severity: 'MAJOR'
+    findbugs:DM_INVALID_MIN_MAX:
+      severity: 'MAJOR'
+    findbugs:DM_MONITOR_WAIT_ON_CONDITION:
+      severity: 'MAJOR'
+    findbugs:DM_NEW_FOR_GETCLASS:
+      severity: 'MAJOR'
+    findbugs:DM_NEXTINT_VIA_NEXTDOUBLE:
+      severity: 'MAJOR'
+    findbugs:DM_NUMBER_CTOR:
+      severity: 'MAJOR'
+    findbugs:DM_RUN_FINALIZERS_ON_EXIT:
+      severity: 'MAJOR'
+    findbugs:DM_STRING_CTOR:
+      severity: 'MAJOR'
+    findbugs:DM_STRING_TOSTRING:
+      severity: 'MAJOR'
+    findbugs:DM_STRING_VOID_CTOR:
+      severity: 'MAJOR'
+    findbugs:DM_USELESS_THREAD:
+      severity: 'MAJOR'
+    findbugs:DP_CREATE_CLASSLOADER_INSIDE_DO_PRIVILEGED:
+      severity: 'INFO'
+    findbugs:DP_DO_INSIDE_DO_PRIVILEGED:
+      severity: 'INFO'
+    findbugs:EC_ARRAY_AND_NONARRAY:
+      severity: 'MAJOR'
+    findbugs:EC_BAD_ARRAY_COMPARE:
+      severity: 'MAJOR'
+    findbugs:EC_INCOMPATIBLE_ARRAY_COMPARE:
+      severity: 'MAJOR'
+    findbugs:EC_NULL_ARG:
+      severity: 'MAJOR'
+    findbugs:EC_UNRELATED_CLASS_AND_INTERFACE:
+      severity: 'MAJOR'
+    findbugs:EC_UNRELATED_INTERFACES:
+      severity: 'MAJOR'
+    findbugs:EC_UNRELATED_TYPES:
+      severity: 'MAJOR'
+    findbugs:EC_UNRELATED_TYPES_USING_POINTER_EQUALITY:
+      severity: 'MAJOR'
+    findbugs:EI_EXPOSE_BUF:
+      severity: 'INFO'
+    findbugs:EI_EXPOSE_BUF2:
+      severity: 'INFO'
+    findbugs:EI_EXPOSE_REP:
+      severity: 'INFO'
+    findbugs:EI_EXPOSE_REP2:
+      severity: 'INFO'
+    findbugs:EI_EXPOSE_STATIC_BUF2:
+      severity: 'INFO'
+    findbugs:EI_EXPOSE_STATIC_REP2:
+      severity: 'INFO'
+    findbugs:ENV_USE_PROPERTY_INSTEAD_OF_ENV:
+      severity: 'MAJOR'
+    findbugs:EOS_BAD_END_OF_STREAM_CHECK:
+      severity: 'MAJOR'
+    findbugs:EQ_ABSTRACT_SELF:
+      severity: 'MAJOR'
+    findbugs:EQ_ALWAYS_FALSE:
+      severity: 'MAJOR'
+    findbugs:EQ_ALWAYS_TRUE:
+      severity: 'MAJOR'
+    findbugs:EQ_CHECK_FOR_OPERAND_NOT_COMPATIBLE_WITH_THIS:
+      severity: 'MAJOR'
+    findbugs:EQ_COMPARETO_USE_OBJECT_EQUALS:
+      severity: 'MAJOR'
+    findbugs:EQ_COMPARING_CLASS_NAMES:
+      severity: 'MAJOR'
+    findbugs:EQ_DOESNT_OVERRIDE_EQUALS:
+      severity: 'INFO'
+    findbugs:EQ_DONT_DEFINE_EQUALS_FOR_ENUM:
+      severity: 'MAJOR'
+    findbugs:EQ_GETCLASS_AND_CLASS_CONSTANT:
+      severity: 'MAJOR'
+    findbugs:EQ_OTHER_NO_OBJECT:
+      severity: 'MAJOR'
+    findbugs:EQ_OTHER_USE_OBJECT:
+      severity: 'MAJOR'
+    findbugs:EQ_OVERRIDING_EQUALS_NOT_SYMMETRIC:
+      severity: 'MAJOR'
+    findbugs:EQ_SELF_NO_OBJECT:
+      severity: 'MAJOR'
+    findbugs:EQ_SELF_USE_OBJECT:
+      severity: 'MAJOR'
+    findbugs:EQ_UNUSUAL:
+      severity: 'INFO'
+    findbugs:ES_COMPARING_PARAMETER_STRING_WITH_EQ:
+      severity: 'MAJOR'
+    findbugs:ES_COMPARING_STRINGS_WITH_EQ:
+      severity: 'MAJOR'
+    findbugs:ESync_EMPTY_SYNC:
+      severity: 'MAJOR'
+    findbugs:FB_MISSING_EXPECTED_WARNING:
+      severity: 'MAJOR'
+    findbugs:FB_UNEXPECTED_WARNING:
+      severity: 'MAJOR'
+    findbugs:FE_FLOATING_POINT_EQUALITY:
+      severity: 'INFO'
+    findbugs:FE_TEST_IF_EQUAL_TO_NOT_A_NUMBER:
+      severity: 'MAJOR'
+    findbugs:FI_EMPTY:
+      severity: 'MAJOR'
+    findbugs:FI_EXPLICIT_INVOCATION:
+      severity: 'MAJOR'
+    findbugs:FI_FINALIZER_NULLS_FIELDS:
+      severity: 'MAJOR'
+    findbugs:FI_FINALIZER_ONLY_NULLS_FIELDS:
+      severity: 'MAJOR'
+    findbugs:FI_MISSING_SUPER_CALL:
+      severity: 'MAJOR'
+    findbugs:FI_NULLIFY_SUPER:
+      severity: 'MAJOR'
+    findbugs:FI_PUBLIC_SHOULD_BE_PROTECTED:
+      severity: 'INFO'
+    findbugs:FI_USELESS:
+      severity: 'MAJOR'
+    findbugs:FL_FLOATS_AS_LOOP_COUNTERS:
+      severity: 'MAJOR'
+    findbugs:FL_MATH_USING_FLOAT_PRECISION:
+      severity: 'MAJOR'
+    findbugs:FS_BAD_DATE_FORMAT_FLAG_COMBO:
+      severity: 'MAJOR'
+    findbugs:GC_UNCHECKED_TYPE_IN_GENERIC_CALL:
+      severity: 'MAJOR'
+    findbugs:GC_UNRELATED_TYPES:
+      severity: 'MAJOR'
+    findbugs:HE_EQUALS_NO_HASHCODE:
+      severity: 'MAJOR'
+    findbugs:HE_EQUALS_USE_HASHCODE:
+      severity: 'MAJOR'
+    findbugs:HE_HASHCODE_NO_EQUALS:
+      severity: 'MAJOR'
+    findbugs:HE_HASHCODE_USE_OBJECT_EQUALS:
+      severity: 'MAJOR'
+    findbugs:HE_INHERITS_EQUALS_USE_HASHCODE:
+      severity: 'MAJOR'
+    findbugs:HE_SIGNATURE_DECLARES_HASHING_OF_UNHASHABLE_CLASS:
+      severity: 'MAJOR'
+    findbugs:HE_USE_OF_UNHASHABLE_CLASS:
+      severity: 'MAJOR'
+    findbugs:HRS_REQUEST_PARAMETER_TO_COOKIE:
+      severity: 'MAJOR'
+    findbugs:HRS_REQUEST_PARAMETER_TO_HTTP_HEADER:
+      severity: 'MAJOR'
+    findbugs:HSC_HUGE_SHARED_STRING_CONSTANT:
+      severity: 'MAJOR'
+    findbugs:HSM_HIDING_METHOD:
+      severity: 'MAJOR'
+    findbugs:IAOM_DO_NOT_INCREASE_METHOD_ACCESSIBILITY:
+      severity: 'MAJOR'
+    findbugs:IA_AMBIGUOUS_INVOCATION_OF_INHERITED_OR_OUTER_METHOD:
+      severity: 'INFO'
+    findbugs:ICAST_BAD_SHIFT_AMOUNT:
+      severity: 'MAJOR'
+    findbugs:ICAST_IDIV_CAST_TO_DOUBLE:
+      severity: 'INFO'
+    findbugs:ICAST_INTEGER_MULTIPLY_CAST_TO_LONG:
+      severity: 'INFO'
+    findbugs:ICAST_INT_2_LONG_AS_INSTANT:
+      severity: 'MAJOR'
+    findbugs:ICAST_INT_CAST_TO_DOUBLE_PASSED_TO_CEIL:
+      severity: 'MAJOR'
+    findbugs:ICAST_INT_CAST_TO_FLOAT_PASSED_TO_ROUND:
+      severity: 'MAJOR'
+    findbugs:ICAST_QUESTIONABLE_UNSIGNED_RIGHT_SHIFT:
+      severity: 'INFO'
+    findbugs:IC_INIT_CIRCULARITY:
+      severity: 'INFO'
+    findbugs:IC_SUPERCLASS_USES_SUBCLASS_DURING_INITIALIZATION:
+      severity: 'MAJOR'
+    findbugs:IIL_ELEMENTS_GET_LENGTH_IN_LOOP:
+      severity: 'MAJOR'
+    findbugs:IIL_PATTERN_COMPILE_IN_LOOP:
+      severity: 'MAJOR'
+    findbugs:IIL_PATTERN_COMPILE_IN_LOOP_INDIRECT:
+      severity: 'MAJOR'
+    findbugs:IIL_PREPARE_STATEMENT_IN_LOOP:
+      severity: 'MAJOR'
+    findbugs:IIO_INEFFICIENT_INDEX_OF:
+      severity: 'MAJOR'
+    findbugs:IIO_INEFFICIENT_LAST_INDEX_OF:
+      severity: 'MAJOR'
+    findbugs:IJU_ASSERT_METHOD_INVOKED_FROM_RUN_METHOD:
+      severity: 'MAJOR'
+    findbugs:IJU_BAD_SUITE_METHOD:
+      severity: 'MAJOR'
+    findbugs:IJU_NO_TESTS:
+      severity: 'MAJOR'
+    findbugs:IJU_SETUP_NO_SUPER:
+      severity: 'MAJOR'
+    findbugs:IJU_SUITE_NOT_STATIC:
+      severity: 'MAJOR'
+    findbugs:IJU_TEARDOWN_NO_SUPER:
+      severity: 'MAJOR'
+    findbugs:IL_CONTAINER_ADDED_TO_ITSELF:
+      severity: 'MAJOR'
+    findbugs:IL_INFINITE_LOOP:
+      severity: 'MAJOR'
+    findbugs:IL_INFINITE_RECURSIVE_LOOP:
+      severity: 'MAJOR'
+    findbugs:IMA_INEFFICIENT_MEMBER_ACCESS:
+      severity: 'MAJOR'
+    findbugs:IMSE_DONT_CATCH_IMSE:
+      severity: 'MAJOR'
+    findbugs:IM_AVERAGE_COMPUTATION_COULD_OVERFLOW:
+      severity: 'INFO'
+    findbugs:IM_BAD_CHECK_FOR_ODD:
+      severity: 'INFO'
+    findbugs:IM_MULTIPLYING_RESULT_OF_IREM:
+      severity: 'MAJOR'
+    findbugs:INT_BAD_COMPARISON_WITH_INT_VALUE:
+      severity: 'MAJOR'
+    findbugs:INT_BAD_COMPARISON_WITH_NONNEGATIVE_VALUE:
+      severity: 'MAJOR'
+    findbugs:INT_BAD_COMPARISON_WITH_SIGNED_BYTE:
+      severity: 'MAJOR'
+    findbugs:INT_BAD_REM_BY_1:
+      severity: 'INFO'
+    findbugs:INT_VACUOUS_BIT_OPERATION:
+      severity: 'INFO'
+    findbugs:INT_VACUOUS_COMPARISON:
+      severity: 'INFO'
+    findbugs:IO_APPENDING_TO_OBJECT_OUTPUT_STREAM:
+      severity: 'MAJOR'
+    findbugs:IP_PARAMETER_IS_DEAD_BUT_OVERWRITTEN:
+      severity: 'MAJOR'
+    findbugs:IS2_INCONSISTENT_SYNC:
+      severity: 'MAJOR'
+    findbugs:ISC_INSTANTIATE_STATIC_CLASS:
+      severity: 'MAJOR'
+    findbugs:IS_FIELD_NOT_GUARDED:
+      severity: 'MAJOR'
+    findbugs:IS_INCONSISTENT_SYNC:
+      severity: 'MAJOR'
+    findbugs:ITA_INEFFICIENT_TO_ARRAY:
+      severity: 'MAJOR'
+    findbugs:IT_NO_SUCH_ELEMENT:
+      severity: 'MAJOR'
+    findbugs:J2EE_STORE_OF_NON_SERIALIZABLE_OBJECT_INTO_SESSION:
+      severity: 'MAJOR'
+    findbugs:JCIP_FIELD_ISNT_FINAL_IN_IMMUTABLE_CLASS:
+      severity: 'MAJOR'
+    findbugs:JLM_JSR166_LOCK_MONITORENTER:
+      severity: 'MAJOR'
+    findbugs:JLM_JSR166_UTILCONCURRENT_MONITORENTER:
+      severity: 'MAJOR'
+    findbugs:JML_JSR166_CALLING_WAIT_RATHER_THAN_AWAIT:
+      severity: 'MAJOR'
+    findbugs:JUA_DONT_ASSERT_INSTANCEOF_IN_TESTS:
+      severity: 'MAJOR'
+    findbugs:LI_LAZY_INIT_STATIC:
+      severity: 'MAJOR'
+    findbugs:LI_LAZY_INIT_UPDATE_STATIC:
+      severity: 'MAJOR'
+    findbugs:MC_OVERRIDABLE_METHOD_CALL_IN_CLONE:
+      severity: 'INFO'
+    findbugs:MC_OVERRIDABLE_METHOD_CALL_IN_CONSTRUCTOR:
+      severity: 'INFO'
+    findbugs:MC_OVERRIDABLE_METHOD_CALL_IN_READ_OBJECT:
+      severity: 'INFO'
+    findbugs:ME_ENUM_FIELD_SETTER:
+      severity: 'MAJOR'
+    findbugs:ME_MUTABLE_ENUM_FIELD:
+      severity: 'MAJOR'
+    findbugs:MF_CLASS_MASKS_FIELD:
+      severity: 'MAJOR'
+    findbugs:MF_METHOD_MASKS_FIELD:
+      severity: 'MAJOR'
+    findbugs:ML_SYNC_ON_FIELD_TO_GUARD_CHANGING_THAT_FIELD:
+      severity: 'MAJOR'
+    findbugs:ML_SYNC_ON_UPDATED_FIELD:
+      severity: 'MAJOR'
+    findbugs:MSF_MUTABLE_SERVLET_FIELD:
+      severity: 'MAJOR'
+    findbugs:MS_CANNOT_BE_FINAL:
+      severity: 'INFO'
+    findbugs:MS_EXPOSE_BUF:
+      severity: 'INFO'
+    findbugs:MS_EXPOSE_REP:
+      severity: 'INFO'
+    findbugs:MS_FINAL_PKGPROTECT:
+      severity: 'INFO'
+    findbugs:MS_MUTABLE_ARRAY:
+      severity: 'INFO'
+    findbugs:MS_MUTABLE_COLLECTION:
+      severity: 'INFO'
+    findbugs:MS_MUTABLE_COLLECTION_PKGPROTECT:
+      severity: 'INFO'
+    findbugs:MS_MUTABLE_HASHTABLE:
+      severity: 'INFO'
+    findbugs:MS_OOI_PKGPROTECT:
+      severity: 'INFO'
+    findbugs:MS_PKGPROTECT:
+      severity: 'INFO'
+    findbugs:MS_SHOULD_BE_FINAL:
+      severity: 'INFO'
+    findbugs:MS_SHOULD_BE_REFACTORED_TO_BE_FINAL:
+      severity: 'INFO'
+    findbugs:MTIA_SUSPECT_SERVLET_INSTANCE_FIELD:
+      severity: 'INFO'
+    findbugs:MTIA_SUSPECT_STRUTS_INSTANCE_FIELD:
+      severity: 'INFO'
+    findbugs:MWN_MISMATCHED_NOTIFY:
+      severity: 'MAJOR'
+    findbugs:MWN_MISMATCHED_WAIT:
+      severity: 'MAJOR'
+    findbugs:NCR_NOT_PROPERLY_CHECKED_READ:
+      severity: 'MAJOR'
+    findbugs:NM_BAD_EQUAL:
+      severity: 'MAJOR'
+    findbugs:NM_CLASS_NAMING_CONVENTION:
+      severity: 'MAJOR'
+    findbugs:NM_CLASS_NOT_EXCEPTION:
+      severity: 'MAJOR'
+    findbugs:NM_CONFUSING:
+      severity: 'MAJOR'
+    findbugs:NM_FIELD_NAMING_CONVENTION:
+      severity: 'MAJOR'
+    findbugs:NM_FUTURE_KEYWORD_USED_AS_IDENTIFIER:
+      severity: 'MAJOR'
+    findbugs:NM_FUTURE_KEYWORD_USED_AS_MEMBER_IDENTIFIER:
+      severity: 'MAJOR'
+    findbugs:NM_LCASE_HASHCODE:
+      severity: 'MAJOR'
+    findbugs:NM_LCASE_TOSTRING:
+      severity: 'MAJOR'
+    findbugs:NM_METHOD_CONSTRUCTOR_CONFUSION:
+      severity: 'MAJOR'
+    findbugs:NM_METHOD_NAMING_CONVENTION:
+      severity: 'MAJOR'
+    findbugs:NM_SAME_SIMPLE_NAME_AS_INTERFACE:
+      severity: 'MAJOR'
+    findbugs:NM_SAME_SIMPLE_NAME_AS_SUPERCLASS:
+      severity: 'MAJOR'
+    findbugs:NM_VERY_CONFUSING:
+      severity: 'MAJOR'
+    findbugs:NM_VERY_CONFUSING_INTENTIONAL:
+      severity: 'MAJOR'
+    findbugs:NM_WRONG_PACKAGE:
+      severity: 'MAJOR'
+    findbugs:NM_WRONG_PACKAGE_INTENTIONAL:
+      severity: 'MAJOR'
+    findbugs:NN_NAKED_NOTIFY:
+      severity: 'MAJOR'
+    findbugs:NO_NOTIFY_NOT_NOTIFYALL:
+      severity: 'MAJOR'
+    findbugs:NP_ALWAYS_NULL:
+      severity: 'MAJOR'
+    findbugs:NP_ALWAYS_NULL_EXCEPTION:
+      severity: 'MAJOR'
+    findbugs:NP_ARGUMENT_MIGHT_BE_NULL:
+      severity: 'MAJOR'
+    findbugs:NP_BOOLEAN_RETURN_NULL:
+      severity: 'MAJOR'
+    findbugs:NP_CLONE_COULD_RETURN_NULL:
+      severity: 'MAJOR'
+    findbugs:NP_CLOSING_NULL:
+      severity: 'MAJOR'
+    findbugs:NP_DEREFERENCE_OF_READLINE_VALUE:
+      severity: 'INFO'
+    findbugs:NP_EQUALS_SHOULD_HANDLE_NULL_ARGUMENT:
+      severity: 'MAJOR'
+    findbugs:NP_GUARANTEED_DEREF:
+      severity: 'MAJOR'
+    findbugs:NP_GUARANTEED_DEREF_ON_EXCEPTION_PATH:
+      severity: 'MAJOR'
+    findbugs:NP_IMMEDIATE_DEREFERENCE_OF_READLINE:
+      severity: 'INFO'
+    findbugs:NP_LOAD_OF_KNOWN_NULL_VALUE:
+      severity: 'INFO'
+    findbugs:NP_METHOD_PARAMETER_RELAXING_ANNOTATION:
+      severity: 'INFO'
+    findbugs:NP_METHOD_PARAMETER_TIGHTENS_ANNOTATION:
+      severity: 'INFO'
+    findbugs:NP_METHOD_RETURN_RELAXING_ANNOTATION:
+      severity: 'INFO'
+    findbugs:NP_NONNULL_FIELD_NOT_INITIALIZED_IN_CONSTRUCTOR:
+      severity: 'MAJOR'
+    findbugs:NP_NONNULL_PARAM_VIOLATION:
+      severity: 'MAJOR'
+    findbugs:NP_NONNULL_RETURN_VIOLATION:
+      severity: 'MAJOR'
+    findbugs:NP_NULL_INSTANCEOF:
+      severity: 'MAJOR'
+    findbugs:NP_NULL_ON_SOME_PATH:
+      severity: 'MAJOR'
+    findbugs:NP_NULL_ON_SOME_PATH_EXCEPTION:
+      severity: 'MAJOR'
+    findbugs:NP_NULL_ON_SOME_PATH_FROM_RETURN_VALUE:
+      severity: 'INFO'
+    findbugs:NP_NULL_ON_SOME_PATH_MIGHT_BE_INFEASIBLE:
+      severity: 'INFO'
+    findbugs:NP_NULL_PARAM_DEREF:
+      severity: 'MAJOR'
+    findbugs:NP_NULL_PARAM_DEREF_ALL_TARGETS_DANGEROUS:
+      severity: 'MAJOR'
+    findbugs:NP_NULL_PARAM_DEREF_NONVIRTUAL:
+      severity: 'MAJOR'
+    findbugs:NP_OPTIONAL_RETURN_NULL:
+      severity: 'MAJOR'
+    findbugs:NP_PARAMETER_MUST_BE_NONNULL_BUT_MARKED_AS_NULLABLE:
+      severity: 'INFO'
+    findbugs:NP_STORE_INTO_NONNULL_FIELD:
+      severity: 'MAJOR'
+    findbugs:NP_SYNC_AND_NULL_CHECK_FIELD:
+      severity: 'MAJOR'
+    findbugs:NP_TOSTRING_COULD_RETURN_NULL:
+      severity: 'MAJOR'
+    findbugs:NP_UNWRITTEN_FIELD:
+      severity: 'MAJOR'
+    findbugs:NP_UNWRITTEN_PUBLIC_OR_PROTECTED_FIELD:
+      severity: 'INFO'
+    findbugs:NS_DANGEROUS_NON_SHORT_CIRCUIT:
+      severity: 'INFO'
+    findbugs:NS_NON_SHORT_CIRCUIT:
+      severity: 'INFO'
+    findbugs:ODR_OPEN_DATABASE_RESOURCE:
+      severity: 'MAJOR'
+    findbugs:ODR_OPEN_DATABASE_RESOURCE_EXCEPTION_PATH:
+      severity: 'MAJOR'
+    findbugs:OS_OPEN_STREAM:
+      severity: 'MAJOR'
+    findbugs:OS_OPEN_STREAM_EXCEPTION_PATH:
+      severity: 'MAJOR'
+    findbugs:OVERRIDING_METHODS_MUST_INVOKE_SUPER:
+      severity: 'MAJOR'
+    findbugs:PA_PUBLIC_ARRAY_ATTRIBUTE:
+      severity: 'MAJOR'
+    findbugs:PA_PUBLIC_MUTABLE_OBJECT_ATTRIBUTE:
+      severity: 'MAJOR'
+    findbugs:PA_PUBLIC_PRIMITIVE_ATTRIBUTE:
+      severity: 'MAJOR'
+    findbugs:PERM_SUPER_NOT_CALLED_IN_GETPERMISSIONS:
+      severity: 'INFO'
+    findbugs:PI_DO_NOT_REUSE_PUBLIC_IDENTIFIERS_CLASS_NAMES:
+      severity: 'MAJOR'
+    findbugs:PI_DO_NOT_REUSE_PUBLIC_IDENTIFIERS_FIELD_NAMES:
+      severity: 'MAJOR'
+    findbugs:PI_DO_NOT_REUSE_PUBLIC_IDENTIFIERS_LOCAL_VARIABLE_NAMES:
+      severity: 'MAJOR'
+    findbugs:PI_DO_NOT_REUSE_PUBLIC_IDENTIFIERS_METHOD_NAMES:
+      severity: 'MAJOR'
+    findbugs:PS_PUBLIC_SEMAPHORES:
+      severity: 'INFO'
+    findbugs:PT_ABSOLUTE_PATH_TRAVERSAL:
+      severity: 'MAJOR'
+    findbugs:PT_RELATIVE_PATH_TRAVERSAL:
+      severity: 'MAJOR'
+    findbugs:PZLA_PREFER_ZERO_LENGTH_ARRAYS:
+      severity: 'INFO'
+    findbugs:PZ_DONT_REUSE_ENTRY_OBJECTS_IN_ITERATORS:
+      severity: 'MAJOR'
+    findbugs:QBA_QUESTIONABLE_BOOLEAN_ASSIGNMENT:
+      severity: 'MAJOR'
+    findbugs:QF_QUESTIONABLE_FOR_LOOP:
+      severity: 'INFO'
+    findbugs:RANGE_ARRAY_INDEX:
+      severity: 'CRITICAL'
+    findbugs:RANGE_ARRAY_LENGTH:
+      severity: 'CRITICAL'
+    findbugs:RANGE_ARRAY_OFFSET:
+      severity: 'CRITICAL'
+    findbugs:RANGE_STRING_INDEX:
+      severity: 'CRITICAL'
+    findbugs:RCN_REDUNDANT_COMPARISON_OF_NULL_AND_NONNULL_VALUE:
+      severity: 'INFO'
+    findbugs:RCN_REDUNDANT_COMPARISON_TWO_NULL_VALUES:
+      severity: 'INFO'
+    findbugs:RCN_REDUNDANT_NULLCHECK_OF_NONNULL_VALUE:
+      severity: 'INFO'
+    findbugs:RCN_REDUNDANT_NULLCHECK_OF_NULL_VALUE:
+      severity: 'INFO'
+    findbugs:RCN_REDUNDANT_NULLCHECK_WOULD_HAVE_BEEN_A_NPE:
+      severity: 'MAJOR'
+    findbugs:RC_REF_COMPARISON:
+      severity: 'MAJOR'
+    findbugs:RC_REF_COMPARISON_BAD_PRACTICE:
+      severity: 'MAJOR'
+    findbugs:RC_REF_COMPARISON_BAD_PRACTICE_BOOLEAN:
+      severity: 'MAJOR'
+    findbugs:REC_CATCH_EXCEPTION:
+      severity: 'INFO'
+    findbugs:REFLC_REFLECTION_MAY_INCREASE_ACCESSIBILITY_OF_CLASS:
+      severity: 'INFO'
+    findbugs:REFLF_REFLECTION_MAY_INCREASE_ACCESSIBILITY_OF_FIELD:
+      severity: 'INFO'
+    findbugs:RE_BAD_SYNTAX_FOR_REGULAR_EXPRESSION:
+      severity: 'MAJOR'
+    findbugs:RE_CANT_USE_FILE_SEPARATOR_AS_REGULAR_EXPRESSION:
+      severity: 'MAJOR'
+    findbugs:RE_POSSIBLE_UNINTENDED_PATTERN:
+      severity: 'MAJOR'
+    findbugs:RI_REDUNDANT_INTERFACES:
+      severity: 'INFO'
+    findbugs:RR_NOT_CHECKED:
+      severity: 'MAJOR'
+    findbugs:RS_READOBJECT_SYNC:
+      severity: 'MAJOR'
+    findbugs:RU_INVOKE_RUN:
+      severity: 'MAJOR'
+    findbugs:RV_01_TO_INT:
+      severity: 'MAJOR'
+    findbugs:RV_ABSOLUTE_VALUE_OF_HASHCODE:
+      severity: 'MAJOR'
+    findbugs:RV_ABSOLUTE_VALUE_OF_RANDOM_INT:
+      severity: 'MAJOR'
+    findbugs:RV_CHECK_COMPARETO_FOR_SPECIFIC_RETURN_VALUE:
+      severity: 'MAJOR'
+    findbugs:RV_CHECK_FOR_POSITIVE_INDEXOF:
+      severity: 'INFO'
+    findbugs:RV_DONT_JUST_NULL_CHECK_READLINE:
+      severity: 'INFO'
+    findbugs:RV_EXCEPTION_NOT_THROWN:
+      severity: 'MAJOR'
+    findbugs:RV_NEGATING_RESULT_OF_COMPARETO:
+      severity: 'MAJOR'
+    findbugs:RV_REM_OF_HASHCODE:
+      severity: 'INFO'
+    findbugs:RV_REM_OF_RANDOM_INT:
+      severity: 'INFO'
+    findbugs:RV_RETURN_VALUE_IGNORED:
+      severity: 'MAJOR'
+    findbugs:RV_RETURN_VALUE_IGNORED_BAD_PRACTICE:
+      severity: 'MAJOR'
+    findbugs:RV_RETURN_VALUE_IGNORED_INFERRED:
+      severity: 'INFO'
+    findbugs:RV_RETURN_VALUE_IGNORED_NO_SIDE_EFFECT:
+      severity: 'INFO'
+    findbugs:RV_RETURN_VALUE_OF_PUTIFABSENT_IGNORED:
+      severity: 'MAJOR'
+    findbugs:RpC_REPEATED_CONDITIONAL_TEST:
+      severity: 'MAJOR'
+    findbugs:SA_FIELD_DOUBLE_ASSIGNMENT:
+      severity: 'INFO'
+    findbugs:SA_FIELD_SELF_ASSIGNMENT:
+      severity: 'MAJOR'
+    findbugs:SA_FIELD_SELF_COMPARISON:
+      severity: 'MAJOR'
+    findbugs:SA_FIELD_SELF_COMPUTATION:
+      severity: 'MAJOR'
+    findbugs:SA_LOCAL_DOUBLE_ASSIGNMENT:
+      severity: 'INFO'
+    findbugs:SA_LOCAL_SELF_ASSIGNMENT:
+      severity: 'INFO'
+    findbugs:SA_LOCAL_SELF_ASSIGNMENT_INSTEAD_OF_FIELD:
+      severity: 'MAJOR'
+    findbugs:SA_LOCAL_SELF_COMPARISON:
+      severity: 'MAJOR'
+    findbugs:SA_LOCAL_SELF_COMPUTATION:
+      severity: 'MAJOR'
+    findbugs:SBSC_USE_STRINGBUFFER_CONCATENATION:
+      severity: 'MAJOR'
+    findbugs:SC_START_IN_CTOR:
+      severity: 'MAJOR'
+    findbugs:SE_BAD_FIELD:
+      severity: 'MAJOR'
+    findbugs:SE_BAD_FIELD_INNER_CLASS:
+      severity: 'MAJOR'
+    findbugs:SE_BAD_FIELD_STORE:
+      severity: 'MAJOR'
+    findbugs:SE_COMPARATOR_SHOULD_BE_SERIALIZABLE:
+      severity: 'MAJOR'
+    findbugs:SE_INNER_CLASS:
+      severity: 'MAJOR'
+    findbugs:SE_METHOD_MUST_BE_PRIVATE:
+      severity: 'MAJOR'
+    findbugs:SE_NONFINAL_SERIALVERSIONID:
+      severity: 'MAJOR'
+    findbugs:SE_NONLONG_SERIALVERSIONID:
+      severity: 'MAJOR'
+    findbugs:SE_NONSTATIC_SERIALVERSIONID:
+      severity: 'MAJOR'
+    findbugs:SE_NO_SERIALVERSIONID:
+      severity: 'MAJOR'
+    findbugs:SE_NO_SUITABLE_CONSTRUCTOR:
+      severity: 'MAJOR'
+    findbugs:SE_NO_SUITABLE_CONSTRUCTOR_FOR_EXTERNALIZATION:
+      severity: 'MAJOR'
+    findbugs:SE_PREVENT_EXT_OBJ_OVERWRITE:
+      severity: 'MAJOR'
+    findbugs:SE_PRIVATE_READ_RESOLVE_NOT_INHERITED:
+      severity: 'INFO'
+    findbugs:SE_READ_RESOLVE_IS_STATIC:
+      severity: 'MAJOR'
+    findbugs:SE_READ_RESOLVE_MUST_RETURN_OBJECT:
+      severity: 'MAJOR'
+    findbugs:SE_TRANSIENT_FIELD_NOT_RESTORED:
+      severity: 'MAJOR'
+    findbugs:SE_TRANSIENT_FIELD_OF_NONSERIALIZABLE_CLASS:
+      severity: 'INFO'
+    findbugs:SF_DEAD_STORE_DUE_TO_SWITCH_FALLTHROUGH:
+      severity: 'MAJOR'
+    findbugs:SF_DEAD_STORE_DUE_TO_SWITCH_FALLTHROUGH_TO_THROW:
+      severity: 'MAJOR'
+    findbugs:SF_SWITCH_FALLTHROUGH:
+      severity: 'INFO'
+    findbugs:SF_SWITCH_NO_DEFAULT:
+      severity: 'INFO'
+    findbugs:SIC_INNER_SHOULD_BE_STATIC:
+      severity: 'MAJOR'
+    findbugs:SIC_INNER_SHOULD_BE_STATIC_ANON:
+      severity: 'MAJOR'
+    findbugs:SIC_INNER_SHOULD_BE_STATIC_NEEDS_THIS:
+      severity: 'MAJOR'
+    findbugs:SIC_THREADLOCAL_DEADLY_EMBRACE:
+      severity: 'MAJOR'
+    findbugs:SING_SINGLETON_GETTER_NOT_SYNCHRONIZED:
+      severity: 'MAJOR'
+    findbugs:SING_SINGLETON_HAS_NONPRIVATE_CONSTRUCTOR:
+      severity: 'MAJOR'
+    findbugs:SING_SINGLETON_IMPLEMENTS_CLONEABLE:
+      severity: 'MAJOR'
+    findbugs:SING_SINGLETON_IMPLEMENTS_CLONE_METHOD:
+      severity: 'MAJOR'
+    findbugs:SING_SINGLETON_IMPLEMENTS_SERIALIZABLE:
+      severity: 'MAJOR'
+    findbugs:SING_SINGLETON_INDIRECTLY_IMPLEMENTS_CLONEABLE:
+      severity: 'MAJOR'
+    findbugs:SIO_SUPERFLUOUS_INSTANCEOF:
+      severity: 'MAJOR'
+    findbugs:SI_INSTANCE_BEFORE_FINALS_ASSIGNED:
+      severity: 'MAJOR'
+    findbugs:SP_SPIN_ON_FIELD:
+      severity: 'MAJOR'
+    findbugs:SQL_BAD_PREPARED_STATEMENT_ACCESS:
+      severity: 'MAJOR'
+    findbugs:SQL_BAD_RESULTSET_ACCESS:
+      severity: 'MAJOR'
+    findbugs:SQL_NONCONSTANT_STRING_PASSED_TO_EXECUTE:
+      severity: 'MAJOR'
+    findbugs:SQL_PREPARED_STATEMENT_GENERATED_FROM_NONCONSTANT_STRING:
+      severity: 'MAJOR'
+    findbugs:SR_NOT_CHECKED:
+      severity: 'MAJOR'
+    findbugs:SSD_DO_NOT_USE_INSTANCE_LOCK_ON_SHARED_STATIC_DATA:
+      severity: 'MAJOR'
+    findbugs:SS_SHOULD_BE_STATIC:
+      severity: 'MAJOR'
+    findbugs:STCAL_INVOKE_ON_STATIC_CALENDAR_INSTANCE:
+      severity: 'MAJOR'
+    findbugs:STCAL_INVOKE_ON_STATIC_DATE_FORMAT_INSTANCE:
+      severity: 'MAJOR'
+    findbugs:STCAL_STATIC_CALENDAR_INSTANCE:
+      severity: 'MAJOR'
+    findbugs:STCAL_STATIC_SIMPLE_DATE_FORMAT_INSTANCE:
+      severity: 'MAJOR'
+    findbugs:STI_INTERRUPTED_ON_CURRENTTHREAD:
+      severity: 'MAJOR'
+    findbugs:STI_INTERRUPTED_ON_UNKNOWNTHREAD:
+      severity: 'MAJOR'
+    findbugs:ST_WRITE_TO_STATIC_FROM_INSTANCE_METHOD:
+      severity: 'INFO'
+    findbugs:SWL_SLEEP_WITH_LOCK_HELD:
+      severity: 'MAJOR'
+    findbugs:SW_SWING_METHODS_INVOKED_IN_SWING_THREAD:
+      severity: 'MAJOR'
+    findbugs:THROWS_METHOD_THROWS_CLAUSE_BASIC_EXCEPTION:
+      severity: 'MAJOR'
+    findbugs:THROWS_METHOD_THROWS_CLAUSE_THROWABLE:
+      severity: 'MAJOR'
+    findbugs:THROWS_METHOD_THROWS_RUNTIMEEXCEPTION:
+      severity: 'MAJOR'
+    findbugs:TLW_TWO_LOCK_WAIT:
+      severity: 'MAJOR'
+    findbugs:TQ_ALWAYS_VALUE_USED_WHERE_NEVER_REQUIRED:
+      severity: 'MAJOR'
+    findbugs:TQ_COMPARING_VALUES_WITH_INCOMPATIBLE_TYPE_QUALIFIERS:
+      severity: 'MAJOR'
+    findbugs:TQ_EXPLICIT_UNKNOWN_SOURCE_VALUE_REACHES_ALWAYS_SINK:
+      severity: 'INFO'
+    findbugs:TQ_EXPLICIT_UNKNOWN_SOURCE_VALUE_REACHES_NEVER_SINK:
+      severity: 'INFO'
+    findbugs:TQ_MAYBE_SOURCE_VALUE_REACHES_ALWAYS_SINK:
+      severity: 'MAJOR'
+    findbugs:TQ_MAYBE_SOURCE_VALUE_REACHES_NEVER_SINK:
+      severity: 'MAJOR'
+    findbugs:TQ_NEVER_VALUE_USED_WHERE_ALWAYS_REQUIRED:
+      severity: 'MAJOR'
+    findbugs:TQ_UNKNOWN_VALUE_USED_WHERE_ALWAYS_STRICTLY_REQUIRED:
+      severity: 'MAJOR'
+    findbugs:UCF_USELESS_CONTROL_FLOW:
+      severity: 'INFO'
+    findbugs:UCF_USELESS_CONTROL_FLOW_NEXT_LINE:
+      severity: 'INFO'
+    findbugs:UC_USELESS_CONDITION:
+      severity: 'INFO'
+    findbugs:UC_USELESS_CONDITION_TYPE:
+      severity: 'INFO'
+    findbugs:UC_USELESS_OBJECT:
+      severity: 'INFO'
+    findbugs:UC_USELESS_OBJECT_STACK:
+      severity: 'INFO'
+    findbugs:UC_USELESS_VOID_METHOD:
+      severity: 'INFO'
+    findbugs:UG_SYNC_SET_UNSYNC_GET:
+      severity: 'MAJOR'
+    findbugs:UI_INHERITANCE_UNSAFE_GETRESOURCE:
+      severity: 'MAJOR'
+    findbugs:UL_UNRELEASED_LOCK:
+      severity: 'MAJOR'
+    findbugs:UL_UNRELEASED_LOCK_EXCEPTION_PATH:
+      severity: 'MAJOR'
+    findbugs:UMAC_UNCALLABLE_METHOD_OF_ANONYMOUS_CLASS:
+      severity: 'MAJOR'
+    findbugs:UM_UNNECESSARY_MATH:
+      severity: 'MAJOR'
+    findbugs:UNS_UNSAFE_CALL:
+      severity: 'MAJOR'
+    findbugs:UPM_UNCALLED_PRIVATE_METHOD:
+      severity: 'MAJOR'
+    findbugs:URF_UNREAD_FIELD:
+      severity: 'MAJOR'
+    findbugs:URF_UNREAD_PUBLIC_OR_PROTECTED_FIELD:
+      severity: 'INFO'
+    findbugs:UR_UNINIT_READ:
+      severity: 'MAJOR'
+    findbugs:UR_UNINIT_READ_CALLED_FROM_SUPER_CONSTRUCTOR:
+      severity: 'MAJOR'
+    findbugs:USBC_UNSAFE_SYNCHRONIZATION_WITH_ACCESSIBLE_BACKING_COLLECTION:
+      severity: 'MAJOR'
+    findbugs:USBC_UNSAFE_SYNCHRONIZATION_WITH_BACKING_COLLECTION:
+      severity: 'MAJOR'
+    findbugs:USBC_UNSAFE_SYNCHRONIZATION_WITH_INHERITABLE_BACKING_COLLECTION:
+      severity: 'MAJOR'
+    findbugs:USC_POTENTIAL_SECURITY_CHECK_BASED_ON_UNTRUSTED_SOURCE:
+      severity: 'INFO'
+    findbugs:USM_USELESS_ABSTRACT_METHOD:
+      severity: 'INFO'
+    findbugs:USM_USELESS_SUBCLASS_METHOD:
+      severity: 'INFO'
+    findbugs:USO_UNSAFE_ACCESSIBLE_OBJECT_SYNCHRONIZATION:
+      severity: 'MAJOR'
+    findbugs:USO_UNSAFE_EXPOSED_OBJECT_SYNCHRONIZATION:
+      severity: 'MAJOR'
+    findbugs:USO_UNSAFE_INHERITABLE_OBJECT_SYNCHRONIZATION:
+      severity: 'MAJOR'
+    findbugs:USO_UNSAFE_METHOD_SYNCHRONIZATION:
+      severity: 'MAJOR'
+    findbugs:USO_UNSAFE_OBJECT_SYNCHRONIZATION:
+      severity: 'MAJOR'
+    findbugs:USO_UNSAFE_STATIC_METHOD_SYNCHRONIZATION:
+      severity: 'MAJOR'
+    findbugs:US_USELESS_SUPPRESSION_ON_CLASS:
+      severity: 'INFO'
+    findbugs:US_USELESS_SUPPRESSION_ON_FIELD:
+      severity: 'INFO'
+    findbugs:US_USELESS_SUPPRESSION_ON_METHOD:
+      severity: 'INFO'
+    findbugs:US_USELESS_SUPPRESSION_ON_METHOD_PARAMETER:
+      severity: 'INFO'
+    findbugs:US_USELESS_SUPPRESSION_ON_PACKAGE:
+      severity: 'INFO'
+    findbugs:UUF_UNUSED_FIELD:
+      severity: 'MAJOR'
+    findbugs:UUF_UNUSED_PUBLIC_OR_PROTECTED_FIELD:
+      severity: 'INFO'
+    findbugs:UWF_FIELD_NOT_INITIALIZED_IN_CONSTRUCTOR:
+      severity: 'INFO'
+    findbugs:UWF_NULL_FIELD:
+      severity: 'MAJOR'
+    findbugs:UWF_UNWRITTEN_FIELD:
+      severity: 'MAJOR'
+    findbugs:UWF_UNWRITTEN_PUBLIC_OR_PROTECTED_FIELD:
+      severity: 'INFO'
+    findbugs:UW_UNCOND_WAIT:
+      severity: 'MAJOR'
+    findbugs:VA_FORMAT_STRING_USES_NEWLINE:
+      severity: 'MAJOR'
+    findbugs:VA_PRIMITIVE_ARRAY_PASSED_TO_OBJECT_VARARG:
+      severity: 'MAJOR'
+    findbugs:VO_VOLATILE_INCREMENT:
+      severity: 'MAJOR'
+    findbugs:VO_VOLATILE_REFERENCE_TO_ARRAY:
+      severity: 'MAJOR'
+    findbugs:VR_UNRESOLVABLE_REFERENCE:
+      severity: 'MAJOR'
+    findbugs:VSC_VULNERABLE_SECURITY_CHECK_METHODS:
+      severity: 'INFO'
+    findbugs:WA_AWAIT_NOT_IN_LOOP:
+      severity: 'MAJOR'
+    findbugs:WA_NOT_IN_LOOP:
+      severity: 'MAJOR'
+    findbugs:WL_USING_GETCLASS_RATHER_THAN_CLASS_LITERAL:
+      severity: 'MAJOR'
+    findbugs:WMI_WRONG_MAP_ITERATOR:
+      severity: 'MAJOR'
+    findbugs:WS_WRITEOBJECT_SYNC:
+      severity: 'MAJOR'
+    findbugs:XFB_XML_FACTORY_BYPASS:
+      severity: 'INFO'
+    findbugs:XSS_REQUEST_PARAMETER_TO_SEND_ERROR:
+      severity: 'MAJOR'
+    findbugs:XSS_REQUEST_PARAMETER_TO_SERVLET_WRITER:
+      severity: 'MAJOR'
+    findsecbugs:ANDROID_BROADCAST:
+      severity: 'INFO'
+    findsecbugs:ANDROID_EXTERNAL_FILE_ACCESS:
+      severity: 'MAJOR'
+    findsecbugs:ANDROID_GEOLOCATION:
+      severity: 'INFO'
+    findsecbugs:ANDROID_WEB_VIEW_JAVASCRIPT:
+      severity: 'INFO'
+    findsecbugs:ANDROID_WEB_VIEW_JAVASCRIPT_INTERFACE:
+      severity: 'INFO'
+    findsecbugs:ANDROID_WORLD_WRITABLE:
+      severity: 'MAJOR'
+    findsecbugs:AWS_QUERY_INJECTION:
+      severity: 'CRITICAL'
+    findsecbugs:BAD_HEXA_CONVERSION:
+      severity: 'MAJOR'
+    findsecbugs:BEAN_PROPERTY_INJECTION:
+      severity: 'CRITICAL'
+    findsecbugs:BLOWFISH_KEY_SIZE:
+      severity: 'MAJOR'
+    findsecbugs:CIPHER_INTEGRITY:
+      severity: 'MAJOR'
+    findsecbugs:COMMAND_INJECTION:
+      severity: 'CRITICAL'
+    findsecbugs:COOKIE_PERSISTENT:
+      severity: 'MAJOR'
+    findsecbugs:COOKIE_USAGE:
+      severity: 'INFO'
+    findsecbugs:CRLF_INJECTION_LOGS:
+      severity: 'INFO'
+    findsecbugs:CUSTOM_MESSAGE_DIGEST:
+      severity: 'MAJOR'
+    findsecbugs:DANGEROUS_PERMISSION_COMBINATION:
+      severity: 'CRITICAL'
+    findsecbugs:DEFAULT_HTTP_CLIENT:
+      severity: 'MAJOR'
+    findsecbugs:DESERIALIZATION_GADGET:
+      severity: 'INFO'
+    findsecbugs:DES_USAGE:
+      severity: 'MAJOR'
+    findsecbugs:ECB_MODE:
+      severity: 'MAJOR'
+    findsecbugs:EL_INJECTION:
+      severity: 'CRITICAL'
+    findsecbugs:ENTITY_LEAK:
+      severity: 'MAJOR'
+    findsecbugs:ENTITY_MASS_ASSIGNMENT:
+      severity: 'MAJOR'
+    findsecbugs:ESAPI_ENCRYPTOR:
+      severity: 'INFO'
+    findsecbugs:EXTERNAL_CONFIG_CONTROL:
+      severity: 'INFO'
+    findsecbugs:FILE_UPLOAD_FILENAME:
+      severity: 'INFO'
+    findsecbugs:FORMAT_STRING_MANIPULATION:
+      severity: 'INFO'
+    findsecbugs:GROOVY_SHELL:
+      severity: 'CRITICAL'
+    findsecbugs:HARD_CODE_KEY:
+      severity: 'MAJOR'
+    findsecbugs:HARD_CODE_PASSWORD:
+      severity: 'MAJOR'
+    findsecbugs:HAZELCAST_SYMMETRIC_ENCRYPTION:
+      severity: 'MAJOR'
+    findsecbugs:HTTPONLY_COOKIE:
+      severity: 'MAJOR'
+    findsecbugs:HTTP_PARAMETER_POLLUTION:
+      severity: 'MAJOR'
+    findsecbugs:HTTP_RESPONSE_SPLITTING:
+      severity: 'INFO'
+    findsecbugs:IMPROPER_UNICODE:
+      severity: 'CRITICAL'
+    findsecbugs:INFORMATION_EXPOSURE_THROUGH_AN_ERROR_MESSAGE:
+      severity: 'INFO'
+    findsecbugs:INSECURE_COOKIE:
+      severity: 'MAJOR'
+    findsecbugs:INSECURE_SMTP_SSL:
+      severity: 'MAJOR'
+    findsecbugs:JACKSON_UNSAFE_DESERIALIZATION:
+      severity: 'CRITICAL'
+    findsecbugs:JAXRS_ENDPOINT:
+      severity: 'INFO'
+    findsecbugs:JAXWS_ENDPOINT:
+      severity: 'INFO'
+    findsecbugs:LDAP_ANONYMOUS:
+      severity: 'MAJOR'
+    findsecbugs:LDAP_ENTRY_POISONING:
+      severity: 'CRITICAL'
+    findsecbugs:LDAP_INJECTION:
+      severity: 'CRITICAL'
+    findsecbugs:MALICIOUS_XSLT:
+      severity: 'CRITICAL'
+    findsecbugs:MODIFICATION_AFTER_VALIDATION:
+      severity: 'MAJOR'
+    findsecbugs:NORMALIZATION_AFTER_VALIDATION:
+      severity: 'MAJOR'
+    findsecbugs:NULL_CIPHER:
+      severity: 'MAJOR'
+    findsecbugs:OBJECT_DESERIALIZATION:
+      severity: 'CRITICAL'
+    findsecbugs:OGNL_INJECTION:
+      severity: 'CRITICAL'
+    findsecbugs:OVERLY_PERMISSIVE_FILE_PERMISSION:
+      severity: 'MAJOR'
+    findsecbugs:PADDING_ORACLE:
+      severity: 'MAJOR'
+    findsecbugs:PATH_TRAVERSAL_IN:
+      severity: 'MAJOR'
+    findsecbugs:PATH_TRAVERSAL_OUT:
+      severity: 'MAJOR'
+    findsecbugs:PERMISSIVE_CORS:
+      severity: 'MAJOR'
+    findsecbugs:PLAY_UNVALIDATED_REDIRECT:
+      severity: 'MAJOR'
+    findsecbugs:POTENTIAL_XML_INJECTION:
+      severity: 'CRITICAL'
+    findsecbugs:PREDICTABLE_RANDOM:
+      severity: 'MAJOR'
+    findsecbugs:REDOS:
+      severity: 'MAJOR'
+    findsecbugs:REQUESTDISPATCHER_FILE_DISCLOSURE:
+      severity: 'MAJOR'
+    findsecbugs:RPC_ENABLED_EXTENSIONS:
+      severity: 'CRITICAL'
+    findsecbugs:RSA_KEY_SIZE:
+      severity: 'MAJOR'
+    findsecbugs:RSA_NO_PADDING:
+      severity: 'MAJOR'
+    findsecbugs:SAML_IGNORE_COMMENTS:
+      severity: 'CRITICAL'
+    findsecbugs:SCRIPT_ENGINE_INJECTION:
+      severity: 'CRITICAL'
+    findsecbugs:SEAM_LOG_INJECTION:
+      severity: 'CRITICAL'
+    findsecbugs:SERVLET_CONTENT_TYPE:
+      severity: 'INFO'
+    findsecbugs:SERVLET_HEADER:
+      severity: 'INFO'
+    findsecbugs:SERVLET_HEADER_REFERER:
+      severity: 'INFO'
+    findsecbugs:SERVLET_HEADER_USER_AGENT:
+      severity: 'INFO'
+    findsecbugs:SERVLET_PARAMETER:
+      severity: 'INFO'
+    findsecbugs:SERVLET_QUERY_STRING:
+      severity: 'INFO'
+    findsecbugs:SERVLET_SERVER_NAME:
+      severity: 'INFO'
+    findsecbugs:SERVLET_SESSION_ID:
+      severity: 'INFO'
+    findsecbugs:SMTP_HEADER_INJECTION:
+      severity: 'MAJOR'
+    findsecbugs:SPEL_INJECTION:
+      severity: 'CRITICAL'
+    findsecbugs:SPRING_CSRF_PROTECTION_DISABLED:
+      severity: 'MAJOR'
+    findsecbugs:SPRING_CSRF_UNRESTRICTED_REQUEST_MAPPING:
+      severity: 'MAJOR'
+    findsecbugs:SPRING_ENDPOINT:
+      severity: 'INFO'
+    findsecbugs:SPRING_FILE_DISCLOSURE:
+      severity: 'MAJOR'
+    findsecbugs:SPRING_UNVALIDATED_REDIRECT:
+      severity: 'MAJOR'
+    findsecbugs:SQL_INJECTION:
+      severity: 'CRITICAL'
+    findsecbugs:SQL_INJECTION_ANDROID:
+      severity: 'CRITICAL'
+    findsecbugs:SQL_INJECTION_HIBERNATE:
+      severity: 'CRITICAL'
+    findsecbugs:SQL_INJECTION_JDBC:
+      severity: 'CRITICAL'
+    findsecbugs:SQL_INJECTION_JDO:
+      severity: 'CRITICAL'
+    findsecbugs:SQL_INJECTION_JPA:
+      severity: 'CRITICAL'
+    findsecbugs:SQL_INJECTION_SPRING_JDBC:
+      severity: 'CRITICAL'
+    findsecbugs:SQL_INJECTION_TURBINE:
+      severity: 'CRITICAL'
+    findsecbugs:SQL_INJECTION_VERTX:
+      severity: 'CRITICAL'
+    findsecbugs:SSL_CONTEXT:
+      severity: 'MAJOR'
+    findsecbugs:STATIC_IV:
+      severity: 'MAJOR'
+    findsecbugs:STRUTS1_ENDPOINT:
+      severity: 'INFO'
+    findsecbugs:STRUTS2_ENDPOINT:
+      severity: 'INFO'
+    findsecbugs:STRUTS_FILE_DISCLOSURE:
+      severity: 'MAJOR'
+    findsecbugs:STRUTS_FORM_VALIDATION:
+      severity: 'INFO'
+    findsecbugs:TAPESTRY_ENDPOINT:
+      severity: 'INFO'
+    findsecbugs:TDES_USAGE:
+      severity: 'MAJOR'
+    findsecbugs:TEMPLATE_INJECTION_FREEMARKER:
+      severity: 'CRITICAL'
+    findsecbugs:TEMPLATE_INJECTION_PEBBLE:
+      severity: 'CRITICAL'
+    findsecbugs:TEMPLATE_INJECTION_VELOCITY:
+      severity: 'CRITICAL'
+    findsecbugs:TRUST_BOUNDARY_VIOLATION:
+      severity: 'MAJOR'
+    findsecbugs:UNENCRYPTED_SERVER_SOCKET:
+      severity: 'MAJOR'
+    findsecbugs:UNENCRYPTED_SOCKET:
+      severity: 'MAJOR'
+    findsecbugs:UNSAFE_HASH_EQUALS:
+      severity: 'MAJOR'
+    findsecbugs:UNVALIDATED_REDIRECT:
+      severity: 'MAJOR'
+    findsecbugs:URLCONNECTION_SSRF_FD:
+      severity: 'MAJOR'
+    findsecbugs:URL_REWRITING:
+      severity: 'MAJOR'
+    findsecbugs:WEAK_FILENAMEUTILS:
+      severity: 'INFO'
+    findsecbugs:WEAK_HOSTNAME_VERIFIER:
+      severity: 'MAJOR'
+    findsecbugs:WEAK_MESSAGE_DIGEST_MD5:
+      severity: 'MAJOR'
+    findsecbugs:WEAK_MESSAGE_DIGEST_SHA1:
+      severity: 'MAJOR'
+    findsecbugs:WEAK_TRUST_MANAGER:
+      severity: 'MAJOR'
+    findsecbugs:WICKET_ENDPOINT:
+      severity: 'INFO'
+    findsecbugs:WICKET_XSS1:
+      severity: 'MAJOR'
+    findsecbugs:XML_DECODER:
+      severity: 'CRITICAL'
+    findsecbugs:XPATH_INJECTION:
+      severity: 'CRITICAL'
+    findsecbugs:XSS_REQUEST_WRAPPER:
+      severity: 'MAJOR'
+    findsecbugs:XSS_SERVLET:
+      severity: 'MAJOR'
+    findsecbugs:XXE_DOCUMENT:
+      severity: 'CRITICAL'
+    findsecbugs:XXE_DTD_TRANSFORM_FACTORY:
+      severity: 'CRITICAL'
+    findsecbugs:XXE_SAXPARSER:
+      severity: 'CRITICAL'
+    findsecbugs:XXE_SCHEMA_FACTORY:
+      severity: 'CRITICAL'
+    findsecbugs:XXE_VALIDATOR:
+      severity: 'CRITICAL'
+    findsecbugs:XXE_XMLREADER:
+      severity: 'CRITICAL'
+    findsecbugs:XXE_XMLSTREAMREADER:
+      severity: 'CRITICAL'
+    findsecbugs:XXE_XPATH:
+      severity: 'CRITICAL'
+    findsecbugs:XXE_XSLT_TRANSFORM_FACTORY:
+      severity: 'CRITICAL'
+    java:NoSonar:
+      severity: 'CRITICAL'
+    java:S103:
+      severity: 'MINOR'
+      params: 'maximumLineLength="120"'
+    java:S104:
+      severity: 'MAJOR'
+      params: 'Max="1000"'
+    java:S105:
+      severity: 'MINOR'
+    java:S109:
+      severity: 'MAJOR'
+      params: 'Authorized numbers="-1,0,1,2"'
+    java:S1105:
+      severity: 'MINOR'
+    java:S1107:
+      severity: 'MINOR'
+    java:S1109:
+      severity: 'MINOR'
+    java:S1120:
+      severity: 'MINOR'
+      params: 'indentationLevel="4"'
+    java:S1132:
+      severity: 'MINOR'
+    java:S1147:
+      severity: 'BLOCKER'
+    java:S115:
+      severity: 'MINOR'
+      params: 'format="^[A-Z][A-Z0-9]*(_[A-Z0-9]+)*$"'
+    java:S1151:
+      severity: 'MAJOR'
+      params: 'max="5"'
+    java:S1160:
+      severity: 'MAJOR'
+    java:S1166:
+      severity: 'MAJOR'
+      params: 'exceptions="java.lang.InterruptedException, java.lang.NumberFormatException, java.lang.NoSuchMethodException, java.text.ParseException, java.net.MalformedURLException, java.time.format.DateTimeParseException"'
+    java:S1188:
+      severity: 'MAJOR'
+      params: 'Max="20"'
+    java:S1194:
+      severity: 'MAJOR'
+    java:S121:
+      severity: 'CRITICAL'
+    java:S1213:
+      severity: 'MINOR'
+    java:S122:
+      severity: 'MINOR'
+    java:S1244:
+      severity: 'MAJOR'
+    java:S1309:
+      severity: 'INFO'
+    java:S1310:
+      severity: 'CRITICAL'
+    java:S1312:
+      severity: 'MINOR'
+      params: 'format="LOG(?:GER)?"'
+    java:S1314:
+      severity: 'BLOCKER'
+    java:S1315:
+      severity: 'CRITICAL'
+    java:S134:
+      severity: 'CRITICAL'
+      params: 'max="3"'
+    java:S138:
+      severity: 'MAJOR'
+      params: 'max="100"'
+    java:S1452:
+      severity: 'MAJOR'
+    java:S1541:
+      severity: 'CRITICAL'
+      params: 'Threshold="9"'
+    java:S1695:
+      severity: 'MAJOR'
+    java:S1696:
+      severity: 'MAJOR'
+    java:S1698:
+      severity: 'MINOR'
+    java:S1699:
+      severity: 'CRITICAL'
+    java:S1711:
+      severity: 'MAJOR'
+    java:S1939:
+      severity: 'MINOR'
+    java:S1941:
+      severity: 'MINOR'
+    java:S1943:
+      severity: 'MINOR'
+    java:S1996:
+      severity: 'MAJOR'
+    java:S2059:
+      severity: 'MINOR'
+    java:S2063:
+      severity: 'CRITICAL'
+    java:S2096:
+      severity: 'BLOCKER'
+    java:S2141:
+      severity: 'MAJOR'
+    java:S2156:
+      severity: 'MINOR'
+    java:S2162:
+      severity: 'MINOR'
+    java:S2164:
+      severity: 'MINOR'
+    java:S2208:
+      severity: 'CRITICAL'
+    java:S2221:
+      severity: 'MINOR'
+    java:S2250:
+      severity: 'MINOR'
+    java:S2260:
+      severity: 'MAJOR'
+    java:S2301:
+      severity: 'MAJOR'
+    java:S2308:
+      severity: 'MAJOR'
+    java:S2309:
+      severity: 'MINOR'
+    java:S2333:
+      severity: 'MINOR'
+    java:S2384:
+      severity: 'MINOR'
+    java:S2444:
+      severity: 'CRITICAL'
+    java:S2693:
+      severity: 'BLOCKER'
+    java:S2694:
+      severity: 'MAJOR'
+    java:S2701:
+      severity: 'MINOR'
+    java:S2974:
+      severity: 'MINOR'
+    java:S3306:
+      severity: 'MAJOR'
+    java:S3437:
+      severity: 'MINOR'
+    java:S3553:
+      severity: 'MAJOR'
+    java:S3750:
+      severity: 'MAJOR'
+    java:S818:
+      severity: 'MINOR'
+      params: 'checkOnlyLong="false"'
+    java:S864:
+      severity: 'MAJOR'
+    java:S881:
+      severity: 'MAJOR'
+    java:S888:
+      severity: 'CRITICAL'
