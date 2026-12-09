@@ -227,7 +227,7 @@ The repository provides a wide range of pre-configured add-ons for Kubernetes cl
 | redis-operator               | 3.3.0     | 1.3.0        | redis-operator         | False             | False    |
 | report-portal                | 26.10.26  | 26.0.7       | report-portal          | False             | False    |
 | sonar                        | 2025.3.1  | 2025.3.1     | sonar                  | False             | False    |
-| sonar-operator               | 3.4.0     | 3.4.0        | sonar                  | False             | False    |
+| sonar-operator               | 3.5.0     | 3.5.0        | sonar                  | False             | False    |
 | storage-class                | N/A       | N/A          | N/A                    | N/A               | False    |
 | tekton                       | N/A       | N/A          | tekton-pipelines       | False             | False    |
 | tekton-custom-task           | 0.2.0     | 0.2.0        | krci                   | False             | False    |
