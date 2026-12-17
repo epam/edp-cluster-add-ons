@@ -205,7 +205,7 @@ The repository provides a wide range of pre-configured add-ons for Kubernetes cl
 | krakend                      | 0.1.36    | 2.7.2        | krci-krakend           | False             | False    |
 | krci-audit                   | 0.3.0     | 0.3.0        | krci-audit             | True              | False    |
 | krci-cache                   | 0.7.0     | 0.7.0        | krci-cache             | False             | False    |
-| krci-env-daemon              | 0.1.0     | 0.1.0        | krci-env-daemon        | True              | False    |
+| krci-env-daemon              | 0.2.0     | 0.2.0        | krci-env-daemon        | True              | False    |
 | krci-events                  | 0.1.0     | 0.1.0        | argo-events            | False             | False    |
 | krci-security-operator       | 0.4.0     | 0.4.0        | krci-security          | True              | False    |
 | kuberocketci-pipelines       | N/A       | N/A          | krci                   | False             | False    |
