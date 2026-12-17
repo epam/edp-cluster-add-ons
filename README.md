@@ -230,7 +230,7 @@ The repository provides a wide range of pre-configured add-ons for Kubernetes cl
 | sonar-operator               | 3.5.0     | 3.5.0        | sonar                  | False             | False    |
 | storage-class                | N/A       | N/A          | N/A                    | N/A               | False    |
 | tekton                       | N/A       | N/A          | tekton-pipelines       | False             | False    |
-| tekton-custom-task           | 0.2.0     | 0.2.0        | krci                   | False             | False    |
+| tekton-custom-task           | 0.3.0     | 0.3.0        | krci                   | False             | False    |
 | tekton-dashboard             | 0.52.0    | 0.52.0       | krci                   | False             | False    |
 | tekton-monitoring            | 0.1.0     | 0.1.0        | tekton-pipelines       | False             | False    |
 | trivy-operator               | 0.37.0    | 0.35.0       | trivy-system           | True              | False    |
