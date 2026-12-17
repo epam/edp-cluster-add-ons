@@ -227,7 +227,7 @@ kuberocketci-pipelines:
   createNamespace: false
   enable: false
   namespace: krci
-  repoUrl: ssh://git@github.com:22/epmd-edp/helm-helm-pipeline.git
+  repoUrl: ssh://git@github.com:22/KubeRocketCI/tmpl-helm-helm-pipeline.git
 
 kuberocketci-rbac:
   createNamespace: false

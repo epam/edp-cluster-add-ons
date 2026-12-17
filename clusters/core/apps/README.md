@@ -113,7 +113,7 @@ EDP Cluster Addons that extend the Kubernetes Cluster Functionality
 | kuberocketci-pipelines.createNamespace | bool | `false` |  |
 | kuberocketci-pipelines.enable | bool | `false` |  |
 | kuberocketci-pipelines.namespace | string | `"krci"` |  |
-| kuberocketci-pipelines.repoUrl | string | `"ssh://git@github.com:22/epmd-edp/helm-helm-pipeline.git"` |  |
+| kuberocketci-pipelines.repoUrl | string | `"ssh://git@github.com:22/KubeRocketCI/tmpl-helm-helm-pipeline.git"` |  |
 | kuberocketci-rbac.createNamespace | bool | `false` |  |
 | kuberocketci-rbac.enable | bool | `false` |  |
 | kuberocketci-rbac.namespace | string | `"krci-security"` |  |
