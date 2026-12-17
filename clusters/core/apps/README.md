@@ -94,9 +94,6 @@ EDP Cluster Addons that extend the Kubernetes Cluster Functionality
 | keycloak.createNamespace | bool | `false` |  |
 | keycloak.enable | bool | `false` |  |
 | keycloak.namespace | string | `"security"` |  |
-| krakend.createNamespace | bool | `false` |  |
-| krakend.enable | bool | `false` |  |
-| krakend.namespace | string | `"krci-krakend"` |  |
 | krci-audit.createNamespace | bool | `true` |  |
 | krci-audit.enable | bool | `false` |  |
 | krci-audit.namespace | string | `"krci-audit"` |  |
