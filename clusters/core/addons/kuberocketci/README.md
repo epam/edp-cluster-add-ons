@@ -29,6 +29,7 @@ A Helm chart for KubeRocketCI Platform
 | edp-install.edp-tekton.enabled | bool | `true` |  |
 | edp-install.edp-tekton.gitServers | object | `{}` |  |
 | edp-install.edp-tekton.interceptor.enabled | bool | `true` | Deploy KubeRocketCI interceptor as a part of pipeline library when true. Default: true |
+| edp-install.edp-tekton.krci-cache.enabled | bool | `true` |  |
 | edp-install.edp-tekton.pipelines.cancelInProgress | bool | `false` | Cancel in-progress review PipelineRuns when a new commit is pushed to the same Pull Request / Merge Request / Gerrit change. Handled by the KRCI interceptor (no extra components); cancellation is graceful, so finally tasks of the superseded run still execute. |
 | edp-install.edp-tekton.pipelines.image.registry | string | `"docker.io"` | Registry for tekton pipelines images. Default: docker.io |
 | edp-install.edp-tekton.pipelines.imagePullSecrets | list | `[]` | List of image pull secrets used by the Tekton ServiceAccount for pulling images from private registries. Example: imagePullSecrets:   - name: regcred |
@@ -37,7 +38,6 @@ A Helm chart for KubeRocketCI Platform
 | edp-install.edp-tekton.reporter.enabled | bool | `true` | Deploy the Tekton Reporter as a part of the pipeline library when true. Default: true |
 | edp-install.edp-tekton.reporter.logsReporting | bool | `false` | Publish trailing log lines of failed steps in PR comments. Disabled by default to prevent secrets exposure |
 | edp-install.edp-tekton.reporter.tailLines | int | `100` | Number of trailing log lines published for every failed step |
-| edp-install.edp-tekton.tekton-cache.enabled | bool | `true` |  |
 | edp-install.externalSecrets.enabled | bool | `false` | Configure External Secrets for KubeRocketCI platform. Deploy SecretStore. Default: false |
 | edp-install.externalSecrets.manageEDPInstallSecrets | bool | `true` | Create necessary secrets for KubeRocketCI installation, using External Secret Operator |
 | edp-install.externalSecrets.manageEDPInstallSecretsName | string | `"/edp/deploy-secrets"` | Value name in AWS ParameterStore or AWS SecretsManager. Used when manageEDPInstallSecrets is true |
@@ -51,7 +51,6 @@ A Helm chart for KubeRocketCI Platform
 | edp-install.gitfusion | object | `{"enabled":true}` | Enable GitFusion integration for repository and branch discovery. |
 | edp-install.global.adminGroupName | string | `""` |  |
 | edp-install.global.apiClusterEndpoint | string | `""` | API Сluster Endpoint configuration for static kubeconfig generation |
-| edp-install.global.apiGatewayUrl | string | `""` | API Gateway URL configuration for Widget Functionality |
 | edp-install.global.availableClusters | string | `""` | Define the list of available remote clusters to deploy applications. Example: "cluster1, cluster2, cluster3" |
 | edp-install.global.clusterName | string | `"core"` | Cluster name used to construct the krci-portal pipeline URL (/c/<clusterName>/...). Must match krci-portal configEnv.DEFAULT_CLUSTER_NAME. If left empty, falls back to the first segment of dnsWildCard |
 | edp-install.global.developerGroupName | string | `""` |  |
@@ -64,6 +63,8 @@ A Helm chart for KubeRocketCI Platform
 | edp-install.krci-portal.configEnv.API_PREFIX | string | `"/api"` |  |
 | edp-install.krci-portal.configEnv.DEFAULT_CLUSTER_NAME | string | `"core"` |  |
 | edp-install.krci-portal.configEnv.DEFAULT_CLUSTER_NAMESPACE | string | `"core"` |  |
+| edp-install.krci-portal.configEnv.DEFECTDOJO_PRODUCT_TYPE | string | `"KubeRocketCI"` |  |
+| edp-install.krci-portal.configEnv.DEFECTDOJO_URL | string | `""` |  |
 | edp-install.krci-portal.configEnv.DEPENDENCY_TRACK_URL | string | `"https://deptrack.example.com"` |  |
 | edp-install.krci-portal.configEnv.DEPLOY_CLIENT_DIST_DIR | string | `"/app/static"` |  |
 | edp-install.krci-portal.configEnv.GITFUSION_URL | string | `"http://gitfusion.krci:8080"` |  |
