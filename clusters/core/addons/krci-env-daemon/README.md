@@ -1,6 +1,6 @@
 # krci-env-daemon
 
-![Version: 0.1.0](https://img.shields.io/badge/Version-0.1.0-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square) ![AppVersion: 0.1.0](https://img.shields.io/badge/AppVersion-0.1.0-informational?style=flat-square)
+![Version: 0.2.0](https://img.shields.io/badge/Version-0.2.0-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square) ![AppVersion: 0.2.0](https://img.shields.io/badge/AppVersion-0.2.0-informational?style=flat-square)
 
 A Helm chart for the KubeRocketCI krci-env-daemon add-on, which wakes KEDA-scaled environments on their first request through Envoy Gateway
 
@@ -35,7 +35,7 @@ README lists the other limitations.
 
 | Repository | Name | Version |
 |------------|------|---------|
-| https://epam.github.io/edp-helm-charts/stable | krci-env-daemon | 0.1.0 |
+| https://epam.github.io/edp-helm-charts/stable | krci-env-daemon | 0.2.0 |
 
 ## Values
 
