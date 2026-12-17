@@ -187,12 +187,6 @@ keycloak-operator:
   enable: false
   namespace: keycloak-operator
 
-# API gateway for KubeRocketCI Platform. More details at https://docs.kuberocketci.io/docs/operator-guide/extensions/krakend
-krakend:
-  createNamespace: false
-  enable: false
-  namespace: krci-krakend
-
 # KubeRocketCI admission audit — capture, store, read API, and scheduled retention. More details at https://docs.kuberocketci.io/
 krci-audit:
   createNamespace: true
