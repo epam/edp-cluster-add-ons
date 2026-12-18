@@ -1,6 +1,6 @@
 # sonarqube
 
-![Version: 2025.3.1](https://img.shields.io/badge/Version-2025.3.1-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square) ![AppVersion: 2025.3.1](https://img.shields.io/badge/AppVersion-2025.3.1-informational?style=flat-square)
+![Version: 2026.5.1003](https://img.shields.io/badge/Version-2026.5.1003-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square) ![AppVersion: 2026.5.1003](https://img.shields.io/badge/AppVersion-2026.5.1003-informational?style=flat-square)
 
 A Helm chart for Sonarqube
 
@@ -8,7 +8,7 @@ A Helm chart for Sonarqube
 
 | Repository | Name | Version |
 |------------|------|---------|
-| https://SonarSource.github.io/helm-chart-sonarqube | sonarqube | 2025.3.1 |
+| https://SonarSource.github.io/helm-chart-sonarqube | sonarqube | 2026.5.1003 |
 
 ## Values
 
@@ -27,7 +27,7 @@ A Helm chart for Sonarqube
 | eso.vault.server | string | `"http://vault.vault:8200"` | Vault server URL. |
 | sonarqube.community.enabled | bool | `true` |  |
 | sonarqube.deploymentType | string | `"Deployment"` |  |
-| sonarqube.env | list | `[{"name":"SONAR_TELEMETRY_ENABLE","value":"false"}]` | Uncomment to enable monitoring passcode secret configuration. ref: https://docs.sonarsource.com/sonarqube-server/latest/setup-and-upgrade/deploy-on-kubernetes/set-up-monitoring/prometheus/ monitoringPasscodeSecretName: "monitoring-passcode" monitoringPasscodeSecretKey: "monitoring-passcode" |
+| sonarqube.env | list | `[{"name":"SONAR_TELEMETRY_ENABLE","value":"false"}]` |  |
 | sonarqube.extraInitContainers[0].command[0] | string | `"sh"` |  |
 | sonarqube.extraInitContainers[0].command[1] | string | `"-c"` |  |
 | sonarqube.extraInitContainers[0].command[2] | string | `"wget -O /tmp/sonarqube-webapp.zip https://github.com/mc1arke/sonarqube-community-branch-plugin/releases/download/26.5.0/sonarqube-webapp.zip && unzip -o /tmp/sonarqube-webapp.zip -d /web && chmod -R 755 /web && chown -R 1000:0 /web && rm -f /tmp/sonarqube-webapp.zip\n"` |  |
@@ -50,6 +50,8 @@ A Helm chart for Sonarqube
 | sonarqube.jdbcOverwrite.jdbcSecretPasswordKey | string | `"password"` |  |
 | sonarqube.jdbcOverwrite.jdbcUrl | string | `"jdbc:postgresql://sonar-primary.sonar:5432/sonar?socketTimeout=1500"` |  |
 | sonarqube.jdbcOverwrite.jdbcUsername | string | `"sonar"` |  |
+| sonarqube.monitoringPasscodeSecretKey | string | `"monitoring-passcode"` |  |
+| sonarqube.monitoringPasscodeSecretName | string | `"monitoring-passcode"` | Monitoring passcode secret, required by the SonarQube chart. ref: https://docs.sonarsource.com/sonarqube-server/latest/setup-and-upgrade/deploy-on-kubernetes/set-up-monitoring/prometheus/ |
 | sonarqube.jvmCeOpts | string | `"-javaagent:/opt/sonarqube/extensions/plugins/sonarqube-community-branch-plugin-26.5.0.jar=ce"` |  |
 | sonarqube.jvmOpts | string | `"-javaagent:/opt/sonarqube/extensions/plugins/sonarqube-community-branch-plugin-26.5.0.jar=web"` |  |
 | sonarqube.nameOverride | string | `"sonar"` |  |
