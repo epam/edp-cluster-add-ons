@@ -72,10 +72,10 @@ sonarqube:
           rm -f /tmp/sonarqube-webapp.zip
 
 
-  # -- Uncomment to enable monitoring passcode secret configuration.
+  # -- Monitoring passcode secret, required by the SonarQube chart.
   # ref: https://docs.sonarsource.com/sonarqube-server/latest/setup-and-upgrade/deploy-on-kubernetes/set-up-monitoring/prometheus/
-  # monitoringPasscodeSecretName: "monitoring-passcode"
-  # monitoringPasscodeSecretKey: "monitoring-passcode"
+  monitoringPasscodeSecretName: "monitoring-passcode"
+  monitoringPasscodeSecretKey: "monitoring-passcode"
 
   env:
   - name: SONAR_TELEMETRY_ENABLE
