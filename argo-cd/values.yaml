@@ -114,3 +114,16 @@ eso:
       providerConfig: {}
       #  gcpsm:
       #    projectID: "alphabet-123"
+
+# The AppProjects are created on `helm install` only. For an existing install, see the README.
+appProjects:
+  krci:
+    # -- AppProject `krci`, for CD deployments: namespaces `krci-*`, cluster-scoped `Namespace` only. Allowed repository URL patterns. A new value replaces the whole list.
+    sourceRepos:
+      - ssh://git@github.com:22/ORG/*
+      - https://github.com/ORG/*
+  core:
+    # -- AppProject `core`, for platform add-ons: any namespace, all cluster-scoped resources. Allowed repository URL patterns. A new value replaces the whole list.
+    sourceRepos:
+      - ssh://git@github.com:22/ORG/*
+      - https://github.com/ORG/*

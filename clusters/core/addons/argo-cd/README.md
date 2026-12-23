@@ -50,6 +50,21 @@ AWS Parameter Store structure:
 
 </details>
 
+## AppProject source repositories
+
+The value `appProject.sourceRepos` sets `sourceRepos` of the AppProject `krci`. Argo CD sync applies a change.
+
+- Each entry is a full URL pattern. An `ssh://` pattern does not match an `https://` URL.
+- `*` does not match `/`.
+- A new value replaces the whole list. Keep the SSH entries that are in use.
+
+```yaml
+appProject:
+  sourceRepos:
+    - ssh://git@github.com:22/ORG/*
+    - https://github.com/ORG/*
+```
+
 ## Requirements
 
 | Repository | Name | Version |
@@ -60,6 +75,7 @@ AWS Parameter Store structure:
 
 | Key | Type | Default | Description |
 |-----|------|---------|-------------|
+| appProject.sourceRepos | list | `["ssh://git@github.com:22/ORG/*","https://github.com/ORG/*"]` | Repository URL patterns that the AppProject `krci` allows. A new value replaces the whole list. |
 | argo-cd.configs.cm."exec.enabled" | bool | `true` |  |
 | argo-cd.configs.cm."oidc.config" | string | `"name: Keycloak\nissuer: https://keycloak.example/auth/realms/shared\nclientID: argocd-dev\nclientSecret: $keycloak-client-argocd-secret:clientSecret\nrequestedScopes:\n  - openid\n  - profile\n  - email\n  - groups\n"` |  |
 | argo-cd.configs.cm."resource.exclusions" | string | `"- apiGroups:\n  - \"tekton.dev\"\n  kinds:\n  - \"PipelineRun\"\n  clusters:\n  - \"*\"\n"` |  |

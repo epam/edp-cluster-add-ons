@@ -84,7 +84,7 @@ Before using this repository, ensure you have:
    Update the `argo-cd/values.yaml` file to match your Kubernetes cluster requirements, including settings for ingress, domain, and other parameters.
 
 3. **Configure AppProject Manifests**:
-   Edit the `appProjectCore.yaml` and `appProjectKRCI.yaml` files in the `argo-cd/templates` directory to specify the correct repository URLs.
+   Set the repository URLs in `appProjects.core.sourceRepos` and `appProjects.krci.sourceRepos` in `argo-cd/values.yaml`.
 
 4. **Configure VCS Integration**:
    Create secrets for VCS integration using either kubectl or External Secrets Operator (ESO).

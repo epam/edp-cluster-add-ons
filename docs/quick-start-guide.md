@@ -99,30 +99,18 @@ The `edp-cluster-add-ons` repository is designated for managing and deploying ad
 
     > **Note**: All Argo CD applications stored in `clusters/core/apps` directory will be automatically assigned to `core` Argo CD AppProject. To change the target AppProject for cluster applications, modify the `argoProject` field in the `clusters/core/apps/values.yaml` file.
 
-    As `edp-cluster-add-ons` repository originally designed to provide additional functionality for KubeRocketCI platform, it is necessary to configure two AppProject manifests, `appProjectCore.yaml` and `appProjectKRCI.yaml`, to define the scope and permissions for Argo CD applications.
-
-    Navigate to the `argo-cd/templates` directory and edit the `appProjectCore.yaml` and `appProjectKRCI.yaml` files by specifying the correct repo source URLs in the `sourceRepos` field for each AppProject. This ensures that Argo CD can access the necessary repositories for deploying applications. For example:
+    Set the repository URLs of the AppProjects `core` and `krci` in `argo-cd/values.yaml`:
 
     ```yaml
-    apiVersion: argoproj.io/v1alpha1
-    kind: AppProject
-    metadata:
-      name: core
-    ...
-    spec:
-      sourceRepos:
-        - ssh://git@github.com:22/<account-name>/*
-    ```
-
-    ```yaml
-    apiVersion: argoproj.io/v1alpha1
-    kind: AppProject
-    metadata:
-      name: krci 
-    ...
-    spec:
-      sourceRepos:
-        - ssh://git@github.com:22/<account-name>/*
+    appProjects:
+      core:
+        sourceRepos:
+          - ssh://git@github.com:22/<account-name>/*
+          - https://github.com/<account-name>/*
+      krci:
+        sourceRepos:
+          - ssh://git@github.com:22/<account-name>/*
+          - https://github.com/<account-name>/*
     ```
 
 4. Create secrets for VCS integration:

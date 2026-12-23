@@ -45,11 +45,8 @@ spec:
   namespaceResourceWhitelist:
   - group: '*'
     kind: '*'
-  # enable access only for specific git server. The example below 'krci' - it is namespace where krci deployed
   sourceRepos:
-    # path to code store
-    # (FIXME): Make sure that this is the correct path
-    - ssh://git@github.com/*
+    {{- toYaml .Values.appProject.sourceRepos | nindent 4 }}
   # enable capability to deploy objects from namespaces
   sourceNamespaces:
     - krci
