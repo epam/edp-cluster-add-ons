@@ -50,6 +50,30 @@ AWS Parameter Store structure:
 
 </details>
 
+## GitHub App credentials
+
+The value `githubApps` renders one ExternalSecret `argocd-github-app-<organization>` per entry. Argo CD gets a repository credential template for `https://github.com/<organization>/` next to the SSH one.
+
+Requirements:
+
+- `eso.enabled: true`. Without it, the list is ignored.
+- External Secrets Operator 0.16 or later.
+- Sync `external-secrets` first.
+- One remote parameter per App, with the PEM private key in the property `privateKey`. It must differ from `eso.secretPath`.
+- Read access of the SecretStore to that parameter.
+
+```yaml
+githubApps:
+  - organization: "my-org"
+    appID: "123456"
+    installationID: "12345678"
+    secretPath: "/infra/core/addons/github-app/my-org"
+```
+
+For GitHub Enterprise Server, set `enterpriseBaseUrl` to the API URL, for example `https://github.example.com/api/v3`. The credential URL takes the host of this URL and a port other than 443. The ExternalSecret name ends with `-<host>`, without the port.
+
+Add the `https://` entry of each organization to [AppProject source repositories](#appproject-source-repositories). With a port other than 443, the entry contains the port: `https://github.example.com:8443/<organization>/*`.
+
 ## AppProject source repositories
 
 The value `appProject.sourceRepos` sets `sourceRepos` of the AppProject `krci`. Argo CD sync applies a change.
@@ -109,4 +133,5 @@ appProject:
 | eso.vault.mountPath | string | `"core"` | Mount path for the Kubernetes authentication method. |
 | eso.vault.role | string | `"argocd"` | Vault role for the Kubernetes authentication method. |
 | eso.vault.server | string | `"http://vault.vault:8200"` | Vault server URL. |
+| githubApps | list | `[]` | GitHub organizations that get a GitHub App credential template. Used only with `eso.enabled`. |
 | oidc.enabled | bool | `false` |  |
