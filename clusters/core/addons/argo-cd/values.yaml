@@ -143,3 +143,9 @@ eso:
       providerConfig: {}
       #  gcpsm:
       #    projectID: "alphabet-123"
+
+appProject:
+  # -- Repository URL patterns that the AppProject `krci` allows. A new value replaces the whole list.
+  sourceRepos:
+    - ssh://git@github.com:22/ORG/*
+    - https://github.com/ORG/*

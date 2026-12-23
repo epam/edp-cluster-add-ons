@@ -52,6 +52,36 @@ Important:
 - `url` is a prefix: the credentials apply to every repository URL that starts with it.
 - Use the SSH private key that has access to your GitHub, GitLab, or Bitbucket repositories.
 
+## AppProject Source Repositories
+
+The values `appProjects.krci.sourceRepos` and `appProjects.core.sourceRepos` set `sourceRepos` of the AppProjects `krci` and `core`.
+
+- Each entry is a full URL pattern. An `ssh://` pattern does not match an `https://` URL.
+- `*` does not match `/`.
+- A new value replaces the whole list. Keep the SSH entries that are in use.
+
+New install:
+
+```yaml
+appProjects:
+  krci:
+    sourceRepos:
+      - ssh://git@github.com:22/ORG/*
+      - https://github.com/ORG/*
+```
+
+Existing install: the AppProjects are `post-install` hooks, `helm upgrade` does not change them. Run one command for each AppProject that needs the entry, and run it again for each organization that you add:
+
+```bash
+kubectl patch appproject krci -n argocd --type=json \
+  -p='[{"op":"add","path":"/spec/sourceRepos/-","value":"https://github.com/ORG/*"}]'
+```
+
+```bash
+kubectl patch appproject core -n argocd --type=json \
+  -p='[{"op":"add","path":"/spec/sourceRepos/-","value":"https://github.com/ORG/*"}]'
+```
+
 ## Requirements
 
 | Repository | Name | Version |
@@ -62,6 +92,8 @@ Important:
 
 | Key | Type | Default | Description |
 |-----|------|---------|-------------|
+| appProjects.core.sourceRepos | list | `["ssh://git@github.com:22/ORG/*","https://github.com/ORG/*"]` | AppProject `core`, for platform add-ons: any namespace, all cluster-scoped resources. Allowed repository URL patterns. A new value replaces the whole list. |
+| appProjects.krci.sourceRepos | list | `["ssh://git@github.com:22/ORG/*","https://github.com/ORG/*"]` | AppProject `krci`, for CD deployments: namespaces `krci-*`, cluster-scoped `Namespace` only. Allowed repository URL patterns. A new value replaces the whole list. |
 | argo-cd.configs.cm."exec.enabled" | bool | `true` |  |
 | argo-cd.configs.cm."oidc.config" | string | `"name: Keycloak\nissuer: https://keycloak.example/auth/realms/shared\nclientID: argocd-tenant\nclientSecret: $keycloak-client-argocd-secret:clientSecret\nrequestedScopes:\n  - openid\n  - profile\n  - email\n  - groups\n"` |  |
 | argo-cd.configs.cm."resource.exclusions" | string | `"- apiGroups:\n  - \"tekton.dev\"\n  kinds:\n  - \"PipelineRun\"\n  clusters:\n  - \"*\"\n"` |  |

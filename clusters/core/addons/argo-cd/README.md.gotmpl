@@ -55,6 +55,20 @@ AWS Parameter Store structure:
 
 </details>
 
+## AppProject source repositories
+
+The value `appProject.sourceRepos` sets `sourceRepos` of the AppProject `krci`. Argo CD sync applies a change.
+
+- Each entry is a full URL pattern. An `ssh://` pattern does not match an `https://` URL.
+- `*` does not match `/`.
+- A new value replaces the whole list. Keep the SSH entries that are in use.
+
+```yaml
+appProject:
+  sourceRepos:
+    - ssh://git@github.com:22/ORG/*
+    - https://github.com/ORG/*
+```
 
 {{ template "chart.sourcesSection" . }}
 

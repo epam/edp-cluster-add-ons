@@ -15,7 +15,6 @@ spec:
     - namespace: '*'
     # allow to deploy to specific server (local in our case)
       server: https://kubernetes.default.svc
-  # Deny all cluster-scoped resources from being created, except for Namespace
   clusterResourceWhitelist:
   - group: '*'
     kind: '*'
@@ -31,12 +30,8 @@ spec:
   namespaceResourceWhitelist:
   - group: '*'
     kind: '*'
-  # enable access only for specific git server. The example below 'krci' - it is namespace where krci deployed
   sourceRepos:
-    # Specifies the URL of the Git repository from which the code will be pulled for deployment.
-    # It is provided in the SSH format, indicating the username (`ci`), hostname (`git.example.com`),
-    # and port (`22`) of the Git server, along with the repository path (`cluster-add-ons`).
-    - ssh://git@github.com:22/kuberocketci/*
+    {{- toYaml .Values.appProjects.core.sourceRepos | nindent 4 }}
   # enable capability to deploy objects from namespaces
   sourceNamespaces:
     - krci

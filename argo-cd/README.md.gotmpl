@@ -57,6 +57,36 @@ Important:
 - `url` is a prefix: the credentials apply to every repository URL that starts with it.
 - Use the SSH private key that has access to your GitHub, GitLab, or Bitbucket repositories.
 
+## AppProject Source Repositories
+
+The values `appProjects.krci.sourceRepos` and `appProjects.core.sourceRepos` set `sourceRepos` of the AppProjects `krci` and `core`.
+
+- Each entry is a full URL pattern. An `ssh://` pattern does not match an `https://` URL.
+- `*` does not match `/`.
+- A new value replaces the whole list. Keep the SSH entries that are in use.
+
+New install:
+
+```yaml
+appProjects:
+  krci:
+    sourceRepos:
+      - ssh://git@github.com:22/ORG/*
+      - https://github.com/ORG/*
+```
+
+Existing install: the AppProjects are `post-install` hooks, `helm upgrade` does not change them. Run one command for each AppProject that needs the entry, and run it again for each organization that you add:
+
+```bash
+kubectl patch appproject krci -n argocd --type=json \
+  -p='[{"op":"add","path":"/spec/sourceRepos/-","value":"https://github.com/ORG/*"}]'
+```
+
+```bash
+kubectl patch appproject core -n argocd --type=json \
+  -p='[{"op":"add","path":"/spec/sourceRepos/-","value":"https://github.com/ORG/*"}]'
+```
+
 {{ template "chart.sourcesSection" . }}
 
 {{ template "chart.requirementsSection" . }}
