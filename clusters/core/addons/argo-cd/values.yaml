@@ -144,6 +144,16 @@ eso:
       #  gcpsm:
       #    projectID: "alphabet-123"
 
+# -- GitHub organizations that get a GitHub App credential template. Used only with `eso.enabled`.
+githubApps: []
+#  - organization: "my-org"
+#    appID: "123456"
+#    installationID: "12345678"
+#    # Remote parameter of the App, property `privateKey`. Must differ from `eso.secretPath`.
+#    secretPath: "/infra/core/addons/github-app/my-org"
+#    # GitHub Enterprise Server only
+#    enterpriseBaseUrl: "https://github.example.com/api/v3"
+
 appProject:
   # -- Repository URL patterns that the AppProject `krci` allows. A new value replaces the whole list.
   sourceRepos:
