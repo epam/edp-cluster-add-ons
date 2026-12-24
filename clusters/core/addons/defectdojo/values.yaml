@@ -22,6 +22,9 @@ defectdojo:
     ingress:
       enabled: true   # change to 'false' for OpenShift
       activateTLS: false
+      annotations:
+        # ingress-nginx takes requests up to 1 MB by default, large scan reports need more
+        nginx.ingress.kubernetes.io/proxy-body-size: "1G"
     uwsgi:
       livenessProbe:
         # Enable liveness checks on uwsgi container. Those values are use on nginx readiness checks as well.

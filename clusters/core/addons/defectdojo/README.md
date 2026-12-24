@@ -89,6 +89,7 @@ AWS Parameter Store structure:
 | defectdojo.celery.worker.extraEnv | list | `[{"name":"DD_CREDENTIAL_AES_256_KEY","valueFrom":{"secretKeyRef":{"key":"DD_CREDENTIAL_AES_256_KEY","name":"defectdojo"}}}]` | The chart passes `DD_CREDENTIAL_AES_256_KEY` only to uwsgi and the initializer. Without it async tasks (e.g. Jira push) decrypt stored tool credentials with the shipped default key. |
 | defectdojo.dbMigrationChecker.extraEnv | list | `[{"name":"DD_CREDENTIAL_AES_256_KEY","valueFrom":{"secretKeyRef":{"key":"DD_CREDENTIAL_AES_256_KEY","name":"defectdojo"}}}]` | The chart passes `DD_CREDENTIAL_AES_256_KEY` only to uwsgi and the initializer. Without it `manage.py migrate --check` reports the shipped default key (`dojo.W003`). |
 | defectdojo.django.ingress.activateTLS | bool | `false` |  |
+| defectdojo.django.ingress.annotations."nginx.ingress.kubernetes.io/proxy-body-size" | string | `"1G"` |  |
 | defectdojo.django.ingress.enabled | bool | `true` |  |
 | defectdojo.django.mediaPersistentVolume.persistentVolumeClaim.size | string | `"2Gi"` |  |
 | defectdojo.django.uwsgi.livenessProbe.initialDelaySeconds | int | `20` |  |
