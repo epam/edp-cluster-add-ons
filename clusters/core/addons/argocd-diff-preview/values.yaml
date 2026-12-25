@@ -82,7 +82,7 @@ vcluster:
           - chart:
               name: argo-cd
               repo: https://argoproj.github.io/argo-helm
-              version: 9.5.17
+              version: 10.20.14
             release:
               name: argocd
               namespace: argocd
@@ -98,6 +98,9 @@ vcluster:
             #       [gitlab.example.com]:32222 ssh-ed25519 AAAA...
             #       [gitlab.example.com]:32222 ssh-rsa AAAA...
             values: |-
+              global:
+                networkPolicy:
+                  create: false
               dex:
                 enabled: false
               notifications:

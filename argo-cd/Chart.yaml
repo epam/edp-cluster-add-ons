@@ -2,11 +2,11 @@ apiVersion: v2
 name: argo-cd
 description: A Helm chart for Argo CD Install
 
-version: 10.11.7
+version: 10.20.14
 
-appVersion: "v3.5.7"
+appVersion: "v3.6.7"
 
 dependencies:
 - name: argo-cd
-  version: 10.11.7
+  version: 10.20.14
   repository: https://argoproj.github.io/argo-helm
