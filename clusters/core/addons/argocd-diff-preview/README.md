@@ -1,6 +1,6 @@
 # argocd-diff-preview
 
-![Version: 0.2.0](https://img.shields.io/badge/Version-0.2.0-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square) ![AppVersion: 0.35.1](https://img.shields.io/badge/AppVersion-0.35.1-informational?style=flat-square)
+![Version: 0.2.1](https://img.shields.io/badge/Version-0.2.1-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square) ![AppVersion: 0.35.1](https://img.shields.io/badge/AppVersion-0.35.1-informational?style=flat-square)
 
 **Homepage:** <https://docs.kuberocketci.io/>
 
@@ -59,10 +59,10 @@ Use a `repo-creds` URL prefix, not a per-repository `repository` secret: the pre
 | vcluster.controlPlane.proxy.extraSANs[0] | string | `"argocd-diff-preview.argocd-diff-preview.svc"` |  |
 | vcluster.experimental.deploy.vcluster.helm[0].chart.name | string | `"argo-cd"` |  |
 | vcluster.experimental.deploy.vcluster.helm[0].chart.repo | string | `"https://argoproj.github.io/argo-helm"` |  |
-| vcluster.experimental.deploy.vcluster.helm[0].chart.version | string | `"9.5.17"` |  |
+| vcluster.experimental.deploy.vcluster.helm[0].chart.version | string | `"10.20.14"` |  |
 | vcluster.experimental.deploy.vcluster.helm[0].release.name | string | `"argocd"` |  |
 | vcluster.experimental.deploy.vcluster.helm[0].release.namespace | string | `"argocd"` |  |
-| vcluster.experimental.deploy.vcluster.helm[0].values | string | `"dex:\n  enabled: false\nnotifications:\n  enabled: false\nconfigs:\n  params:\n    server.insecure: true"` |  |
+| vcluster.experimental.deploy.vcluster.helm[0].values | string | `"global:\n  networkPolicy:\n    create: false\ndex:\n  enabled: false\nnotifications:\n  enabled: false\nconfigs:\n  params:\n    server.insecure: true"` |  |
 | vcluster.experimental.deploy.vcluster.manifests | string | `""` |  |
 | vcluster.exportKubeConfig.server | string | `"https://argocd-diff-preview.argocd-diff-preview.svc:443"` |  |
 | vcluster.rbac.clusterRole.enabled | bool | `false` |  |

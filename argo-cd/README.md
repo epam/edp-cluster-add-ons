@@ -1,6 +1,6 @@
 # argo-cd
 
-![Version: 10.11.7](https://img.shields.io/badge/Version-10.11.7-informational?style=flat-square) ![AppVersion: v3.5.7](https://img.shields.io/badge/AppVersion-v3.5.7-informational?style=flat-square)
+![Version: 10.20.14](https://img.shields.io/badge/Version-10.20.14-informational?style=flat-square) ![AppVersion: v3.6.7](https://img.shields.io/badge/AppVersion-v3.6.7-informational?style=flat-square)
 
 Install: [Quick Start Guide](../docs/quick-start-guide.md).
 
@@ -117,7 +117,7 @@ The chart creates the Keycloak client `argocd-tenant` and the groups `ArgoCDAdmi
 
 | Repository | Name | Version |
 |------------|------|---------|
-| https://argoproj.github.io/argo-helm | argo-cd | 10.11.7 |
+| https://argoproj.github.io/argo-helm | argo-cd | 10.20.14 |
 
 ## Values
 
