@@ -71,9 +71,6 @@ EDP Cluster Addons that extend the Kubernetes Cluster Functionality
 | ingress-nginx.createNamespace | bool | `false` |  |
 | ingress-nginx.enable | bool | `false` |  |
 | ingress-nginx.namespace | string | `"ingress-nginx"` |  |
-| jaeger-operator.createNamespace | bool | `false` |  |
-| jaeger-operator.enable | bool | `false` |  |
-| jaeger-operator.namespace | string | `"jaeger-operator"` |  |
 | karma-dashboard.createNamespace | bool | `false` |  |
 | karma-dashboard.enable | bool | `false` |  |
 | karma-dashboard.namespace | string | `"monitoring"` |  |
