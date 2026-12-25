@@ -8,7 +8,7 @@ In `argo-cd/values.yaml`:
 
 1. Set the domain: `argo-cd.global.domain`, `argo-cd.configs.cm.url`, `argo-cd.server.ingress`.
 2. Set your organization in `appProjects.core.sourceRepos` and `appProjects.krci.sourceRepos`.
-3. For SSH, set the Git host keys in `argo-cd.configs.ssh.knownHosts`.
+3. For SSH to a private Git server, add its host keys to `argo-cd.configs.ssh.extraHosts`.
 
 Details and OIDC: [argo-cd/README.md](../argo-cd/README.md).
 

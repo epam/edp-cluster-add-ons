@@ -70,7 +70,6 @@ appProject:
 | argo-cd.configs.rbac."policy.csv" | string | `"# default global admins\ng, ArgoCDAdmins, role:admin\n# Default global developers\ng, ArgoCDReadOnly, role:readonly\n\n# Default role to run Terminal for krci Project\np, role:krci-exec, exec, create, krci/*, allow\n# Assign role to developer group\ng, developer, role:krci-exec\n"` |  |
 | argo-cd.configs.rbac.scopes | string | `"[groups]"` |  |
 | argo-cd.configs.secret.createSecret | bool | `true` | Create the argocd-secret |
-| argo-cd.configs.ssh.knownHosts | string | `"# -- list of known host in format:\n# [host]:port key-type key\n# Example\n# [ssh.github.com]:443 ssh-rsa qgSdfOuiYhew/+afhQnvjfjhnhnqgSdfOuiYhew/+afhQnvjfjhnhn\n"` |  |
 | argo-cd.controller.serviceAccount.annotations | object | `{}` | Annotations applied to created service account |
 | argo-cd.dex.enabled | bool | `false` |  |
 | argo-cd.global.domain | string | `"argocd-dev.example.com"` | Default domain used by all components # Used for ingresses, certificates, SSO, notifications, etc. |

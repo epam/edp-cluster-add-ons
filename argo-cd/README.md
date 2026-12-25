@@ -16,7 +16,7 @@ kubectl label secret <name> -n argocd argocd.argoproj.io/secret-type=repo-creds
 
 - `<host>`: `github.com`, `gitlab.com`, `ssh.bitbucket.org` (not `bitbucket.org`).
 - `url` is a prefix of the repository URLs.
-- `argo-cd.configs.ssh.knownHosts` replaces the chart default host keys. Add the keys of each SSH host that is in use.
+- Private Git server: add its host keys to `argo-cd.configs.ssh.extraHosts`.
 
 With `eso.enabled: true`, the chart creates the Secret `argocd-github` from the parameter `eso.secretPath`:
 
@@ -135,7 +135,6 @@ The chart creates the Keycloak client `argocd-tenant` and the groups `ArgoCDAdmi
 | argo-cd.configs.rbac."policy.csv" | string | `"# default global admins\ng, ArgoCDAdmins, role:admin\n# Default global developers\ng, ArgoCDReadOnly, role:readonly\n"` |  |
 | argo-cd.configs.rbac.scopes | string | `"[groups]"` |  |
 | argo-cd.configs.secret.createSecret | bool | `true` | Create the argocd-secret |
-| argo-cd.configs.ssh.knownHosts | string | `"# -- list of known host in format:\n# [host]:port key-type key\n# Example\n# [ssh.github.com]:443 ssh-rsa qgSdfOuiYhew/+afhQnvjfjhnhnqgSdfOuiYhew/+afhQnvjfjhnhn\n"` |  |
 | argo-cd.dex.enabled | bool | `false` |  |
 | argo-cd.global.domain | string | `"argocd.example.com"` | Default domain used by all components # Used for ingresses, certificates, SSO, notifications, etc. |
 | argo-cd.global.networkPolicy.create | bool | `false` | Chart >= 10 defaults to true. Kept false: NetworkPolicy for the argocd namespace is managed outside this add-on. |

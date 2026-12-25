@@ -21,7 +21,7 @@ kubectl label secret <name> -n argocd argocd.argoproj.io/secret-type=repo-creds
 
 - `<host>`: `github.com`, `gitlab.com`, `ssh.bitbucket.org` (not `bitbucket.org`).
 - `url` is a prefix of the repository URLs.
-- `argo-cd.configs.ssh.knownHosts` replaces the chart default host keys. Add the keys of each SSH host that is in use.
+- Private Git server: add its host keys to `argo-cd.configs.ssh.extraHosts`.
 
 With `eso.enabled: true`, the chart creates the Secret `argocd-github` from the parameter `eso.secretPath`:
 
