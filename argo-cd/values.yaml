@@ -45,12 +45,11 @@ argo-cd:
         g, ArgoCDAdmins, role:admin
         # Default global developers
         g, ArgoCDReadOnly, role:readonly
-    ssh:
-      knownHosts: |
-        # -- list of known host in format:
-        # [host]:port key-type key
-        # Example
-        # [ssh.github.com]:443 ssh-rsa qgSdfOuiYhew/+afhQnvjfjhnhnqgSdfOuiYhew/+afhQnvjfjhnhn
+    # `knownHosts` replaces the chart default host keys, `extraHosts` adds to them.
+    # ssh:
+    #   knownHosts: |
+    #     # [host]:port key-type key
+    #     [ssh.github.com]:443 ssh-rsa <key>
 
   # we use Keycloak so no DEX is required
   dex:
