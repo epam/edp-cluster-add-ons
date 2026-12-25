@@ -32,6 +32,3 @@ spec:
     kind: '*'
   sourceRepos:
     {{- toYaml .Values.appProjects.core.sourceRepos | nindent 4 }}
-  # enable capability to deploy objects from namespaces
-  sourceNamespaces:
-    - krci

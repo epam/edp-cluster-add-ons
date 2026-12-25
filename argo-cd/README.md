@@ -106,6 +106,25 @@ kubectl patch appproject core -n argocd --type=json \
   -p='[{"op":"add","path":"/spec/sourceRepos/-","value":"https://github.com/ORG/*"}]'
 ```
 
+## AppProject Source Namespaces
+
+The AppProject `krci` accepts Applications from the namespaces `argocd` and `krci`. The AppProject `core` accepts Applications from the namespace `argocd` only.
+
+Existing install: `helm upgrade` does not change the AppProject `core`.
+
+1. List the Applications and ApplicationSets in `krci`. Move each one that uses `core` to another AppProject.
+
+   ```bash
+   kubectl get applications,applicationsets -n krci -o custom-columns=KIND:.kind,NAME:.metadata.name,PROJECT:.spec.project,TEMPLATE:.spec.template.spec.project
+   ```
+
+2. Remove the namespace list:
+
+   ```bash
+   kubectl patch appproject core -n argocd --type=json \
+     -p='[{"op":"remove","path":"/spec/sourceNamespaces"}]'
+   ```
+
 ## Requirements
 
 | Repository | Name | Version |
