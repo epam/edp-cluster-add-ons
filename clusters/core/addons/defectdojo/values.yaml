@@ -74,21 +74,12 @@ defectdojo:
               name: defectdojo
               key: DD_CREDENTIAL_AES_256_KEY
 
-  # DefectDojo 3.x open source has no SSO (Keycloak/OIDC is available in DefectDojo Pro only), so only local login works.
-  # The DD_SOCIAL_AUTH_KEYCLOAK_* settings used with 2.x were removed because 3.x ignores them.
+  # DefectDojo 3.x open source has no SSO: local login only.
   extraConfigs:
     DD_SESSION_COOKIE_SECURE: 'True'
     DD_CSRF_COOKIE_SECURE: 'True'
     DD_SECURE_SSL_REDIRECT: 'False'
 
-# Configuration for setting up resources in Keycloak to enable OIDC authentication.
-# Prerequisite: Ensure that the Keycloak Operator is installed and integrated with Keycloak.
-# Refer to the installation guide for the Keycloak Operator:
-# https://github.com/epam/edp-cluster-add-ons/tree/main/clusters/core/addons/keycloak-operator
-#
-# Additionally, necessary Keycloak resources such as realms, roles, and groups must be created
-# to support component functionality. This can be done using the provided add-ons or manually:
-# https://github.com/epam/edp-cluster-add-ons/tree/main/clusters/core/addons/kuberocketci-rbac
 oidc:
   enabled: false
 

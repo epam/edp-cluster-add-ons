@@ -7,9 +7,8 @@
 
 {{ template "chart.homepageLine" . }}
 
-> **NOTE:** The community [ingress-nginx](https://github.com/kubernetes/ingress-nginx) project is retired and receives no further releases.<br>
-Migrate to the `envoy-gateway` and `envoy-gateway-resources` add-ons.<br>
-During migration, set `nginxFallback.enabled: true` to route hosts without an HTTPRoute from Envoy Gateway back to this controller.
+> **NOTE:** The community [ingress-nginx](https://github.com/kubernetes/ingress-nginx) project is retired. Migrate to the `envoy-gateway` and `envoy-gateway-resources` add-ons.
+> During migration, `nginxFallback.enabled: true` routes hosts without an HTTPRoute from Envoy Gateway back to this controller.
 
 {{ template "chart.maintainersSection" . }}
 

@@ -4,54 +4,26 @@
 
 pgAdmin4 is a web based administration tool for PostgreSQL database
 
-Configuring the OAUTH2_AUTO_CREATE_USER Parameter
-The OAUTH2_AUTO_CREATE_USER parameter in the cm-pgadmin4-config.yaml file controls how pgAdmin handles user logins via OAuth2.
+Requires the `postgres-operator` add-on. Administrator login: `pgadmin4.env.email` (full email address).
 
-When set to 'True', pgAdmin will automatically create a user upon their first successful OAuth2 login, if the user does not already exist in the system.
+## Secrets
 
-```yaml
-OAUTH2_AUTO_CREATE_USER: 'True'
-```
-When set to 'False', only users who have been manually added to pgAdmin in advance will be able to log in. New users will not be created automatically, even if OAuth2 authentication is successful.
+With `eso.enabled: true` (default), ESO creates the Secrets from the JSON at `eso.secretPath`. With `false`, create them in the add-on namespace.
 
-```yaml
-OAUTH2_AUTO_CREATE_USER: 'False'
-```
-It is recommended to set OAUTH2_AUTO_CREATE_USER: 'False' if you want to restrict access to pgAdmin to a predefined set of users only.
+| Secret | Key | Property |
+|--------|-----|----------|
+| `pgadmin4-password` | `password`, `email` | `pgadmin4.password`, `pgadmin4.admin` |
+| `pgadmin4-oauth2-secret` (Keycloak login; ESO creates it in any case) | `OAUTH2_CLIENT_ID` (`pgadmin4`), `OAUTH2_CLIENT_SECRET` | `pgadmin4.OAUTH2_CLIENT_ID`, `pgadmin4.OAUTH2_CLIENT_SECRET` |
 
-Important Note About Renaming the Admin User
-If you want to rename the default administrator user in pgAdmin, you must use the full email address of the user. The Helm chart documentation may be misleading, as it sometimes suggests using only the username without the domain.
+## Keycloak login
 
-```yaml
-PGADMIN_DEFAULT_EMAIL: 'admin@example.com'
-```
+Requires the `keycloak-operator` and `kuberocketci-rbac` add-ons.
 
-To enable OIDC authentication with Keycloak for pgAdmin4, follow these step-by-step instructions:
+1. Set `oidc.enabled: true`.
+2. Uncomment `extraConfigmapMounts` and `envVarsFromSecrets` in [values.yaml](values.yaml).
+3. Replace `idp.example.com` in [cm-pgadmin4-config.yaml](templates/cm-pgadmin4-config.yaml) with the Keycloak host.
 
-1. Uncomment extraConfigmapMounts and envVarsFromSecrets
-In your values.yaml file, under the appropriate section (e.g., pgadmin4:), add:
-
-```
-  # Keycloak client for pgAdmin4
-  extraConfigmapMounts:
-    - name: config-local
-      configMap: pgadmin4-config
-      subPath: config_local.py
-      mountPath: "/pgadmin4/config_local.py"
-      readOnly: true
-
-  envVarsFromSecrets:
-    - pgadmin4-oauth2-secret
-```
-
-2. Enable oidc.enabled in values.yaml
-
-```yaml
-oidc:
-  enabled: false
-```
-
-3. Replace idp.example.com in cm-pgadmin4-config.yaml with the actual domain of your Keycloak instance.
+To admit only users added in pgAdmin, set `OAUTH2_AUTO_CREATE_USER = False` in the same file.
 
 ## Requirements
 

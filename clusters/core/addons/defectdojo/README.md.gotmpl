@@ -7,69 +7,20 @@
 
 {{ template "chart.maintainersSection" . }}
 
-## Secret management
+Requires the `postgres-operator` add-on. DefectDojo 3.x open source has no SSO: keep `oidc.enabled: false`.
 
-There is two way for creating secret for this add-on: manual by using kubectl command and using External Secret Operator.
+## Secrets
 
-<details open>
-<summary><b>Kubectl</b></summary>
+With `eso.enabled: true`, store the properties at `eso.secretPath`. A dot in a property is a JSON nesting level. With `eso.enabled: false`, create `defectdojo` and `defectdojo-valkey-specific` by hand.
 
-Run following command to create a secret(s):
-```bash
-kubectl create secret generic defectdojo-extrasecrets \
-  --from-literal=DD_SOCIAL_AUTH_KEYCLOAK_SECRET=<oidcClientSecret>
-```
-
-```bash
-kubectl create secret generic defectdojo-redis-specific \
-  --from-literal=redis-password=<redis-password>
-```
-
-```bash
-kubectl create secret generic defectdojo \
-  --from-literal=DD_ADMIN_PASSWORD=<DD_ADMIN_PASSWORD> \
-  --from-literal=DD_SECRET_KEY=<DD_SECRET_KEY> \
-  --from-literal=DD_CREDENTIAL_AES_256_KEY=<DD_CREDENTIAL_AES_256_KEY> \
-  --from-literal=METRICS_HTTP_AUTH_PASSWORD=<METRICS_HTTP_AUTH_PASSWORD>
-```
-
-```bash
-kubectl create secret generic keycloak-client-defectdojo-secret \
-  --from-literal=clientSecret=<clientSecret>
-```
-
-</details>
-
-<details>
-<summary><b>External Secret Operator</b></summary>
-
-Update [values.yaml](values.yaml) to enable ESO:
-
-```yaml
-eso:
-  # -- Install components of the ESO.
-  enabled: true
-```
-
-AWS Parameter Store structure:
-
-```json
-{
-  "defectdojo": {
-    "oidcClientSecret": "<oidcClientSecret>",
-    "rabbitmq-erlang-cookie": "<rabbitmq-erlang-cookie>",
-    "rabbitmq-password": "<rabbitmq-password>",
-    "DD_ADMIN_PASSWORD": "<DD_ADMIN_PASSWORD>",
-    "DD_SECRET_KEY": "<DD_SECRET_KEY>",
-    "DD_CREDENTIAL_AES_256_KEY": "<DD_CREDENTIAL_AES_256_KEY>",
-    "METRICS_HTTP_AUTH_PASSWORD": "<METRICS_HTTP_AUTH_PASSWORD>",
-    "oidcClientSecret": "<oidcClientSecret>"
-  }
-}
-```
-
-</details>
-
+| Secret | Key | Property |
+|--------|-----|----------|
+| `defectdojo` | `DD_ADMIN_PASSWORD` | `defectdojo.DD_ADMIN_PASSWORD` |
+| `defectdojo` | `DD_SECRET_KEY` | `defectdojo.DD_SECRET_KEY` |
+| `defectdojo` | `DD_CREDENTIAL_AES_256_KEY` | `defectdojo.DD_CREDENTIAL_AES_256_KEY` |
+| `defectdojo` | `METRICS_HTTP_AUTH_PASSWORD` | `defectdojo.METRICS_HTTP_AUTH_PASSWORD` |
+| `defectdojo-valkey-specific` | `valkey-password` | `defectdojo.redis-password` |
+| `defectdojo-extrasecrets` | `DD_SOCIAL_AUTH_KEYCLOAK_SECRET` | `defectdojo.oidcClientSecret`: any value, ignored by DefectDojo 3.x |
 
 {{ template "chart.sourcesSection" . }}
 

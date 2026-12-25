@@ -2,54 +2,20 @@
 
 ![Version: 91.5.2](https://img.shields.io/badge/Version-91.5.2-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square) ![AppVersion: v0.94.1](https://img.shields.io/badge/AppVersion-v0.94.1-informational?style=flat-square)
 
-## Secret management
+## Secrets
 
-There is two way for creating secret for this add-on: manual by using kubectl command and using External Secret Operator.
+With `eso.enabled: true` (default), ESO creates the Secrets from the JSON at `eso.secretPath`. With `false`, create them in the add-on namespace. Both are required, also with `oidc.enabled: false`.
 
-<details open>
-<summary><b>Kubectl</b></summary>
+| Secret | Key | Property |
+|--------|-----|----------|
+| `grafana-admin-creds` | `username`, `password` | `grafana.username`, `grafana.password` |
+| `keycloak-client-grafana-secret` | `GF_AUTH_GENERIC_OAUTH_CLIENT_SECRET`, `clientSecret` | `keycloak-client-grafana-secret.clientSecret` (both keys) |
 
-Run following command to create a secret(s):
-```bash
-kubectl create secret generic grafana-admin-creds \
-  --from-literal=username=<username> \
-  --from-literal=password=<password>
-```
+## Keycloak login
 
-```bash
-kubectl create secret generic keycloak-client-grafana-secret \
-  --from-literal=GF_AUTH_GENERIC_OAUTH_CLIENT_SECRET=<clientSecret> \
-  --from-literal=clientSecret=<clientSecret>
-```
-
-</details>
-
-<details>
-<summary><b>External Secret Operator</b></summary>
-
-Update [values.yaml](values.yaml) to enable ESO:
-
-```yaml
-eso:
-  # -- Install components of the ESO.
-  enabled: true
-```
-
-AWS Parameter Store structure:
-
-```json
-{
-  "grafana": {
-    "username": "<username>",
-    "password": "<password>"
-  },
-  "keycloak-client-grafana-secret": {
-    "clientSecret": "<clientSecret>"
-  }
-}
-```
-
-</details>
+1. Set the Keycloak and Grafana URLs in `grafana.ini` in [values.yaml](values.yaml).
+2. Set the Grafana URL in [keycloakclient-grafana.yaml](templates/oidc/keycloakclient-grafana.yaml).
+3. Set `oidc.enabled: true` to create the Keycloak client `grafana`. Requires the `keycloak-operator` and `kuberocketci-rbac` add-ons.
 
 ## Requirements
 

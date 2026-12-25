@@ -4,13 +4,7 @@
 
 KubeRocketCI event wiring on top of the argo-events add-on — EventSources ingesting platform CloudEvents (Tekton) and Sensors routing them to consumers (KRCI portal, chat webhooks)
 
-This add-on carries the KubeRocketCI-specific wiring of the notification bus: the
-`tekton-events` webhook EventSource (the target for Tekton's CloudEvents sink) and the
-`notify-portal` Sensor forwarding failed-PipelineRun events to the KRCI portal. It requires
-the `argo-events` add-on (engine: controller, CRDs, EventBus) deployed into the same
-namespace.
-
-Integration steps are documented at [docs.kuberocketci.io](https://docs.kuberocketci.io).
+Requires the `argo-events` add-on in the same namespace. Setup: [docs/krci-events.md](../../../../docs/krci-events.md).
 
 ## Values
 

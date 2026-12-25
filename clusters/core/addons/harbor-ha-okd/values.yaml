@@ -142,7 +142,7 @@ harbor:
       addr: "redis-node-0.redis-headless.harbor.svc.cluster.local:26379,redis-node-1.redis-headless.harbor.svc.cluster.local:26379,redis-node-2.redis-headless.harbor.svc.cluster.local:26379"
       # https://github.com/goharbor/harbor-helm/issues/1352
       # existingSecret: "harbor-redis"
-      # Take the value from "add-ons/harbor-ha-okd/templates/external-secrets/redis-creds.yaml" secret
+      # Must equal REDIS_PASSWORD of the secret redis-creds.
       password: SomeSecret
 
 # Configuration for setting up resources in Keycloak to enable OIDC authentication.

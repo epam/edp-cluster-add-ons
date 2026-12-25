@@ -6,30 +6,20 @@ A Helm chart for the KubeRocketCI krci-env-daemon add-on, which wakes KEDA-scale
 
 **Homepage:** <https://docs.kuberocketci.io/>
 
-This add-on is a thin wrapper around the [krci-env-daemon](https://github.com/KubeRocketCI/krci-env-daemon)
-component chart. The daemon reads the access log of the platform gateway, wakes a KEDA-scaled environment on
-its first request, shows a waiting page while the workloads start, and lets KEDA scale them to zero after the
-idle window. It is not in the request path.
-
 ## Prerequisites
 
-- The `envoy-gateway` and `envoy-gateway-resources` add-ons (Envoy Gateway v1.9 or later), with the
-  environments served through HTTPRoutes on `main-gateway`.
-- The `keda` add-on (KEDA 2.17 or later).
+- `envoy-gateway` and `envoy-gateway-resources` add-ons (Envoy Gateway v1.9 or later). Environments are served by HTTPRoutes on `main-gateway`.
+- `keda` add-on (KEDA 2.17 or later).
 
-## Turning it on
+## Turn on
 
-1. Enable this add-on, with an entry in `environments` for every namespace of keda-tenants
-   `kedaTenants.namespaces`.
-2. Set `krciEnvDaemon.enabled: true` in `envoy-gateway-resources`: the gateway sends its access log to the
-   daemon.
-3. Set `trigger: krci-env-daemon` in `keda-tenants`: the tenant ScaledObjects use the daemon's scaler.
+1. Enable this add-on with an `environments` entry for each namespace in keda-tenants `kedaTenants.namespaces`.
+2. `envoy-gateway-resources`: set `krciEnvDaemon.enabled: true`. Not before step 1.
+3. `keda-tenants`: set `trigger: krci-env-daemon`.
 
-To turn it off, take the steps in reverse order. While a ScaledObject points at a daemon that is not running,
-KEDA keeps the workload at its current replicas.
+Turn off in reverse order.
 
-An open Portal tab keeps its environment awake, because the Portal keeps calling its API. The component
-README lists the other limitations.
+An open Portal tab keeps its environment awake. Other limitations: [krci-env-daemon](https://github.com/KubeRocketCI/krci-env-daemon).
 
 ## Requirements
 

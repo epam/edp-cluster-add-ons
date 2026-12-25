@@ -33,7 +33,7 @@ AWX:
 eso:
   # -- Install components of the ESO.
   enabled: true
-  # -- Defines provider type. One of `aws`, `generic`, or `vault`.
+  # -- Defines provider type. One of `aws` or `vault`.
   provider: "aws"
   # -- Defines the path to the secret in the provider. If provider is `vault`, this is the path must be prefixed with `secret/`.
   secretPath: "/infra/core/addons/awx-operator"
@@ -51,12 +51,6 @@ eso:
     region: "eu-central-1"
     # -- AWS role ARN for the ExternalSecretOperator to assume.
     roleArn: "arn:aws:iam::012345678910:role/AWSIRSA_Shared_ExternalSecretOperatorAccess"
-  generic:
-    secretStore:
-      # -- Defines SecretStore provider configuration.
-      providerConfig: {}
-      #  gcpsm:
-      #    projectID: "alphabet-123"
 
 # Configuration for setting up resources in Keycloak to enable OIDC authentication.
 # Prerequisite: Ensure that the Keycloak Operator is installed and integrated with Keycloak.

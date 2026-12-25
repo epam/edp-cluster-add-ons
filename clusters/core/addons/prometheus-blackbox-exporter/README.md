@@ -2,14 +2,6 @@
 
 ![Version: 11.20.2](https://img.shields.io/badge/Version-11.20.2-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square) ![AppVersion: v0.29.1](https://img.shields.io/badge/AppVersion-v0.29.1-informational?style=flat-square)
 
-This chart wraps the official [prometheus-blackbox-exporter](https://github.com/prometheus-community/helm-charts/tree/main/charts/prometheus-blackbox-exporter) Helm chart.
-
-## Configuration
-
-Configuration values for the `prometheus-blackbox-exporter` chart can be set in the `values.yaml` file under the `prometheus-blackbox-exporter` key.
-
-Refer to the official chart documentation for all available configuration options.
-
 ## Requirements
 
 | Repository | Name | Version |

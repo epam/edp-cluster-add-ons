@@ -7,19 +7,13 @@
 
 {{ template "chart.maintainersSection" . }}
 
-## Upgrading from Dependency-Track 4
+Requires the `postgres-operator` add-on.
 
-Dependency-Track 5 has no in-place upgrade from version 4, and chart 2.x is not compatible with chart 0.x/1.x. Use this add-on for a new installation. To move an existing 4.x instance, delete the old application together with its PostgreSQL cluster (`deptrack`) and its volumes, then deploy this version. All previous data is lost: projects, components, teams, API keys, OIDC group mappings and analyzer credentials. Back up the database first if you need the old data.
+Chart 2.x (Dependency-Track 5) has no in-place upgrade from 4.x. Delete the old application, the `PostgresCluster` `deptrack` and its volumes first. All data is lost.
 
-After the first start:
+## Before the first sync
 
-1. Create an OIDC group (for example `administrator`) in **Administration > Access Management > OpenID Connect Groups** and map it to the team `Administrators`, otherwise users logging in with Keycloak have no permissions.
-2. Create an API key for CI and give its team the permissions `BOM_UPLOAD`, `PROJECT_CREATION_UPLOAD`, `VIEW_PORTFOLIO`, `VIEW_VULNERABILITY`, `VIEW_POLICY_VIOLATION` and `VIEW_BADGES`.
-3. Re-enter analyzer credentials (for example the Sonatype OSS Index token) in **Administration > Analyzers**.
-
-## Secret management
-
-Dependency-Track encrypts the secrets it stores (for example analyzer tokens) with a key encryption key (KEK). The chart does not generate it and the API server does not start without it. Create the secret before the first sync:
+The API server does not start without the key encryption key. A lost or changed key makes the stored secrets unreadable.
 
 ```bash
 kubectl create namespace dependency-track
@@ -27,7 +21,10 @@ kubectl -n dependency-track create secret generic dependency-track-kek \
   --from-literal=kek="$(openssl rand -base64 32)"
 ```
 
-> **Note:** Keep the KEK in a safe place. If it is lost or changed, the secrets stored in the database cannot be decrypted.
+## After the first start
+
+1. In **Administration > Access Management > OpenID Connect Groups**, create a group (for example `administrator`) and map it to the team `Administrators`. Without it, Keycloak users have no permissions.
+2. Create an API key for CI. Team permissions: `BOM_UPLOAD`, `PROJECT_CREATION_UPLOAD`, `VIEW_PORTFOLIO`, `VIEW_VULNERABILITY`, `VIEW_POLICY_VIOLATION`, `VIEW_BADGES`.
 
 {{ template "chart.requirementsSection" . }}
 

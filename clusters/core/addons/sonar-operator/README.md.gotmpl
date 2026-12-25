@@ -7,63 +7,18 @@
 
 {{ template "chart.maintainersSection" . }}
 
-## Secret management
+Configures the SonarQube at `sonarUrl`. `oidc.enabled: true` requires the `keycloak-operator` and `kuberocketci-rbac` add-ons.
 
-There is two way for creating secret for this add-on: manual by using kubectl command and using External Secret Operator.
+## Secrets
 
-<details open>
-<summary><b>Kubectl</b></summary>
+With `eso.enabled: true` (default), ESO creates the Secrets from the JSON at `eso.secretPath`. With `false`, create them in the add-on namespace.
 
-Run following command to create a secret(s):
-
-```bash
-kubectl create secret generic sonar-admin-password \
-  --from-literal=user=<user> \
-  --from-literal=password=<password>
-```
-
-```bash
-kubectl create secret generic sonar-view-user \
-  --from-literal=password=<password>
-```
-
-```bash
-kubectl create secret generic ci-sonar \
-  --from-literal=password=<password>
-```
-
-</details>
-
-<details>
-<summary><b>External Secret Operator</b></summary>
-
-Update [values.yaml](values.yaml) to enable ESO:
-
-```yaml
-eso:
-  # -- Install components of the ESO.
-  enabled: true
-```
-
-AWS Parameter Store structure:
-
-```json
-{
-  "sonarqube": {
-    "user": "<clientSecret>",
-    "password": "<password>"
-  },
-  "sonar-view-user": {
-    "password": "<password>"
-  },
-  "sonarqube-ci-user": {
-    "password": "<password>"
-  }
-}
-```
-
-</details>
-
+| Secret | Key | Property |
+|--------|-----|----------|
+| `sonar-admin-password` (SonarQube administrator) | `user`, `password` | `sonarqube.user`, `sonarqube.password` |
+| `ci-sonar` (user `ci-user`) | `password` | `sonarqube-ci-user.password` |
+| `sonar-view-user` (user `view-user`) | `password` | `sonar-view-user.password` |
+| `keycloak-client-sonar-secret` (`oidc.enabled: true`) | `clientSecret` | `keycloak-client-sonar-secret.clientSecret` |
 
 {{ template "chart.sourcesSection" . }}
 

@@ -2,67 +2,28 @@
 
 ![Version: 26.10.26](https://img.shields.io/badge/Version-26.10.26-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square) ![AppVersion: 26.0.7](https://img.shields.io/badge/AppVersion-26.0.7-informational?style=flat-square)
 
-## Secret management
+Requires the `postgres-operator` add-on.
 
-There is two way for creating secret for this add-on: manual by using kubectl command and using External Secret Operator.
+## Secrets
 
-<details open>
-<summary><b>Kubectl</b></summary>
+With `eso.enabled: true` (default), ESO creates the Secrets from the JSON at `eso.secretPath`. With `false`, create them in the add-on namespace.
 
-Run following command to create a secret(s):
-```bash
-kubectl create secret generic keycloak-client-report-portal-secret \
-  --from-literal=clientSecret=<clientSecret>
-```
+| Secret | Key | Property |
+|--------|-----|----------|
+| `reportportal-superadmin-password` | `superadmin-password` | `reportportal.superadmin-password` |
+| `reportportal-rabbitmq-creds` | `rabbitmq-password`, `rabbitmq-erlang-cookie` | `reportportal.rabbitmq-password`, `reportportal.rabbitmq-cookie` |
+| `reportportal-postgresql-creds` | `postgresql-password`, `postgresql-postgres-password` | `reportportal.postgresql-password`, `reportportal.postgresql-postgres-password` |
+| `reportportal-minio-creds` | `root-user`, `root-password` | `reportportal.root-user`, `reportportal.root-password` |
+| `keycloak-client-report-portal-secret` (`saml.enabled: true`) | `clientSecret` | `reportportal.clientSecret` |
+| `reportportal-saml-keystore` (`saml.enabled: true`) | `keystore.jks`, `keystore-password`, `key-password` | `reportportal.samlKeystore` (Base64), `reportportal.samlKeystorePassword`, `reportportal.samlKeyPassword` |
 
-```bash
-kubectl create secret generic reportportal-rabbitmq-creds \
-  --from-literal=rabbitmq-erlang-cookie=<rabbitmq-erlang-cookie> \
-  --from-literal=rabbitmq-password=<rabbitmq-password>
-```
+## SAML login with Keycloak
 
-```bash
-kubectl create secret generic reportportal-postgresql-creds \
-  --from-literal=postgresql-password=<pstgresql-password> \
-  --from-literal=postgresql-postgres-password=<postgresql-postgres-password>
-```
+Requires the `keycloak-operator` and `kuberocketci-rbac` add-ons.
 
-```bash
-kubectl create secret generic reportportal-minio-creds \
-  --from-literal=root-password=<root-password> \
-  --from-literal=root-user=<root-user>
-```
-
-</details>
-
-<details>
-<summary><b>External Secret Operator</b></summary>
-
-Update [values.yaml](values.yaml) to enable ESO:
-
-```yaml
-eso:
-  # -- Install components of the ESO.
-  enabled: true
-```
-
-AWS Parameter Store structure:
-
-```json
-{
-  "reportportal": {
-    "clientSecret": "<clientSecret>",
-    "rabbitmq-cookie": "<rabbitmq-cookie>",
-    "rabbitmq-password": "<rabbitmq-password>",
-    "postgresql-password": "<postgresql-password>",
-    "postgresql-postgres-password": "<postgresql-postgres-password>",
-    "root-password": "<root-password>",
-    "root-user": "<root-user>"
-  }
-}
-```
-
-</details>
+1. Set `saml.enabled: true` and uncomment the SAML blocks under `reportportal.uat` in [values.yaml](values.yaml).
+2. Set the ReportPortal URL in [keycloak-client-report-portal.yaml](templates/saml/keycloak-client-report-portal.yaml).
+3. Configure the integration: [ReportPortal and Keycloak](https://docs.kuberocketci.io/docs/operator-guide/project-management-and-reporting/reportportal-keycloak).
 
 ## Requirements
 

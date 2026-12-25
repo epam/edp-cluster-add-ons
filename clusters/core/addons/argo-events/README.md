@@ -4,12 +4,7 @@
 
 A Helm chart for Argo Events — the event-driven automation framework used as the KubeRocketCI notification bus (Tekton CloudEvents ingestion, JetStream EventBus, and notification Sensors)
 
-This add-on installs the [Argo Events](https://argoproj.github.io/argo-events/) engine for the
-KubeRocketCI notification bus: the controller, CRDs, and (values-gated) the `default`
-JetStream EventBus. It contains no KRCI-specific wiring — EventSources and Sensors are
-managed by the `krci-events` add-on, which must be deployed into the same namespace.
-
-Integration steps are documented at [docs.kuberocketci.io](https://docs.kuberocketci.io).
+Contains no KubeRocketCI wiring. Deploy the `krci-events` add-on (EventSources, Sensors) into the same namespace.
 
 ## Requirements
 
