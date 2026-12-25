@@ -7,50 +7,17 @@
 
 {{ template "chart.maintainersSection" . }}
 
-## Secret management
+Requires the `postgres-operator` and `external-secrets` add-ons: the ExternalSecret `awx-postgres-configuration` is rendered regardless of `eso.enabled`.
 
-There is two way for creating secret for this add-on: manual by using kubectl command and using External Secret Operator.
+## Secrets
 
-<details open>
-<summary><b>Kubectl</b></summary>
+Store the properties at `eso.secretPath`. A dot in a property is a JSON nesting level. With `eso.enabled: false`, no SecretStore is rendered.
 
-Run following command to create a secret(s):
-```bash
-kubectl create secret generic keycloak-client-awx-secret \
-  --from-literal=clientSecret=<clientSecret>
-```
-
-```bash
-kubectl create secret generic awx-admin-password \
-  --from-literal=password=<admin-password>
-```
-
-</details>
-
-<details>
-<summary><b>External Secret Operator</b></summary>
-
-Update [values.yaml](values.yaml) to enable ESO:
-
-```yaml
-eso:
-  # -- Install components of the ESO.
-  enabled: true
-```
-
-AWS Parameter Store structure:
-
-```json
-{
-  "awx-operator": {
-    "admin-password": "<admin-password>",
-    "clientSecret": "<clientSecret>"
-  }
-}
-```
-
-</details>
-
+| Secret | Key | Property | Needed |
+|--------|-----|----------|--------|
+| `awx-admin-password` | `password` | `awx-operator.admin-password` | always |
+| `awx-postgres-configuration` | `password` | `awx-operator.postgresql-password` | always |
+| `keycloak-client-awx-secret` | `clientSecret` | `awx-operator.clientSecret` | `oidc.enabled` |
 
 {{ template "chart.sourcesSection" . }}
 

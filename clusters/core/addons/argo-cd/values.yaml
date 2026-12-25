@@ -82,7 +82,6 @@ argo-cd:
       - name: ARGOCD_API_SERVER_REPLICAS
         value: '1'
 
-    # -- Enable after nginx-ingress is installed
     ingress:
       enabled: false
       hostname: "argocd-dev.example.com"

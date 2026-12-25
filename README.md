@@ -1,173 +1,26 @@
 # Cluster Add-ons Repository
 
-<!-- TOC -->
+Kubernetes add-ons for KubeRocketCI, deployed with the Argo CD App of Apps pattern.
 
-- [Cluster Add-ons Repository](#cluster-add-ons-repository)
-  - [Overview](#overview)
-  - [Repository structure](#repository-structure)
-  - [Getting Started](#getting-started)
-    - [Prerequisites](#prerequisites)
-    - [Deploying and Configuring Argo CD](#deploying-and-configuring-argo-cd)
-    - [Enabling and Deploying Add-ons](#enabling-and-deploying-add-ons)
-  - [Working with the Repository](#working-with-the-repository)
-    - [Adding New Add-ons](#adding-new-add-ons)
-    - [Adding New Clusters](#adding-new-clusters)
-    - [Chart Testing and CI/CD](#chart-testing-and-cicd)
-  - [Available add-ons](#available-add-ons)
+`bootstrap-addons.yaml` → `apps/` → one Application per enabled add-on → `addons/<name>/`
 
-<!-- /TOC -->
+| Path | Content |
+|---|---|
+| `argo-cd/` | [Argo CD chart](argo-cd/README.md), installed by hand. Deploys the add-ons. |
+| `clusters/<cluster>/bootstrap-addons.yaml` | Root Application, applied by hand |
+| `clusters/<cluster>/apps/` | App of Apps chart: `enable` and `namespace` of each add-on |
+| `clusters/<cluster>/addons/<name>/` | Add-on chart and its configuration |
 
-## Overview
+Clusters: `core` is the add-on catalog, `prod` holds only `vault-remote-rbac`.
 
-This repository contains a collection of pre-configured solutions (add-ons) for Kubernetes clusters. It follows the GitOps methodology and utilizes the Argo CD App of Apps pattern for streamlined configuration and deployment.
-
-The repository offers a variety of Kubernetes add-ons that can be easily integrated into Kubernetes clusters, whether running on Openshift or any other Managed Kubernetes distribution. These add-ons enhance cluster capabilities and provide additional functionalities for the KubeRocketCI Platform.
-
-Using Argo CD, one can leverage the repository to expedite the setup process of the KubeRocketCI Platform and cluster components. The repository provides ready-to-use configurations for add-ons, simplifying deployment and reducing complexity.
-
-## Repository structure
-
-The `edp-cluster-add-ons` repository is organized to facilitate easy management and deployment of add-ons across different clusters:
-
-- `argo-cd/` - contains the Helm chart for main Argo CD with templates for AppProjects, OIDC integration, and external secrets
-- `clusters/` - contains directories for different clusters (e.g., `core`, `prod`), each with its own set of add-ons and configurations
-- `docs/` - comprehensive documentation for working with the repository
-
-```bash
-.
-├── argo-cd               # Main Argo CD Helm chart
-│   ├── Chart.yaml
-│   ├── README.md
-│   ├── templates
-│   │   ├── appProjectCore.yaml
-│   │   ├── appProjectKRCI.yaml
-│   │   ├── external-secrets/
-│   │   ├── oidc/
-│   │   └── ...
-└── clusters
-    ├── core              # Core cluster directory
-    │   ├── apps          # App of Apps Helm chart that references all add-ons
-    │   │   ├── templates
-    │   │   │   ├── argo-cd.yaml
-    │   │   │   ├── atlantis.yaml
-    │   │   │   └── ...
-    │   │   ├── Chart.yaml
-    │   │   ├── README.md
-    │   │   └── values.yaml    # Values that store add-on specific configurations and cluster info
-    │   ├── addons             # Directory containing individual add-on Helm charts
-    │   │   ├── argo-cd
-    │   │   ├── atlantis
-    │   │   └── ...
-    │   └── bootstrap-addons.yaml  # Initial Argo CD application
-    └── prod                       # Production cluster directory
-        └── ...
-```
-
-## Getting Started
-
-### Prerequisites
-
-Before using this repository, ensure you have:
-
-- **Kubernetes Cluster**: Access to a Kubernetes cluster where you can deploy Argo CD and add-ons
-- **Helm**: Helm command-line tool installed on your local machine
-- **kubectl**: kubectl command-line tool installed and configured to interact with your Kubernetes cluster
-- (OPTIONAL) **External Secrets Operator (ESO)**: Required if using External Secrets Operator for managing secrets
-- (OPTIONAL) **keycloak-operator**: Required for Argo CD integration with Keycloak for SSO using OIDC
-
-### Deploying and Configuring Argo CD
-
-1. **Fork the Repository**:
-   Fork this repository to your own GitHub account or organization to maintain your configurations.
-
-2. **Configure Argo CD Helm Chart**:
-   Update the `argo-cd/values.yaml` file to match your Kubernetes cluster requirements, including settings for ingress, domain, and other parameters.
-
-3. **Configure AppProject Manifests**:
-   Set the repository URLs in `appProjects.core.sourceRepos` and `appProjects.krci.sourceRepos` in `argo-cd/values.yaml`.
-
-4. **Configure VCS Integration**:
-   Create secrets for VCS integration using either kubectl or External Secrets Operator (ESO).
-
-5. **Deploy Argo CD**:
-   ```bash
-   helm install argocd argo-cd/ -n argocd --create-namespace
-   ```
-
-For more detailed instructions, refer to the [Quick Start Guide](docs/quick-start-guide.md).
-
-### Enabling and Deploying Add-ons
-
-1. **Initialize Bootstrap Add-ons Application**:
-   Update the repository URL in `clusters/core/apps/values.yaml` and `clusters/core/bootstrap-addons.yaml`, then apply:
-   ```bash
-   kubectl apply -f clusters/core/bootstrap-addons.yaml
-   ```
-
-2. **Enable Add-ons**:
-   In the `clusters/core/apps/values.yaml` file, enable the desired add-ons by setting:
-   ```yaml
-   add-on-name:
-     enable: true
-     namespace: add-on-namespace
-     createNamespace: true
-   ```
-
-3. **Configure Add-on Values**:
-   Customize the add-on's configuration by editing its values.yaml file in `clusters/core/addons/add-on-name/`.
-
-4. **Sync Applications**:
-   In the Argo CD UI, sync the applications to deploy your add-ons.
-
-## Working with the Repository
-
-### Adding New Add-ons
-
-To add a new add-on to the repository:
-
-1. Create a new directory for your add-on in `clusters/<cluster-name>/addons/`
-2. Add the necessary Helm chart files (Chart.yaml, values.yaml, templates/)
-3. Create an Argo CD Application template in `clusters/<cluster-name>/apps/templates/`
-4. Update the App of Apps values.yaml to include your add-on
-
-For detailed instructions and best practices, see [Adding New Add-ons](docs/add-new-addon.md).
-
-### Adding New Clusters
-
-To add a new cluster to the repository:
-
-1. Create a new directory for your cluster in `clusters/`
-2. Create the initial bootstrap-addons.yaml file
-3. Set up the addons directory and App of Apps Helm chart
-4. Configure cluster-specific values
-
-For step-by-step guidance, refer to [Adding New Clusters](docs/add-new-cluster.md).
-
-### Chart Testing and CI/CD
-
-This repository includes an automated CI pipeline that performs Helm chart validation and testing when pull requests are created:
-
-1. **Chart Testing**: The CI workflow uses [chart-testing](https://github.com/helm/chart-testing) to lint and validate all Helm charts.
-2. **Kind Cluster**: For chart installation testing, a Kubernetes in Docker (kind) cluster version 1.36 is automatically created.
-3. **Installation Validation**: Each chart is installed in the test cluster to verify proper deployment.
-
-You can also run chart tests locally using:
-
-```bash
-make test-charts-full
-```
-
-To update the add-ons table in this README:
-
-```bash
-make update-readme
-```
-
-For more information about chart testing, see [Chart Testing](docs/chart-testing.md).
+- [Install and enable add-ons](docs/quick-start-guide.md)
+- [Add an add-on](docs/add-new-addon.md)
+- [Configure notifications](docs/krci-events.md)
+- [Contribute](CONTRIBUTING.md)
 
 ## Available add-ons
 
-The repository provides a wide range of pre-configured add-ons for Kubernetes clusters. The complete list of available add-ons, their versions, and default configurations is automatically generated below.
+Add-ons of `clusters/core`, generated by `make update-readme`. The `argo-cd` add-on is separate from the `argo-cd/` chart.
 
 <!-- AUTOGENERATED CONTENT BELOW -->
 | Component                    | version     | appVersion   | namespace              | createNamespace   | enable   |

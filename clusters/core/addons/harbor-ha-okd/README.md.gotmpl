@@ -1,5 +1,4 @@
-{{ template "chart.header" . }}
-{{ template "chart.deprecationWarning" . }}
+# harbor-ha-okd
 
 {{ template "chart.badgesSection" . }}
 
@@ -7,92 +6,30 @@
 
 {{ template "chart.maintainersSection" . }}
 
-## Secret management
+OpenShift variant of `harbor-ha`. Requires the `postgres-operator` add-on.
 
-There is two way for creating secret for this add-on: manual by using kubectl command and using External Secret Operator.
+## Secrets
 
-<details open>
-<summary><b>Kubectl</b></summary>
+With `eso.enabled: true`, store the properties at `eso.secretPath`. A dot in a property is a JSON nesting level. With `eso.enabled: false`, create the secrets by hand.
 
-Run following command to create a secret(s):
-```bash
-kubectl create secret generic harbor \
-  --from-literal=HARBOR_ADMIN_PASSWORD=<HARBOR_ADMIN_PASSWORD> \
-  --from-literal=secretKey=<secretKey> \
-  --from-literal=REGISTRY_HTPASSWD=<REGISTRY_HTPASSWD> \
-  --from-literal=REGISTRY_PASSWD=<REGISTRY_PASSWD> \
-```
+| Secret | Key | Property | Needed |
+|--------|-----|----------|--------|
+| `harbor` | `HARBOR_ADMIN_PASSWORD` | `harbor.HARBOR_ADMIN_PASSWORD` | always |
+| `harbor` | `secretKey` | `harbor.secretKey` | always |
+| `harbor` | `REGISTRY_PASSWD` | `harbor.REGISTRY_PASSWD` | always |
+| `harbor` | `REGISTRY_HTPASSWD` | `harbor.REGISTRY_HTPASSWD` | always |
+| `harbor-s3` | `REGISTRY_STORAGE_S3_ACCESSKEY` | `s3-user.ACCESSKEY` | always |
+| `harbor-s3` | `REGISTRY_STORAGE_S3_SECRETKEY` | `s3-user.SECRETKEY` | always |
+| `centralized-minio-users` | `username1` | built from `s3-user.ACCESSKEY`, `s3-user.SECRETKEY` | always |
+| `redis-creds` | `REDIS_PASSWORD` | `redis.REDIS_PASSWORD` | always |
+| `minio-admin-ui` | `root-user` | `minio.ROOT_USER` | always |
+| `minio-admin-ui` | `root-password` | `minio.ROOT_PASSWORD` | always |
+| `keycloak-client-harbor-secret` | `clientSecret` | `harbor.oidcClientSecret` | `oidc.enabled`, not read by the KeycloakClient |
 
-```bash
-kubectl create secret generic keycloak-client-harbor-secret \
-  --from-literal=clientSecret=<clientSecret>
-```
-
-```bash
-kubectl create secret generic centralized-minio-users \
-  --from-literal=username1="username=<REGISTRY_STORAGE_S3_ACCESSKEY>
-  password=<REGISTRY_STORAGE_S3_SECRETKEY>
-  disabled=false
-  policies=harbor
-  setPolicies=false"
-```
-
-```bash
-kubectl create secret generic redis-creds \
-  --from-literal=REDIS_PASSWORD=<REDIS_PASSWORD>
-```
-
-```bash
-kubectl create secret generic minio-admin-ui \
-  --from-literal=root-user=<clientSecret> \
-  --from-literal=root-password=<clientSecret>
-```
-
-```bash
-kubectl create secret generic harbor-s3 \
-  --from-literal=REGISTRY_STORAGE_S3_ACCESSKEY=<REGISTRY_STORAGE_S3_ACCESSKEY> \
-  --from-literal=REGISTRY_STORAGE_S3_SECRETKEY=<REGISTRY_STORAGE_S3_SECRETKEY>
-```
-
-</details>
-
-<details>
-<summary><b>External Secret Operator</b></summary>
-
-Update [values.yaml](values.yaml) to enable ESO:
-
-```yaml
-eso:
-  # -- Install components of the ESO.
-  enabled: true
-```
-
-AWS Parameter Store structure:
-
-```json
-{
-  "harbor": {
-    "oidcClientSecret": "<oidcClientSecret>",
-    "HARBOR_ADMIN_PASSWORD": "<HARBOR_ADMIN_PASSWORD>",
-    "secretKey": "<secretKey>",
-    "REGISTRY_HTPASSWD": "<REGISTRY_HTPASSWD>",
-    "REGISTRY_PASSWD": "<REGISTRY_PASSWD>"
-  },
-  "s3-user": {
-    "ACCESSKEY": "<ACCESSKEY>",
-    "SECRETKEY": "<SECRETKEY>"
-  },
-  "redis": "REDIS_PASSWORD",
-  "minio": {
-    "ROOT_USER": "<root-user>",
-    "ROOT_PASSWORD": "<root-password>"
-  }
-
-}
-```
-
-</details>
-
+- `REGISTRY_HTPASSWD`: bcrypt htpasswd line of the user `harbor_registry_user` with the password `REGISTRY_PASSWD`.
+- Set `harbor.redis.external.password` to the value of `REDIS_PASSWORD`.
+- Set `oidc_client_secret` in `harbor.core.configureUserSettings` to the client secret shown in Keycloak.
+- Manual `username1` value, one line each, no indentation: `username=<access key>`, `password=<secret key>`, `disabled=false`, `policies=harbor`, `setPolicies=false`.
 
 {{ template "chart.sourcesSection" . }}
 

@@ -27,7 +27,8 @@ A Helm chart for Sonarqube
 | eso.vault.server | string | `"http://vault.vault:8200"` | Vault server URL. |
 | sonarqube.community.enabled | bool | `true` |  |
 | sonarqube.deploymentType | string | `"Deployment"` |  |
-| sonarqube.env | list | `[{"name":"SONAR_TELEMETRY_ENABLE","value":"false"}]` |  |
+| sonarqube.env[0].name | string | `"SONAR_TELEMETRY_ENABLE"` |  |
+| sonarqube.env[0].value | string | `"false"` |  |
 | sonarqube.extraInitContainers[0].command[0] | string | `"sh"` |  |
 | sonarqube.extraInitContainers[0].command[1] | string | `"-c"` |  |
 | sonarqube.extraInitContainers[0].command[2] | string | `"wget -O /tmp/sonarqube-webapp.zip https://github.com/mc1arke/sonarqube-community-branch-plugin/releases/download/26.5.0/sonarqube-webapp.zip && unzip -o /tmp/sonarqube-webapp.zip -d /web && chmod -R 755 /web && chown -R 1000:0 /web && rm -f /tmp/sonarqube-webapp.zip\n"` |  |
@@ -50,10 +51,10 @@ A Helm chart for Sonarqube
 | sonarqube.jdbcOverwrite.jdbcSecretPasswordKey | string | `"password"` |  |
 | sonarqube.jdbcOverwrite.jdbcUrl | string | `"jdbc:postgresql://sonar-primary.sonar:5432/sonar?socketTimeout=1500"` |  |
 | sonarqube.jdbcOverwrite.jdbcUsername | string | `"sonar"` |  |
-| sonarqube.monitoringPasscodeSecretKey | string | `"monitoring-passcode"` |  |
-| sonarqube.monitoringPasscodeSecretName | string | `"monitoring-passcode"` | Monitoring passcode secret, required by the SonarQube chart. ref: https://docs.sonarsource.com/sonarqube-server/latest/setup-and-upgrade/deploy-on-kubernetes/set-up-monitoring/prometheus/ |
 | sonarqube.jvmCeOpts | string | `"-javaagent:/opt/sonarqube/extensions/plugins/sonarqube-community-branch-plugin-26.5.0.jar=ce"` |  |
 | sonarqube.jvmOpts | string | `"-javaagent:/opt/sonarqube/extensions/plugins/sonarqube-community-branch-plugin-26.5.0.jar=web"` |  |
+| sonarqube.monitoringPasscodeSecretKey | string | `"monitoring-passcode"` |  |
+| sonarqube.monitoringPasscodeSecretName | string | `"monitoring-passcode"` | Monitoring passcode secret, required by the SonarQube chart. ref: https://docs.sonarsource.com/sonarqube-server/latest/setup-and-upgrade/deploy-on-kubernetes/set-up-monitoring/prometheus/ |
 | sonarqube.nameOverride | string | `"sonar"` |  |
 | sonarqube.plugins.install[0] | string | `"https://github.com/sonar-auth-oidc/sonar-auth-oidc/releases/download/v3.0.0/sonar-auth-oidc-plugin-3.0.0.jar"` |  |
 | sonarqube.plugins.install[1] | string | `"https://github.com/checkstyle/sonar-checkstyle/releases/download/10.20.1/checkstyle-sonar-plugin-10.20.1.jar"` |  |

@@ -1,57 +1,16 @@
 # oauth2-proxy
 
+![Version: 10.7.2](https://img.shields.io/badge/Version-10.7.2-informational?style=flat-square) ![AppVersion: v7.15.6](https://img.shields.io/badge/AppVersion-v7.15.6-informational?style=flat-square)
 
+Requires the `keycloak-operator` and `kuberocketci-rbac` add-ons.
 
-![Version: 10.7.2](https://img.shields.io/badge/Version-10.7.2-informational?style=flat-square) ![AppVersion: v7.15.6](https://img.shields.io/badge/AppVersion-v7.15.6-informational?style=flat-square) 
+## Secrets
 
+With `eso.enabled: true` (default), ESO creates the Secret from the JSON at `eso.secretPath`. With `false`, create it in the add-on namespace.
 
-
-
-
-## Secret management
-
-There is two way for creating secret for this add-on: manual by using kubectl command and using External Secret Operator.
-
-<details open>
-<summary><b>Kubectl</b></summary>
-
-Run following command to create a secret(s):
-```bash
-kubectl create secret generic oauth2-proxy \
-  --from-literal=client-id=<client-id> \
-  --from-literal=client-secret=<client-secret> \
-  --from-literal=cookie-secret=<cookie-secret>
-```
-
-</details>
-
-<details>
-<summary><b>External Secret Operator</b></summary>
-
-Update [values.yaml](values.yaml) to enable ESO:
-
-```yaml
-eso:
-  # -- Install components of the ESO.
-  enabled: true
-```
-
-AWS Parameter Store structure:
-
-```json
-{
-  "oauth2-proxy": {
-    "client-id": "<client-id>",
-    "client-secret": "<client-secret>",
-    "cookie-secret": "<cookie-secret>"
-  }
-}
-```
-
-</details>
-
-
-
+| Secret | Key | Property |
+|--------|-----|----------|
+| `oauth2-proxy` | `client-id` (`oauth2-proxy`), `client-secret`, `cookie-secret` | `oauth2-proxy.client-id`, `oauth2-proxy.client-secret`, `oauth2-proxy.cookie-secret` |
 
 ## Requirements
 

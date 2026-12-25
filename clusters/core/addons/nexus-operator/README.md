@@ -2,53 +2,16 @@
 
 ![Version: 3.7.0](https://img.shields.io/badge/Version-3.7.0-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square) ![AppVersion: 3.7.0](https://img.shields.io/badge/AppVersion-3.7.0-informational?style=flat-square)
 
-## Secret management
+Requires Nexus at `http://nexus.nexus:8081` with `nexus.scripts.allowCreation` enabled (`nexus` add-on).
 
-There is two way for creating secret for this add-on: manual by using kubectl command and using External Secret Operator.
+## Secrets
 
-<details open>
-<summary><b>Kubectl</b></summary>
+With `eso.enabled: true` (default), ESO creates the Secrets from the JSON at `eso.secretPath`. With `false`, create them in the add-on namespace.
 
-Run following command to create a secret(s):
-```bash
-kubectl create secret generic ci-nexus \
-  --from-literal=password=<password>
-```
-
-```bash
-kubectl create secret generic nexus-admin-password \
-  --from-literal=user=<clientSecret> \
-  --from-literal=password=<clientSecret>
-```
-
-</details>
-
-<details>
-<summary><b>External Secret Operator</b></summary>
-
-Update [values.yaml](values.yaml) to enable ESO:
-
-```yaml
-eso:
-  # -- Install components of the ESO.
-  enabled: true
-```
-
-AWS Parameter Store structure:
-
-```json
-{
-  "nexus": {
-    "user": "<user>",
-    "password": "<password>"
-  },
-  "ci-nexus": {
-    "password": "<password>"
-  }
-}
-```
-
-</details>
+| Secret | Key | Property |
+|--------|-----|----------|
+| `nexus-admin-password` (Nexus administrator) | `user`, `password` | `nexus.user`, `nexus.password` |
+| `ci-nexus` (password of the created user `ci.user`) | `password` | `ci-nexus.password` |
 
 ## Requirements
 

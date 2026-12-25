@@ -1,8 +1,6 @@
 # atlantis
 
-
-
-![Version: 6.16.1](https://img.shields.io/badge/Version-6.16.1-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square) ![AppVersion: v0.48.1](https://img.shields.io/badge/AppVersion-v0.48.1-informational?style=flat-square) 
+![Version: 6.16.1](https://img.shields.io/badge/Version-6.16.1-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square) ![AppVersion: v0.48.1](https://img.shields.io/badge/AppVersion-v0.48.1-informational?style=flat-square)
 
 **Homepage:** <https://www.runatlantis.io>
 
@@ -17,44 +15,21 @@
 | genpage |  |  |
 | gmartinez-sisti |  |  |
 
-## Secret management
+## Secrets
 
-There is two way for creating secret for this add-on: manual by using kubectl command and using External Secret Operator.
+With `eso.enabled: true`, store the properties at `eso.secretPath`. A dot in a property is a JSON nesting level. With `eso.enabled: false`, create the secrets by hand. `<vcs>` is each of `bitbucket`, `github`, `gitlab`, `gitea` set under `atlantis`.
 
-<details open>
-<summary><b>Kubectl</b></summary>
+| Secret | Key | Property | Needed |
+|--------|-----|----------|--------|
+| `atlantis-webhook` | `<vcs>_token` | `<vcs>_token` | always |
+| `atlantis-webhook` | `<vcs>_secret` | `<vcs>_secret` | always |
+| `atlantis-creds` | `username`, `password` | `username`, `password` | `atlantis.basicAuthSecretName` |
+| `keycloak-client-atlantis-secret` | `clientSecret` | `clientSecret` | `oidc.enabled` |
+| `oauth2-proxy` | `client-id` | `oauth2-proxy.client-id` | `oauth2-proxy.enabled` |
+| `oauth2-proxy` | `client-secret` | `clientSecret` | `oauth2-proxy.enabled` |
+| `oauth2-proxy` | `cookie-secret` | `oauth2-proxy.cookie-secret` | `oauth2-proxy.enabled` |
 
-Run following command to create a secret(s):
-```bash
-kubectl create secret generic atlantis-webhook \
-  --from-literal=bitbucket_token=<bitbucket_secret> \
-  --from-literal=bitbucket_secret=<bitbucket_secret>
-```
-
-</details>
-
-<details>
-<summary><b>External Secret Operator</b></summary>
-
-Update [values.yaml](values.yaml) to enable ESO:
-
-```yaml
-eso:
-  # -- Install components of the ESO.
-  enabled: true
-```
-
-AWS Parameter Store structure:
-
-```json
-{
-  "bitbucket_token": "<bitbucket_secret>",
-  "bitbucket_secret": "<bitbucket_secret>"
-}
-```
-
-</details>
-
+Keycloak login requires both `oauth2-proxy.enabled` and `oidc.enabled`. The Keycloak client ID is `atlantis`.
 
 ## Source Code
 

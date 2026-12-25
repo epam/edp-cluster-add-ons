@@ -2,65 +2,40 @@
 
 ![Version: 10.11.7](https://img.shields.io/badge/Version-10.11.7-informational?style=flat-square) ![AppVersion: v3.5.7](https://img.shields.io/badge/AppVersion-v3.5.7-informational?style=flat-square)
 
-## Secret Management for VCS Integration
+Install: [Quick Start Guide](../docs/quick-start-guide.md).
 
-1. <b>GitHub</b>
-
-To create a secret for connecting to GitHub:
+## Repository Credentials (SSH)
 
 ```bash
-kubectl create secret generic github-credentials -n argocd \
+kubectl create secret generic <name> -n argocd \
   --from-literal=type=git \
-  --from-literal=url="ssh://git@github.com:22/organization-name" \
+  --from-literal=url="ssh://git@<host>:22/<organization>" \
   --from-file=sshPrivateKey="$HOME/.ssh/id_rsa"
-kubectl label secret github-credentials -n argocd argocd.argoproj.io/secret-type=repo-creds
+kubectl label secret <name> -n argocd argocd.argoproj.io/secret-type=repo-creds
 ```
 
-2. <b>GitLab</b>
+- `<host>`: `github.com`, `gitlab.com`, `ssh.bitbucket.org` (not `bitbucket.org`).
+- `url` is a prefix of the repository URLs.
+- `argo-cd.configs.ssh.knownHosts` replaces the chart default host keys. Add the keys of each SSH host that is in use.
 
-To create a secret for connecting to GitLab:
+With `eso.enabled: true`, the chart creates the Secret `argocd-github` from the parameter `eso.secretPath`:
 
-```bash
-kubectl create secret generic gitlab-credentials -n argocd \
-  --from-literal=type=git \
-  --from-literal=url="ssh://git@gitlab.com:22/organization-name" \
-  --from-file=sshPrivateKey="$HOME/.ssh/id_rsa"
-kubectl label secret gitlab-credentials -n argocd argocd.argoproj.io/secret-type=repo-creds
+```json
+{
+  "sshPrivateKey": "<PEM private key, newlines as \n>",
+  "url": "ssh://git@github.com:22/<organization>",
+  "clientSecret": "<OIDC client secret, if OIDC is enabled>"
+}
 ```
 
-3. <b>Bitbucket</b>
+## GitHub App Credentials (HTTPS)
 
-To create a secret for connecting to Bitbucket:
-
-```bash
-kubectl create secret generic bitbucket-ssh-credentials -n argocd \
-  --from-literal=type=git \
-  --from-literal=url="ssh://git@ssh.bitbucket.org:22/organization-name" \
-  --from-file=sshPrivateKey="$HOME/.ssh/id_rsa"
-kubectl label secret bitbucket-ssh-credentials -n argocd argocd.argoproj.io/secret-type=repo-creds
-```
-
-Bitbucket Cloud SSH host: `ssh.bitbucket.org`. SSH to `bitbucket.org` is refused after 2026-12-10.
-
-- Add the [Bitbucket host keys](https://bitbucket.org/site/ssh) for `ssh.bitbucket.org` to `argo-cd.configs.ssh.knownHosts`.
-- Use `ssh://git@ssh.bitbucket.org:22/...` in `repoURL` of Applications created outside the platform.
-
-Important:
-
-- The label `argocd.argoproj.io/secret-type: repo-creds` is mandatory. Without it, Argo CD ignores the secret.
-- Argo CD reads the SSH key only from the `sshPrivateKey` key. See [Repository Credentials](https://argo-cd.readthedocs.io/en/stable/operator-manual/declarative-setup/#repository-credentials).
-- `url` is a prefix: the credentials apply to every repository URL that starts with it.
-- Use the SSH private key that has access to your GitHub, GitLab, or Bitbucket repositories.
-
-## GitHub App Credentials
-
-The value `githubApps` renders one ExternalSecret `argocd-github-app-<organization>` per entry. Argo CD gets a repository credential template for `https://github.com/<organization>/` next to the SSH one.
+Each `githubApps` entry renders one ExternalSecret `argocd-github-app-<organization>`: a repository credential template for `https://github.com/<organization>/`.
 
 Requirements:
 
 - `eso.enabled: true`. Without it, the list is ignored.
-- External Secrets Operator 0.16 or later.
-- With the add-ons: sync `external-secrets` first.
+- External Secrets Operator 0.16 or later. With the add-ons: sync `external-secrets` first.
 - One remote parameter per App, with the PEM private key in the property `privateKey`. It must differ from `eso.secretPath`.
 - Read access of the SecretStore to that parameter.
 
@@ -72,34 +47,27 @@ githubApps:
     secretPath: "/infra/core/addons/github-app/my-org"
 ```
 
-For GitHub Enterprise Server, set `enterpriseBaseUrl` to the API URL, for example `https://github.example.com/api/v3`. The credential URL takes the host of this URL and a port other than 443. The ExternalSecret name ends with `-<host>`, without the port.
+GitHub Enterprise Server: set `enterpriseBaseUrl` to the API URL, for example `https://github.example.com/api/v3`. The credential URL takes the host of this URL and a port other than 443. The ExternalSecret name ends with `-<host>`, without the port.
 
 Add the `https://` entry of each organization to [AppProject Source Repositories](#appproject-source-repositories). With a port other than 443, the entry contains the port: `https://github.example.com:8443/<organization>/*`.
 
 ## AppProject Source Repositories
 
-The values `appProjects.krci.sourceRepos` and `appProjects.core.sourceRepos` set `sourceRepos` of the AppProjects `krci` and `core`.
+`appProjects.krci.sourceRepos` and `appProjects.core.sourceRepos` set `sourceRepos` of the AppProjects `krci` and `core`.
 
 - Each entry is a full URL pattern. An `ssh://` pattern does not match an `https://` URL.
 - `*` does not match `/`.
 - A new value replaces the whole list. Keep the SSH entries that are in use.
 
-New install:
-
 ```yaml
 appProjects:
-  krci:
+  core:
     sourceRepos:
       - ssh://git@github.com:22/ORG/*
       - https://github.com/ORG/*
 ```
 
-Existing install: the AppProjects are `post-install` hooks, `helm upgrade` does not change them. Run one command for each AppProject that needs the entry, and run it again for each organization that you add:
-
-```bash
-kubectl patch appproject krci -n argocd --type=json \
-  -p='[{"op":"add","path":"/spec/sourceRepos/-","value":"https://github.com/ORG/*"}]'
-```
+The AppProjects are `post-install` hooks: `helm upgrade` does not change them. On an existing install, patch each AppProject that needs the entry (`krci`, `core`):
 
 ```bash
 kubectl patch appproject core -n argocd --type=json \
@@ -108,11 +76,12 @@ kubectl patch appproject core -n argocd --type=json \
 
 ## AppProject Source Namespaces
 
-The AppProject `krci` accepts Applications from the namespaces `argocd` and `krci`. The AppProject `core` accepts Applications from the namespace `argocd` only.
+- `krci` accepts Applications from the namespaces `argocd` and `krci`.
+- `core` accepts Applications from the namespace `argocd` only.
 
-Existing install: `helm upgrade` does not change the AppProject `core`.
+Existing install, if `core` still has `spec.sourceNamespaces`:
 
-1. List the Applications and ApplicationSets in `krci`. Move each one that uses `core` to another AppProject.
+1. Move each Application and ApplicationSet in `krci` that uses `core` to another AppProject.
 
    ```bash
    kubectl get applications,applicationsets -n krci -o custom-columns=KIND:.kind,NAME:.metadata.name,PROJECT:.spec.project,TEMPLATE:.spec.template.spec.project
@@ -124,6 +93,25 @@ Existing install: `helm upgrade` does not change the AppProject `core`.
    kubectl patch appproject core -n argocd --type=json \
      -p='[{"op":"remove","path":"/spec/sourceNamespaces"}]'
    ```
+
+## OIDC (Keycloak)
+
+Requires keycloak-operator and a `ClusterKeycloakRealm` named `main`.
+
+1. Set `argo-cd.configs.cm.url` and `issuer` in `argo-cd.configs.cm."oidc.config"`.
+2. Set `webUrl` in `templates/oidc/keycloak-client.yaml` to the Argo CD URL.
+3. Set `oidc.enabled: true` (top-level value).
+4. Provide the Secret `keycloak-client-argocd-secret`:
+   - With `eso.enabled: true`: add `clientSecret` to the parameter `eso.secretPath`.
+   - Without ESO:
+
+     ```bash
+     kubectl create secret generic keycloak-client-argocd-secret -n argocd \
+       --from-literal=clientSecret="$(openssl rand -hex 16)"
+     kubectl label secret keycloak-client-argocd-secret -n argocd app.kubernetes.io/part-of=argocd
+     ```
+
+The chart creates the Keycloak client `argocd-tenant` and the groups `ArgoCDAdmins`, `ArgoCDReadOnly`, `ArgoCD-krci-users`.
 
 ## Requirements
 
@@ -163,7 +151,7 @@ Existing install: `helm upgrade` does not change the AppProject `core`.
 | eso.enabled | bool | `false` | Install components of the ESO. |
 | eso.generic.secretStore.providerConfig | object | `{}` | Defines SecretStore provider configuration. |
 | eso.provider | string | `"aws"` | Defines provider type. One of `aws`, `generic`, or `vault`. |
-| eso.secretPath | string | `"/infra/core/addons/argocd"` | Defines the path to the secret in the provider. If provider is `vault`, this is the path must be prefixed with `secret/`. |
+| eso.secretPath | string | `"/infra/core/addons/argocd"` | Path of the secret in the provider. With provider `vault`, prefix it with `secret/`. |
 | eso.vault | object | `{"mountPath":"core","role":"argocd","server":"http://vault.vault:8200"}` | Vault configuration (if provider is `vault`). |
 | eso.vault.mountPath | string | `"core"` | Mount path for the Kubernetes authentication method. |
 | eso.vault.role | string | `"argocd"` | Vault role for the Kubernetes authentication method. |

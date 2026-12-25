@@ -74,25 +74,17 @@ argo-cd:
       enabled: false
       hostname: "argocd.example.com"
 
-  # Disabled for multitenancy env with single instance deployment
-  # applicationSet:
-  #   allowAnyNamespace: true
-  #   extraEnv:
-  #   - name: ARGOCD_APPLICATIONSET_CONTROLLER_ENABLE_SCM_PROVIDERS
-  #     value: 'false'
-
-# Can be configured after keycloak-operator and external-secrets-operator are installed
+# Requires the keycloak-operator CRDs.
 oidc:
   enabled: false
 
-# Configure components of the External Secrets Operator (ESO).
-# Can be configured after keycloak-operator and external-secrets-operator are installed
+# Requires the External Secrets Operator CRDs.
 eso:
   # -- Install components of the ESO.
   enabled: false
   # -- Defines provider type. One of `aws`, `generic`, or `vault`.
   provider: "aws"
-  # -- Defines the path to the secret in the provider. If provider is `vault`, this is the path must be prefixed with `secret/`.
+  # -- Path of the secret in the provider. With provider `vault`, prefix it with `secret/`.
   secretPath: "/infra/core/addons/argocd"
   # -- Vault configuration (if provider is `vault`).
   vault:

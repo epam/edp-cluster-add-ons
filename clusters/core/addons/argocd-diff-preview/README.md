@@ -4,89 +4,36 @@
 
 **Homepage:** <https://docs.kuberocketci.io/>
 
-Deploys a standing [vcluster](https://www.vcluster.com/) with a minimal
-[Argo CD](https://argo-cd.readthedocs.io/) bootstrapped inside. The
-`argocd-diff-preview` step of the KubeRocketCI gitops review pipelines connects
-to this environment to render the manifest diff between a merge request and its
-target branch, and posts the result as an MR comment.
+A [vcluster](https://www.vcluster.com/) with Argo CD inside. The `argocd-diff-preview` step of the KubeRocketCI GitOps review pipelines renders the manifest diff of a merge request there and posts it as a comment. Alpha, GitLab only. If the add-on is absent or unhealthy, the step is skipped.
 
-> **Alpha.** GitLab only, and not yet surfaced in the umbrella `edp-install`
-> chart. Enable it deliberately, per cluster.
-
-The pipeline step is always present and best-effort: when the addon is absent
-or unhealthy, the step skips silently and the review pipeline stays green.
-
-## Enabling the feature
-
-Two flags, both default `false` - the addon alone is not enough:
+## Enable
 
 | Where | Flag |
 |-------|------|
-| this repo, `clusters/core/apps/values.yaml` | `argocd-diff-preview.enable` |
-| edp-tekton values | `pipelines.argocdDiffPreview.enabled` |
+| `clusters/core/apps/values.yaml` | `argocd-diff-preview.enable: true` |
+| edp-tekton values | `pipelines.argocdDiffPreview.enabled: true` |
 
-The edp-tekton chart owns the `argocd-diff-preview` namespace (it also grants
-the `tekton` ServiceAccount read access to the exported kubeconfig), which is
-why the App-of-Apps entry sets `createNamespace: false`.
-
-## How it works
-
-1. The pipeline step reads the `vc-argocd-diff-preview` kubeconfig secret from this
-   addon's namespace and connects to the virtual cluster.
-2. Application manifests exported from the platform namespace are applied to
-   the embedded Argo CD, with `targetRevision` redirected to the MR head SHA
-   (target) and the MR target branch (base).
-3. The embedded Argo CD clones the repositories itself over SSH, using this
-   addon's own read-only credential projected into the virtual cluster via
-   vcluster `sync.fromHost.secrets`. Nothing is copied at pipeline runtime and
-   rotation propagates automatically.
-4. The rendered manifests of both revisions are diffed and the result is
-   posted to the merge request.
+The edp-tekton chart owns the `argocd-diff-preview` namespace. Keep `createNamespace: false`.
 
 ## Repository credential
 
-The addon carries its own credential rather than reusing the platform's Argo CD
-one, so the preview environment stays independent of platform credential
-changes. Provision it once:
+Use a dedicated git account with read access to the group of the GitOps and codebase repositories (GitLab role Reporter). Register its SSH public key.
 
-1. Create an account for the preview (e.g. `krci-preview`) on the git server.
-2. Grant it read access to the group holding the GitOps and codebase
-   repositories. On GitLab that is the **Reporter** role, which covers every
-   current and future project in the group - no per-project setup, and no
-   deploy keys to re-enable as codebases are added.
-3. Generate an SSH keypair and register the public key on the account.
-4. Store the private key and the URL prefix under `eso.secretPath`:
+The secret is `argocd-preview-vcs` in the add-on namespace, label `argocd.argoproj.io/secret-type: repo-creds`. With `eso.enabled: true`, store the properties at `eso.secretPath` (a dot is a JSON nesting level). Otherwise create the secret by hand.
 
-   | Property | Value |
-   |----------|-------|
-   | `argocd-preview-vcs.sshPrivateKey` | base64-encoded private key |
-   | `argocd-preview-vcs.url` | `ssh://<gitUser>@<gitHost>:<sshPort>/` from the `GitServer` spec |
+| Key | Property | Value |
+|-----|----------|-------|
+| `sshPrivateKey` | `argocd-preview-vcs.sshPrivateKey` | private key, base64-encoded in the remote store |
+| `url` | `argocd-preview-vcs.url` | `ssh://<gitUser>@<gitHost>:<sshPort>/` from the `GitServer` spec |
 
-Without External Secrets, create the secret by hand in this addon's namespace
-with the same name and keys plus the
-`argocd.argoproj.io/secret-type: repo-creds` label.
-
-**It must be a `repo-creds` prefix credential, not a per-repository
-`repository` secret.** The preview clones both the GitOps repository (the
-`$values` source) and each codebase repository (the `deploy-templates` chart
-source); a per-repository secret renders an empty diff.
+Use a `repo-creds` URL prefix, not a per-repository `repository` secret: the preview clones the GitOps and the codebase repositories.
 
 ## Site-specific configuration
 
-- **Git server host keys**: add them to the embedded Argo CD via
-  `configs.ssh.extraHosts` in the bootstrap chart values when the git server is
-  not covered by the default `known_hosts` bundle.
-- **DNS**: the git server hostname must resolve from cluster workloads. For
-  environments where it does not (e.g. the try-kuberocketci testbed's
-  `127.0.0.1.nip.io` domain), ship a CoreDNS override via
-  `vcluster.experimental.deploy.vcluster.manifests`.
-- Keep `vcluster.exportKubeConfig.server` and `controlPlane.proxy.extraSANs`
-  aligned with the release name and namespace.
-
-- **Extra credentials**: materialize them into this addon's namespace and add a
-  `sync.fromHost.secrets` mapping for each. Mapping a namespace the addon does
-  not own grants the syncer read on every secret in it, since `list`/`watch`
-  cannot be restricted by `resourceName`.
+- Git host keys missing in the Argo CD default `known_hosts`: set `configs.ssh.extraHosts` in the values under `vcluster.experimental.deploy.vcluster.helm`.
+- Git host not resolvable from pods: add a CoreDNS override in `vcluster.experimental.deploy.vcluster.manifests`.
+- Keep `vcluster.exportKubeConfig.server` and `vcluster.controlPlane.proxy.extraSANs` aligned with the release name and namespace.
+- Extra credentials: create them in the add-on namespace and add a `vcluster.sync.fromHost.secrets` mapping for each. A mapping of another namespace grants read on every secret in it.
 
 ## Requirements
 

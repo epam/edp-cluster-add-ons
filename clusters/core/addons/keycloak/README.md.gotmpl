@@ -7,71 +7,21 @@
 
 {{ template "chart.homepageLine" . }}
 
-## Secret management
+## Setup
 
-There is two way for creating secret for this add-on: manual by using kubectl command and using External Secret Operator.
+- Database, one of:
+  - `pgo.enabled: true` (default): `postgres-operator` add-on.
+  - `keycloak-postgresql` add-on: set `pgo.enabled: false` and switch `keycloakx.database` to the commented block in [values.yaml](values.yaml).
+- Replace `idp.example.com` in `KC_HOSTNAME`, `KC_HOSTNAME_ADMIN` and both Ingress rules.
+- To publish user endpoints externally, set `keycloakx.ingress.ingressClassName: external-nginx` (`ingress-nginx-external` add-on). Keep `keycloakx.ingress.console` on `nginx`.
 
-<details open>
-<summary><b>Kubectl</b></summary>
+## Secrets
 
-Run following command to create a secret(s):
-```bash
-kubectl create secret generic keycloak-admin-creds \
-  --from-literal=username=<username> \
-  --from-literal=password=<password>
-```
+With `eso.enabled: true` (default), ESO creates the Secret from the JSON at `eso.secretPath`. With `false`, create it in the add-on namespace.
 
-</details>
-
-<details>
-<summary><b>External Secret Operator</b></summary>
-
-Update [values.yaml](values.yaml) to enable ESO:
-
-```yaml
-eso:
-  # -- Install components of the ESO.
-  enabled: true
-```
-
-AWS Parameter Store structure:
-
-```json
-{
-  "keycloak-admin-creds": {
-    "username": "<username>",
-    "password": "<password>",
-  }
-
-}
-```
-
-</details>
-
-# Expose Keycloak
-
-Keycloak add-on provides the ability to split user endpoints and admin endpoints to different Ingress Controllers.<br>
-The user endpoints are used for user authentication and authorization, while the admin endpoints are used for Keycloak administration.
-
-To expose external Keycloak endpoint, follow the steps below:
-
-1. Set the `keycloak.ingress.enabled` parameter to `true` to enable the Ingress resource.
-
-2. Set the `keycloak.ingress.ingressClassName` parameter to `external-nginx` to use the External Ingress Controller.
-
-```yaml
-keycloak:
-  ingress:
-    enabled: true
-    ingressClassName: "external-nginx"
-```
-
-These changes provide the ability to expose Keycloak endpoints according to the rules from [documentation](https://www.keycloak.org/server/reverseproxy#_exposed_path_recommendations).
-
-To expose internal Keycloak endpoint, follow the steps below:
-
-1. Set the `keycloak.ingress.console.enabled` parameter to `true` to enable the Ingress resource for admin console endpoint.
-2. Set the `keycloak.ingress.console.ingressClassName` parameter to `nginx` or leave it empty to use the Internal Ingress Controller.
+| Secret | Key | Property |
+|--------|-----|----------|
+| `keycloak-admin-creds` (temporary admin, first startup only) | `username`, `password` | `keycloak-admin-creds.username`, `keycloak-admin-creds.password` |
 
 {{ template "chart.maintainersSection" . }}
 

@@ -2,55 +2,20 @@
 
 ![Version: 0.1.0](https://img.shields.io/badge/Version-0.1.0-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square) ![AppVersion: 1.19.4](https://img.shields.io/badge/AppVersion-1.19.4-informational?style=flat-square)
 
-## Secret management
+## Secrets
 
-There is two way for creating secret for this add-on: manual by using kubectl command and using External Secret Operator.
+With `eso.enabled: true`, store the properties at `eso.secretPath`. A dot in a property is a JSON nesting level. With `eso.enabled: false`, create the secrets by hand.
 
-<details open>
-<summary><b>Kubectl</b></summary>
+| Secret | Key | Property | Needed |
+|--------|-----|----------|--------|
+| `harbor` | `HARBOR_ADMIN_PASSWORD` | `harbor.HARBOR_ADMIN_PASSWORD` | always |
+| `harbor` | `secretKey` | `harbor.secretKey` | always |
+| `harbor` | `REGISTRY_PASSWD` | `harbor.REGISTRY_PASSWD` | always |
+| `harbor` | `REGISTRY_HTPASSWD` | `harbor.REGISTRY_HTPASSWD` | always |
+| `keycloak-client-harbor-secret` | `clientSecret` | `harbor.oidcClientSecret` | `oidc.enabled` |
 
-Run following command to create a secret(s):
-```bash
-kubectl create secret generic harbor \
-  --from-literal=HARBOR_ADMIN_PASSWORD=<HARBOR_ADMIN_PASSWORD> \
-  --from-literal=secretKey=<secretKey> \
-  --from-literal=REGISTRY_HTPASSWD=<REGISTRY_HTPASSWD> \
-  --from-literal=REGISTRY_PASSWD=<REGISTRY_PASSWD> \
-```
-
-```bash
-kubectl create secret generic keycloak-client-harbor-secret \
-  --from-literal=clientSecret=<clientSecret>
-```
-
-</details>
-
-<details>
-<summary><b>External Secret Operator</b></summary>
-
-Update [values.yaml](values.yaml) to enable ESO:
-
-```yaml
-eso:
-  # -- Install components of the ESO.
-  enabled: true
-```
-
-AWS Parameter Store structure:
-
-```json
-{
-  "harbor": {
-    "oidcClientSecret": "<oidcClientSecret>",
-    "HARBOR_ADMIN_PASSWORD": "<HARBOR_ADMIN_PASSWORD>",
-    "secretKey": "<secretKey>",
-    "REGISTRY_HTPASSWD": "<REGISTRY_HTPASSWD>",
-    "REGISTRY_PASSWD": "<REGISTRY_PASSWD>",
-  }
-}
-```
-
-</details>
+- `REGISTRY_HTPASSWD`: bcrypt htpasswd line of the user `harbor_registry_user` with the password `REGISTRY_PASSWD`.
+- Set `oidc_client_secret` in `harbor.core.configureUserSettings` to the Keycloak client secret.
 
 ## Requirements
 

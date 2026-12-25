@@ -7,11 +7,12 @@
 
 {{ template "chart.homepageLine" . }}
 
-## OpenSearch Configuration
+## Setup
 
-Before run helm charts you need to prepare a hash password you can read documentation on https://opensearch.org/docs/latest/security/configuration/yaml/ and run "https://github.com/opensearch-project/security/blob/88b6d23f0c84d83f138cf1a61bbe0145d8dd007e/tools/hash.sh" to generate fo use it in values file"CONSULT OpenSearch FOR HASHED PASSWORD".
+- Requires the `cert-manager` add-on; with `oidc.enabled: true` (default), also `keycloak-operator` and `kuberocketci-rbac`.
+- In [values.yaml](values.yaml), replace each `CONSULT OpenSearch FOR HASHED PASSWORD` in `internal_users.yml` with the password hash of `admin`, `kibanaserver` and `logstash`. Generate hashes with `plugins/opensearch-security/tools/hash.sh` in an OpenSearch container.
 
-Ensure that after applying helm charts you have to run in opensearch pod the following command:
+After a `securityConfig` change on a running cluster, run in the OpenSearch pod:
 
 ```bash
 cd /usr/share/opensearch/plugins/opensearch-security/tools/
@@ -24,74 +25,16 @@ cd /usr/share/opensearch/plugins/opensearch-security/tools/
 
 {{ template "chart.maintainersSection" . }}
 
-## Secret management
+## Secrets
 
-There is two way for creating secret for this add-on: manual by using kubectl command and using External Secret Operator.
+With `eso.enabled: true` (default), ESO creates the Secrets from the JSON at `eso.secretPath`. With `false`, create them in the add-on namespace. Passwords must match the hashes.
 
-<details open>
-<summary><b>Kubectl</b></summary>
-
-Run following command to create a secret(s):
-```bash
-kubectl create secret generic opensearch-dashboards-account \
-  --from-literal=username=<username> \
-  --from-literal=password=<password> \
-  --from-literal=cookie=<cookie> \
-  --from-literal=OIDC_CLIENT_SECRET=<OIDC_CLIENT_SECRET>
-```
-
-```bash
-kubectl create secret generic fluentbit-creds \
-  --from-literal=username=<username> \
-  --from-literal=password=<password>
-```
-
-```bash
-kubectl create secret generic keycloak-client-opensearch-secret \
-  --from-literal=clientSecret=<clientSecret>
-```
-
-```bash
-kubectl create secret generic opensearch-admin-creds \
-  --from-literal=username=<username> \
-  --from-literal=password=<password>
-```
-
-</details>
-
-<details>
-<summary><b>External Secret Operator</b></summary>
-
-Update [values.yaml](values.yaml) to enable ESO:
-
-```yaml
-eso:
-  # -- Install components of the ESO.
-  enabled: true
-```
-
-AWS Parameter Store structure:
-
-```json
-{
-  "opensearch-dashboard": {
-    "username": "<username>",
-    "password": "<password>",
-    "cookie": "<cookie>",
-    "OIDC_CLIENT_SECRET": "<OIDC_CLIENT_SECRET>"
-  },
-  "fluentbit": {
-    "username": "<username>",
-    "password": "<password>"
-  },
-  "opensearch": {
-    "username": "<username>",
-    "password": "<password>"
-  }
-}
-```
-
-</details>
+| Secret | Key | Property |
+|--------|-----|----------|
+| `opensearch-admin-creds` | `username` (`admin`), `password` | `opensearch.username`, `opensearch.password` |
+| `opensearch-dashboards-account` | `username` (`kibanaserver`), `password`, `cookie`, `OIDC_CLIENT_SECRET` | `opensearch-dashboard.username`, `opensearch-dashboard.password`, `opensearch-dashboard.cookie`, `opensearch-dashboard.OIDC_CLIENT_SECRET` |
+| `fluentbit-creds` | `username` (`logstash`), `password` | `fluentbit.username`, `fluentbit.password` |
+| `keycloak-client-opensearch-secret` (`oidc.enabled: true`) | `clientSecret` (same as `OIDC_CLIENT_SECRET`) | `opensearch-dashboard.OIDC_CLIENT_SECRET` |
 
 {{ template "chart.sourcesSection" . }}
 

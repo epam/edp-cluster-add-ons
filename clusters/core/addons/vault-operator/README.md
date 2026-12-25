@@ -4,231 +4,64 @@
 
 A Helm chart for Vault Operator
 
-This Helm chart deploys and configures HashiCorp Vault using the Bank-Vaults operator. The operator automatically manages the installation, configuration, and lifecycle of a Vault cluster in Kubernetes.
+Deploys Vault through the Bank-Vaults operator.
 
 ## Prerequisites
 
-- Kubernetes cluster
-- PostgreSQL database for Vault storage
+- Deploy into the namespace `vault`. Templates hardcode it.
+- `postgres-operator` add-on (`vault.pgo.enabled: true`, default).
 
-## Configuration
+## External database
 
-The configuration consists of several key components that need to be set up for a fully functional Vault deployment:
-
-### Database Connection
-
-Vault requires a database backend for storage. This chart supports both internal and external PostgreSQL databases:
-
-#### Default PostgreSQL Operator (PGO) Setup
-
-By default, the chart is configured to use **Kubernetes PostgreSQL Operator (PGO)** which is enabled on [values.yaml](values.yaml#L92):
-
-```yaml
-vault:
-  pgo:
-    enabled: true
-```
-
-With PGO enabled, all database connection secrets are automatically configured and managed by the operator. No additional database configuration is required.
-
-#### External Database Configuration
-
-To use an external PostgreSQL database instead of PGO, you can configure the database connection parameters on [values.yaml](values.yaml#L80):
-
-```yaml
-vault:
-  database:
-    # Name of the secret with configuration
-    secretName: vault-pguser-vault
-    # Block for configuring secret's key
-    hostKey: host
-    portKey: port
-    userKey: user
-    passwordKey: password
-    dbNameKey: dbname
-```
-
-When using an external database:
-
-1. Create a Kubernetes secret containing the database connection details. You can create the secret using the command below:
-
-  ```bash
-  kubectl create secret generic vault-pguser-vault \
-    --from-literal=host=<database-host> \
-    --from-literal=port=<database-port> \
-    --from-literal=user=<database-user> \
-    --from-literal=password=<database-password> \
-    --from-literal=dbname=<database-name> \
-    --namespace=vault
-  ```
-
-2. Configure the secret name and key mappings in the `database` section.
-3. Ensure the database is accessible from the Kubernetes cluster.
-4. Consider disabling PGO by setting `pgo.enabled: false`.
-
-### Secret Stores
-
-Vault supports various types of [secret engines](https://developer.hashicorp.com/vault/docs/secrets) (stores) for different use cases. By default, when installing the operator, a KV v2 secret store named `secret` is automatically created. Additional stores can be added via [extraSecrets](values.yaml#L79) configuration:
-
-```yaml
-vault:
-  extraSecrets:
-    - path: "my-app-secrets"
-      type: "kv"
-      description: "Secrets for my application"
-      options:
-        version: 2
-```
-
-### Roles and Policies
-
-![Policy Generation Diagram](assets/diagram.png)
-
-*The diagram above illustrates the authentication process shown in the code examples below.*
-
-Roles are configured through the [roles](values.yaml#L13) section. By default, when creating a role, a policy for read access to the specified store is automatically created.
-
-#### Default Policy Generation
-
-For each role defined in values.yaml, the operator automatically generates a policy that follows the [principle of least privilege](https://developer.hashicorp.com/vault/docs/concepts/policies#policy-syntax).
-
-**Example role configuration:**
-```yaml
-vault:
-  roles:
-    - name: "my-app-reader"
-      serviceAccount: "my-app"
-      namespace: "my-namespace"
-      path: "secret/data/my-app"
-      extraPolicies: []
-```
-
-**This automatically generates the following Vault policy:**
-```hcl
-path "secret/data/my-app/" {
-  capabilities = ["read", "list"]
-}
-path "secret/data/my-app/*" {
-  capabilities = ["read", "list"]
-}
-path "secret/metadata/my-app/" {
-  capabilities = ["read", "list"]
-}
-path "secret/metadata/my-app/*" {
-  capabilities = ["read", "list"]
-}
-```
-
-If additional security policies are needed, they can be added via [extraPolicies](values.yaml#L69):
-
-```yaml
-vault:
-  extraPolicies:
-    - name: "custom-app-policy"
-      rules: |
-        path "secret/data/my-app/*" {
-          capabilities = ["create", "read", "update", "delete", "list"]
-        }
-```
-
-**Why this approach:**
-- **Security by design**: Each role only has access to its specific path in the KV store ([Vault Security Best Practices](https://developer.hashicorp.com/vault/tutorials/policies/policies))
-- **KV v2 compatibility**: Includes both `data` and `metadata` paths required for KV v2 secret engine ([KV Secrets Engine v2](https://developer.hashicorp.com/vault/docs/secrets/kv/kv-v2))
-- **Kubernetes integration**: Roles are bound to specific ServiceAccounts and namespaces ([Kubernetes Auth Method](https://developer.hashicorp.com/vault/docs/auth/kubernetes))
-
-#### Adding Custom Policies
-
-To add additional policies to a role, use the `extraPolicies` field:
-
-```yaml
-vault:
-  roles:
-    - name: "my-app-reader"
-      serviceAccount: "my-app"
-      namespace: "my-namespace"
-      path: "secret/data/my-app"
-      extraPolicies:
-        - "custom-app-policy"  # Additional policy
-        - "shared-resources"   # Another policy
-```
-
-## OIDC Integration with Keycloak
-
-To enable OIDC authentication with Keycloak, [enable oidc](values.yaml#L68) and create a secret with the client secret:
+Set `vault.pgo.enabled: false` and create the Secret named in `vault.database.secretName`:
 
 ```bash
-kubectl create secret generic keycloak-client-vault-secret \
-  --from-literal=clientSecret=<clientSecret> \
-  --namespace=vault
+kubectl create secret generic vault-pguser-vault -n vault \
+  --from-literal=host=<host> \
+  --from-literal=port=<port> \
+  --from-literal=user=<user> \
+  --from-literal=password=<password> \
+  --from-literal=dbname=<database> \
+  --from-literal=uri=<connection-uri>
 ```
 
-Configure OIDC in values.yaml:
+## Roles and secret engines
 
-```yaml
-vault:
-  oidc:
-    enabled: true
-    issuer_url: "https://keycloak.example.com/realms/myrealm"
-    discovery_url: "https://keycloak.example.com/realms/myrealm"
-    clientSecret: "keycloak-client-vault-secret"
-    groups:
-      - name: "administrators"
-        policies: ["vault-admin"]
-      - name: "developers"
-        policies: ["vault-ro"]
-```
+- Each `vault.roles` entry creates a role on the auth mount `in-cluster` and a policy of the same name: `read` and `list` on `path` and its `metadata` path.
+- `vault.extraSecrets` is a list: keep the `secret` entry when adding mounts.
 
-OIDC groups are specified in the `groups` block, where you can define which policies each group should have.
+## OIDC with Keycloak
 
-## Remote Cluster Integration
+Requires the `keycloak-operator` and `kuberocketci-rbac` add-ons.
 
-To add integration with a remote cluster for retrieving secrets from Vault, use the [remoteCluster](values.yaml#L34) block.
+1. Create the client Secret. The add-on has no ExternalSecret for it.
 
-![Remote Cluster Integration](assets/diagram-remote.png)
+   ```bash
+   kubectl create secret generic keycloak-client-vault-secret -n vault \
+     --from-literal=clientSecret=<clientSecret>
+   ```
 
-*The diagram above illustrates the authentication process for the remote cluster integration.*
+2. Set `vault.oidc.enabled: true`, `issuer_url`, `discovery_url` and `groups`.
 
-### To prepare the remote cluster for using Vault, follow the steps below:
+## Remote cluster
 
-1. Install RBAC resources on the **remote cluster** (different from the cluster where Vault is running) where you want applications to retrieve secrets from Vault. Using the add-on approach ([KubeRocketCI Add-ons Guide](https://docs.kuberocketci.io/docs/operator-guide/add-ons-overview)), install the [vault-remote-rbac](../../../prod/addons/vault-remote-rbac) add-on on the target cluster. In this example, we're installing it on the production cluster.
+1. On the remote cluster, install the [vault-remote-rbac](../../../prod/addons/vault-remote-rbac) add-on.
+2. On the remote cluster, read the token:
 
-2. Get the token from the created [ServiceAccount](../../../prod/addons/vault-remote-rbac/templates/remote_cluster_rbac/secret.yaml#4):
+   ```bash
+   kubectl get secret vault-reader-token -n vault -o jsonpath='{.data.token}' | base64 -d
+   ```
 
-```bash
-kubectl get secret <serviceaccount-token-secret> -o jsonpath='{.data.token}' | base64 -d
-```
+3. On the Vault cluster, store it:
 
-3. Create a secret with the token in the namespace where Vault is installed:
+   ```bash
+   kubectl create secret generic <secretName> -n vault \
+     --from-literal=TOKEN_REVIEWER_JWT=<token>
+   ```
 
-```bash
-kubectl create secret generic <cluster_name> \
-  --from-literal=TOKEN_REVIEWER_JWT="<token>" \
-  --namespace=vault
-```
+4. Add an entry to `vault.remoteCluster`: `name` (auth mount path), `host`, `cert`, `secretName`, `roles`.
 
-### Configuration in values.yaml
-
-To configure remote cluster integration, add the following configuration to the [values.yaml](values.yaml#L34) file in the `clusters/core/addons/vault-operator/` directory, below the `oidc` section:
-
-```yaml
-vault:
-  remoteCluster:
-    - name: "production-cluster"
-      host: "https://prod-k8s-api.example.com"
-      secretName: "<cluster_name>"  # Name of the created secret
-      cert: |
-        -----BEGIN CERTIFICATE-----
-        <CA certificate of the remote cluster>
-        -----END CERTIFICATE-----
-      roles:
-        - name: "prod-app-reader"
-          serviceAccount: "my-app"
-          namespace: "production"
-          path: "secret/data/prod-app"
-          extraPolicies: ""
-```
-
-After configuration, applications in the remote cluster will be able to authenticate with Vault and retrieve secrets using the Kubernetes auth method.
+Client manifests: [eso_remote_example](eso_remote_example).
 
 ## Requirements
 

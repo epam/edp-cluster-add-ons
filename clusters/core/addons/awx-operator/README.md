@@ -2,49 +2,17 @@
 
 ![Version: 2.19.1](https://img.shields.io/badge/Version-2.19.1-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square) ![AppVersion: 2.19.1](https://img.shields.io/badge/AppVersion-2.19.1-informational?style=flat-square)
 
-## Secret management
+Requires the `postgres-operator` and `external-secrets` add-ons: the ExternalSecret `awx-postgres-configuration` is rendered regardless of `eso.enabled`.
 
-There is two way for creating secret for this add-on: manual by using kubectl command and using External Secret Operator.
+## Secrets
 
-<details open>
-<summary><b>Kubectl</b></summary>
+Store the properties at `eso.secretPath`. A dot in a property is a JSON nesting level. With `eso.enabled: false`, no SecretStore is rendered.
 
-Run following command to create a secret(s):
-```bash
-kubectl create secret generic keycloak-client-awx-secret \
-  --from-literal=clientSecret=<clientSecret>
-```
-
-```bash
-kubectl create secret generic awx-admin-password \
-  --from-literal=password=<admin-password>
-```
-
-</details>
-
-<details>
-<summary><b>External Secret Operator</b></summary>
-
-Update [values.yaml](values.yaml) to enable ESO:
-
-```yaml
-eso:
-  # -- Install components of the ESO.
-  enabled: true
-```
-
-AWS Parameter Store structure:
-
-```json
-{
-  "awx-operator": {
-    "admin-password": "<admin-password>",
-    "clientSecret": "<clientSecret>"
-  }
-}
-```
-
-</details>
+| Secret | Key | Property | Needed |
+|--------|-----|----------|--------|
+| `awx-admin-password` | `password` | `awx-operator.admin-password` | always |
+| `awx-postgres-configuration` | `password` | `awx-operator.postgresql-password` | always |
+| `keycloak-client-awx-secret` | `clientSecret` | `awx-operator.clientSecret` | `oidc.enabled` |
 
 ## Values
 
@@ -71,8 +39,7 @@ AWS Parameter Store structure:
 | eso.aws.region | string | `"eu-central-1"` | AWS region. |
 | eso.aws.roleArn | string | `"arn:aws:iam::012345678910:role/AWSIRSA_Shared_ExternalSecretOperatorAccess"` | AWS role ARN for the ExternalSecretOperator to assume. |
 | eso.enabled | bool | `true` | Install components of the ESO. |
-| eso.generic.secretStore.providerConfig | object | `{}` | Defines SecretStore provider configuration. |
-| eso.provider | string | `"aws"` | Defines provider type. One of `aws`, `generic`, or `vault`. |
+| eso.provider | string | `"aws"` | Defines provider type. One of `aws` or `vault`. |
 | eso.secretPath | string | `"/infra/core/addons/awx-operator"` | Defines the path to the secret in the provider. If provider is `vault`, this is the path must be prefixed with `secret/`. |
 | eso.vault | object | `{"mountPath":"core","role":"awx-operator","server":"http://vault.vault:8200"}` | Vault configuration (if provider is `vault`). |
 | eso.vault.mountPath | string | `"core"` | Mount path for the Kubernetes authentication method. |

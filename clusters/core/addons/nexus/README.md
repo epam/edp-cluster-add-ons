@@ -1,65 +1,17 @@
 # nexus
 
+![Version: 61.0.3](https://img.shields.io/badge/Version-61.0.3-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square) ![AppVersion: 3.70.3](https://img.shields.io/badge/AppVersion-3.70.3-informational?style=flat-square)
 
+`oauth2-proxy.enabled: true` puts OAuth2 Proxy with the Keycloak client `nexus` in front of Nexus. Requires the `keycloak-operator` and `kuberocketci-rbac` add-ons.
 
-![Version: 61.0.3](https://img.shields.io/badge/Version-61.0.3-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square) ![AppVersion: 3.70.3](https://img.shields.io/badge/AppVersion-3.70.3-informational?style=flat-square) 
+## Secrets
 
+With `eso.enabled: true` (default), ESO creates the Secrets from the JSON at `eso.secretPath`. With `false`, create them in the add-on namespace.
 
-
-
-
-## Secret management
-
-There is two way for creating secret for this add-on: manual by using kubectl command and using External Secret Operator.
-
-<details open>
-<summary><b>Kubectl</b></summary>
-
-Run following command to create a secret(s):
-```bash
-kubectl create secret generic keycloak-client-nexus-secret \
-  --from-literal=clientSecret=<clientSecret>
-```
-
-```bash
-kubectl create secret generic oauth2-proxy \
-  --from-literal=client-id=<clientSecret> \
-  --from-literal=client-secret=<clientSecret> \
-  --from-literal=cookie-secret=<clientSecret>
-```
-
-</details>
-
-<details>
-<summary><b>External Secret Operator</b></summary>
-
-Update [values.yaml](values.yaml) to enable ESO:
-
-```yaml
-eso:
-  # -- Install components of the ESO.
-  enabled: true
-```
-
-AWS Parameter Store structure:
-
-```json
-{
-  "keycloak-client-nexus-secret": {
-    "clientSecret": "<clientSecret>"
-  },
-  "oauth2-proxy": {
-    "client-id": "<clientSecret>",
-    "client-secret": "<client>",
-    "cookie-secret": "<cookie-secret>"
-  }
-}
-```
-
-</details>
-
-
-
+| Secret | Key | Property | Required |
+|--------|-----|----------|----------|
+| `keycloak-client-nexus-secret` | `clientSecret` | `keycloak-client-nexus-secret.clientSecret` | `oauth2-proxy.enabled: true` |
+| `oauth2-proxy` | `client-id` (`nexus`), `client-secret` (same as `clientSecret` above), `cookie-secret` | `oauth2-proxy.client-id`, `oauth2-proxy.client-secret`, `oauth2-proxy.cookie-secret` | `oauth2-proxy.enabled: true`; with ESO, always |
 
 ## Requirements
 

@@ -2,65 +2,27 @@
 
 ![Version: 10.11.7](https://img.shields.io/badge/Version-10.11.7-informational?style=flat-square) ![AppVersion: v3.5.7](https://img.shields.io/badge/AppVersion-v3.5.7-informational?style=flat-square)
 
-## Secret management
+## Secrets
 
-There is two way for creating secret for this add-on: manual by using kubectl command and using External Secret Operator.
+With `eso.enabled: true`, store the properties at `eso.secretPath`. A dot in a property is a JSON nesting level. With `eso.enabled: false`, create the secrets in the Argo CD namespace.
 
-<details open>
-<summary><b>Kubectl</b></summary>
-
-Run following command to create a secret(s):
-```bash
-kubectl create secret generic keycloak-client-argocd-secret \
-  --from-literal=clientSecret=<client-secret>
-```
-
-```bash
-kubectl create secret generic argocd-vcs \
-  --from-literal=clientSecret=<client-secret> \
-  --from-literal=url=<url>
-```
-
-</details>
-
-<details>
-<summary><b>External Secret Operator</b></summary>
-
-Update [values.yaml](values.yaml) to enable ESO:
-
-```yaml
-eso:
-  # -- Install components of the ESO.
-  enabled: true
-```
-
-AWS Parameter Store structure:
-
-```json
-{
-  "argocd": {
-    "clientSecret": "<secret>"
-    },
-  "argocd-vcs": {
-    "sshPrivateKey": "<ssh_key>",
-    "url": "<url>"
-  }
-}
-```
-
-</details>
+| Secret | Key | Property | Label | Needed |
+|--------|-----|----------|-------|--------|
+| `argocd-vcs` | `sshPrivateKey` | `argocd-vcs.sshPrivateKey`, base64-encoded | `argocd.argoproj.io/secret-type: repo-creds` | SSH repository access |
+| `argocd-vcs` | `url` | `argocd-vcs.url` | same secret | SSH repository access |
+| `keycloak-client-argocd-secret` | `clientSecret` | `argocd.clientSecret` | `app.kubernetes.io/part-of: argocd` | Keycloak login |
 
 ## GitHub App credentials
 
-The value `githubApps` renders one ExternalSecret `argocd-github-app-<organization>` per entry. Argo CD gets a repository credential template for `https://github.com/<organization>/` next to the SSH one.
+`githubApps` renders one ExternalSecret `argocd-github-app-<organization>` per entry: a repository credential template for `https://github.com/<organization>/`.
 
 Requirements:
 
 - `eso.enabled: true`. Without it, the list is ignored.
-- External Secrets Operator 0.16 or later.
 - Sync `external-secrets` first.
-- One remote parameter per App, with the PEM private key in the property `privateKey`. It must differ from `eso.secretPath`.
+- One remote parameter per App with the PEM private key in the property `privateKey`. It must differ from `eso.secretPath`.
 - Read access of the SecretStore to that parameter.
+- The `https://` entry of each organization in `appProject.sourceRepos`.
 
 ```yaml
 githubApps:
@@ -70,13 +32,11 @@ githubApps:
     secretPath: "/infra/core/addons/github-app/my-org"
 ```
 
-For GitHub Enterprise Server, set `enterpriseBaseUrl` to the API URL, for example `https://github.example.com/api/v3`. The credential URL takes the host of this URL and a port other than 443. The ExternalSecret name ends with `-<host>`, without the port.
-
-Add the `https://` entry of each organization to [AppProject source repositories](#appproject-source-repositories). With a port other than 443, the entry contains the port: `https://github.example.com:8443/<organization>/*`.
+GitHub Enterprise Server: set `enterpriseBaseUrl` to the API URL, for example `https://github.example.com/api/v3`. The ExternalSecret name ends with `-<host>`. A port other than 443 is part of the credential URL and of the `sourceRepos` entry.
 
 ## AppProject source repositories
 
-The value `appProject.sourceRepos` sets `sourceRepos` of the AppProject `krci`. Argo CD sync applies a change.
+`appProject.sourceRepos` sets `sourceRepos` of the AppProject `krci`.
 
 - Each entry is a full URL pattern. An `ssh://` pattern does not match an `https://` URL.
 - `*` does not match `/`.
@@ -119,7 +79,8 @@ appProject:
 | argo-cd.redis.image.tag | string | `"8.6.8-alpine"` | Redis image tag; overrides the chart default |
 | argo-cd.server.env[0].name | string | `"ARGOCD_API_SERVER_REPLICAS"` |  |
 | argo-cd.server.env[0].value | string | `"1"` |  |
-| argo-cd.server.ingress | object | `{"enabled":false,"hostname":"argocd-dev.example.com"}` | Enable after nginx-ingress is installed |
+| argo-cd.server.ingress.enabled | bool | `false` |  |
+| argo-cd.server.ingress.hostname | string | `"argocd-dev.example.com"` |  |
 | argo-cd.server.replicas | int | `1` |  |
 | argo-cd.server.serviceAccount.annotations | object | `{}` | Annotations applied to created service account |
 | eso.aws | object | `{"region":"eu-central-1","roleArn":"arn:aws:iam::012345678910:role/AWSIRSA_Shared_ExternalSecretOperatorAccess"}` | AWS configuration (if provider is `aws`). |

@@ -2,44 +2,15 @@
 
 ![Version: 0.1.1](https://img.shields.io/badge/Version-0.1.1-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square) ![AppVersion: 1.0](https://img.shields.io/badge/AppVersion-1.0-informational?style=flat-square)
 
-## Secret management
+Database for the `keycloak` add-on with `pgo.enabled: false`. Deploy into the namespace of `keycloak`.
 
-There is two way for creating secret for this add-on: manual by using kubectl command and using External Secret Operator.
+## Secrets
 
-<details open>
-<summary><b>Kubectl</b></summary>
+With `eso.enabled: true` (default), ESO creates the Secret from the JSON at `eso.secretPath`. With `false`, create it in the add-on namespace.
 
-Run following command to create a secret(s):
-```bash
-kubectl create secret generic keycloak-postgresql \
-  --from-literal=password=<password> \
-  --from-literal=postgres-password=<password>
-```
-
-</details>
-
-<details>
-<summary><b>External Secret Operator</b></summary>
-
-Update [values.yaml](values.yaml) to enable ESO:
-
-```yaml
-eso:
-  # -- Install components of the ESO.
-  enabled: true
-```
-
-AWS Parameter Store structure:
-
-```json
-{
-  "keycloak-postgresql": {
-    "password": "<password>"
-  }
-}
-```
-
-</details>
+| Secret | Key | Property |
+|--------|-----|----------|
+| `keycloak-postgresql` | `password`, `postgres-password` | `keycloak-postgresql.password` (both keys) |
 
 ## Requirements
 
