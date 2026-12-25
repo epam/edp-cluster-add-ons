@@ -37,6 +37,8 @@ argo-cd:
     params:
       server.insecure: true
       applicationsetcontroller.namespaces: krci
+      # Required with applicationsetcontroller.namespaces, unless allowed.scm.providers is set.
+      applicationsetcontroller.enable.scm.providers: "false"
       application.namespaces: krci
     rbac:
       scopes: "[groups]"

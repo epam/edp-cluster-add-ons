@@ -130,6 +130,7 @@ The chart creates the Keycloak client `argocd-tenant` and the groups `ArgoCDAdmi
 | argo-cd.configs.cm."resource.exclusions" | string | `"- apiGroups:\n  - \"tekton.dev\"\n  kinds:\n  - \"PipelineRun\"\n  clusters:\n  - \"*\"\n"` |  |
 | argo-cd.configs.cm.url | string | `"https://argocd.example.com"` |  |
 | argo-cd.configs.params."application.namespaces" | string | `"krci"` |  |
+| argo-cd.configs.params."applicationsetcontroller.enable.scm.providers" | string | `"false"` |  |
 | argo-cd.configs.params."applicationsetcontroller.namespaces" | string | `"krci"` |  |
 | argo-cd.configs.params."server.insecure" | bool | `true` |  |
 | argo-cd.configs.rbac."policy.csv" | string | `"# default global admins\ng, ArgoCDAdmins, role:admin\n# Default global developers\ng, ArgoCDReadOnly, role:readonly\n"` |  |
