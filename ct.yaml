@@ -32,7 +32,6 @@ chart-repos:
   - grafana=https://grafana.github.io/helm-charts
   - hashicorp=https://helm.releases.hashicorp.com
   - ingress-nginx=https://kubernetes.github.io/ingress-nginx
-  - jaegertracing=https://jaegertracing.github.io/helm-charts
   - jetstack=https://charts.jetstack.io
   - keda=https://kedacore.github.io/charts
   - kyverno=https://kyverno.github.io/kyverno

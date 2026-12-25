@@ -134,11 +134,6 @@ ingress-nginx-external:
   enable: false
   namespace: ingress-nginx-external
 
-jaeger-operator:
-  enable: false
-  createNamespace: false
-  namespace: jaeger-operator
-
 karma-dashboard:
   createNamespace: false
   enable: false

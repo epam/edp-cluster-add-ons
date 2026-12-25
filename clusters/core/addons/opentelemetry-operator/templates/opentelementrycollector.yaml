@@ -28,10 +28,6 @@ spec:
 
     exporters:
       debug: {}
-      otlp:
-        endpoint: "jaeger-operator-jaeger-collector.observability:4317"
-        tls:
-          insecure: true
       otlp/data-prepper-traces:
         endpoint: data-prepper.data-prepper:21890
         tls:
