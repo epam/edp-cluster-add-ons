@@ -1,6 +1,5 @@
 CURRENT_DIR=$(shell pwd)
 HELMDOCS = ${CURRENT_DIR}/bin/helm-docs
-GITCHGLOG = ${CURRENT_DIR}/bin/git-chglog
 
 # ARGS="--workers 5"
 
@@ -10,15 +9,6 @@ GITCHGLOG = ${CURRENT_DIR}/bin/git-chglog
 help: ## Show this help
 	@echo "Available targets:"
 	@grep -E '^[a-zA-Z_-]+:.*?## .*$$' $(MAKEFILE_LIST) | sort | awk 'BEGIN {FS = ":.*?## "}; {printf "\033[36m%-20s\033[0m %s\n", $$1, $$2}'
-
-# use https://github.com/git-chglog/git-chglog/
-.PHONY: changelog
-changelog: git-chglog	## generate changelog
-ifneq (${NEXT_RELEASE_TAG},)
-	$(GITCHGLOG) --next-tag v${NEXT_RELEASE_TAG} -o CHANGELOG.md v0.1.0
-else
-	$(GITCHGLOG) -o CHANGELOG.md v0.1.0..
-endif
 
 .PHONY: validate-docs
 validate-docs: helm-docs  ## Validate helm docs
@@ -31,10 +21,6 @@ helm-docs: helmdocs	## generate helm docs
 .PHONY: helmdocs
 helmdocs: ## Download helm-docs locally if necessary.
 	$(call go-get-tool,$(HELMDOCS),github.com/norwoodj/helm-docs/cmd/helm-docs,v1.10.0)
-
-.PHONY: git-chglog
-git-chglog: ## Download git-chglog locally if necessary.
-	$(call go-get-tool,$(GITCHGLOG),github.com/git-chglog/git-chglog/cmd/git-chglog,v0.15.4)
 
 PROJECT_DIR := $(shell dirname $(abspath $(lastword $(MAKEFILE_LIST))))
 define go-get-tool
