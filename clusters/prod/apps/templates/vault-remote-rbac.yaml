@@ -16,7 +16,7 @@ spec:
       releaseName: vault
   destination:
     name: {{ .Values.destinationServer | default "in-cluster" }}
-    namespace: {{ index .Values "vault-operator" "namespace" }}
+    namespace: {{ index .Values "vault-remote-rbac" "namespace" }}
   syncPolicy:
     syncOptions:
       - CreateNamespace={{ (index .Values "vault-remote-rbac" "createNamespace") }}
